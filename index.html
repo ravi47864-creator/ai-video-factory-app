@@ -926,6 +926,25 @@
           </div>
         </div>
 
+        <div class="field-group">
+          <label class="field-label" for="autoEditingCut">Pro Editing Cut &amp; Transition (12 Cuts)</label>
+          <select id="autoEditingCut">
+            <option value="auto" selected>AI Brain Auto-Select Cut</option>
+            <option value="punch-in">Punch-In (Zoom Emphasis)</option>
+            <option value="j-cut">J-Cut (Audio Leads Video)</option>
+            <option value="l-cut">L-Cut (Audio Trails Video)</option>
+            <option value="jump-cut">Jump Cut (Remove Pauses)</option>
+            <option value="smash-cut">Smash Cut (Shock Flash)</option>
+            <option value="match-cut">Match Cut (Shape/Zoom Flow)</option>
+            <option value="invisible-cut">Invisible / Whip Cut</option>
+            <option value="cut-on-action">Cut on Action</option>
+            <option value="cross-cut">Cross Cut (Parallel Tension)</option>
+            <option value="insert">Insert Shot (Close-up Detail)</option>
+            <option value="cutaway">Cutaway / B-Roll</option>
+            <option value="hard-cut">Hard Cut (Direct Switch)</option>
+          </select>
+        </div>
+
         <button type="button" id="launchAutoBtn" class="btn btn-primary">
           Launch Autonomous Build
         </button>
@@ -1282,6 +1301,34 @@
               <option value="lofi-chill">Lo-Fi Chill</option>
               <option value="phonk-sigma">Phonk / Gym</option>
             </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="editorCut">Pro Editing Cut &amp; Transition (12 Cuts)</label>
+          <select id="editorCut">
+            <option value="hard-cut" selected>Hard Cut (Standard)</option>
+            <option value="jump-cut">Jump Cut (Remove Pauses)</option>
+            <option value="punch-in">Punch-In (Zoom Emphasis)</option>
+            <option value="j-cut">J-Cut (Audio Leads Video)</option>
+            <option value="l-cut">L-Cut (Audio Trails Video)</option>
+            <option value="smash-cut">Smash Cut (Shock Flash)</option>
+            <option value="match-cut">Match Cut (Zoom/Circle Flow)</option>
+            <option value="invisible-cut">Invisible / Whip Cut</option>
+            <option value="cut-on-action">Cut on Action</option>
+            <option value="cross-cut">Cross Cut</option>
+            <option value="insert">Insert Shot (Close-Up)</option>
+            <option value="cutaway">Cutaway / B-Roll</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <div class="toggle-row">
+            <span>Jump-Cut Silence Removal</span>
+            <label class="switch">
+              <input id="editorRemoveSilence" type="checkbox" />
+              <span class="slider-pill"></span>
+            </label>
           </div>
         </div>
 
@@ -1991,6 +2038,7 @@ Return ONLY valid JSON:
           ad_product: $('adProduct').value.trim(),
           ad_offer: $('adOffer').value.trim(),
           ad_cta: $('adCta').value.trim(),
+          editing_cut: $('autoEditingCut').value,
           auto_upload: $('autoUpload').value
         };
 
@@ -2055,6 +2103,8 @@ Return ONLY valid JSON:
           color_filter: $('editorFilter').value,
           aspect_ratio: $('editorAspect').value,
           bgm_mood: $('editorBgm').value,
+          editing_cut: $('editorCut').value,
+          remove_silence: $('editorRemoveSilence').checked,
           overlay_text: $('editorOverlay').value.trim()
         };
         await dispatchWorkflow({
