@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0d11" />
+  <meta name="theme-color" content="#0a0b0e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="Autonomous Bilingual (Hindi, English & Hinglish) Viral Video Factory — Mobile Creator Studio" />
-  <title>Viral Video Factory — Studio</title>
+  <meta name="description" content="CapCut-style AI Video & Reels Studio — Bilingual Hindi, English & Hinglish" />
+  <title>CapCut AI Studio — Viral Video Factory</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,27 +15,28 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-canvas: #0b0d11;
-      --bg-surface: #14171f;
-      --bg-elevated: #1b202b;
-      --bg-input: #0e1117;
-      --border-subtle: #242a36;
-      --border-strong: #343d4e;
-      --text-primary: #f4f6fa;
-      --text-secondary: #9aa4b5;
-      --text-muted: #687387;
-      --accent-amber: #f59e0b;
-      --accent-amber-hover: #fbbf24;
-      --accent-amber-soft: rgba(245, 158, 11, 0.14);
-      --accent-green: #10b981;
-      --accent-green-soft: rgba(16, 185, 129, 0.14);
-      --accent-red: #ef4444;
-      --accent-red-soft: rgba(239, 68, 68, 0.14);
-      --accent-blue: #38bdf8;
-      --accent-blue-soft: rgba(56, 189, 248, 0.14);
-      --radius-sm: 11px;
-      --radius-md: 15px;
-      --radius-lg: 20px;
+      --bg-canvas: #0a0b0e;
+      --bg-surface: #13151c;
+      --bg-elevated: #1b1e28;
+      --bg-input: #0e1015;
+      --border-subtle: #242834;
+      --border-strong: #33394a;
+      --text-primary: #f5f7fb;
+      --text-secondary: #9ca5b8;
+      --text-muted: #656f82;
+      --cc-cyan: #00e5ff;
+      --cc-cyan-hover: #33ecff;
+      --cc-cyan-soft: rgba(0, 229, 255, 0.14);
+      --cc-teal: #00c4cc;
+      --cc-green: #10b981;
+      --cc-green-soft: rgba(16, 185, 129, 0.14);
+      --cc-amber: #f59e0b;
+      --cc-amber-soft: rgba(245, 158, 11, 0.14);
+      --cc-red: #ef4444;
+      --cc-red-soft: rgba(239, 68, 68, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
       --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -49,8 +50,8 @@
       background-color: var(--bg-canvas);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      font-size: 14.5px;
-      line-height: 1.5;
+      font-size: 14px;
+      line-height: 1.48;
       min-height: 100vh;
       overscroll-behavior-y: contain;
     }
@@ -58,435 +59,516 @@
     .app-shell {
       max-width: 540px;
       margin: 0 auto;
-      padding: 12px 14px calc(92px + var(--safe-bottom));
+      padding: 10px 12px calc(88px + var(--safe-bottom));
     }
 
-    /* Top Header */
+    /* CapCut Top Header */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 2px 14px;
+      gap: 8px;
+      padding: 6px 2px 12px;
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(11, 13, 17, 0.92);
+      z-index: 35;
+      background: rgba(10, 11, 14, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 9px; }
 
     .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #1f2532 0%, #141821 100%);
-      border: 1px solid var(--border-strong);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #fff;
+      color: #0a0b0e;
       display: grid;
       place-items: center;
+      font-weight: 900;
       flex-shrink: 0;
     }
 
-    .brand-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
+    .brand-title { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); display: block; margin-top: -2px; }
 
-    .brand-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      display: block;
-      margin-top: -2px;
-    }
+    .top-actions { display: flex; align-items: center; gap: 7px; }
 
     .icon-btn {
-      height: 38px;
-      padding: 0 12px;
-      border-radius: 11px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
       color: var(--text-primary);
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
-    .status-dot.ready { background: var(--accent-green); }
-    .status-dot.warn { background: var(--accent-amber); }
-
-    /* Views (Bottom Nav Tabs) */
-    .view-section { display: none; }
-    .view-section.active { display: block; animation: fadeIn 0.18s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* Setup Banner */
-    .setup-banner {
-      background: var(--accent-amber-soft);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      display: flex;
+    .export-top-btn {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--cc-cyan);
+      color: #05080b;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 5px;
     }
-    .setup-banner.hidden { display: none; }
-    .setup-banner p { margin: 0; font-size: 12.5px; color: #fde68a; }
 
-    /* Cards */
-    .card {
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); }
+    .status-dot.ready { background: var(--cc-green); }
+    .status-dot.warn { background: var(--cc-amber); }
+
+    /* Desktop Nav */
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      border-radius: 999px;
+      padding: 3px;
     }
+    .desktop-nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .desktop-nav-btn.active { background: var(--cc-cyan-soft); color: var(--cc-cyan); }
 
-    .card-header {
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: fadeIn 0.16s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    .setup-banner {
+      background: var(--cc-amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+    }
+    .setup-banner.hidden { display: none; }
+    .setup-banner p { margin: 0; font-size: 12px; color: #fde68a; }
+
+    /* CapCut Hero "+ New Project" Card */
+    .cc-hero {
+      background: linear-gradient(135deg, #00e5ff 0%, #00b8d4 100%);
+      color: #05080b;
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+    }
+    .cc-hero-title { font-size: 19px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+    .cc-hero-sub { font-size: 12.5px; font-weight: 600; opacity: 0.85; margin: 2px 0 0; }
+    .cc-plus {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(5, 8, 11, 0.16);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* CapCut Quick Tool Shortcuts */
+    .quick-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
       margin-bottom: 14px;
     }
+    .quick-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 11px 6px;
+      text-align: center;
+      color: var(--text-primary);
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .quick-tile .qt-ico { font-size: 18px; display: block; margin-bottom: 4px; }
+    .quick-tile .qt-lbl { font-size: 11px; font-weight: 700; color: var(--text-secondary); display: block; }
 
-    .card-title { margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; }
+    /* Cards & Controls */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .card-title { margin: 0; font-size: 15px; font-weight: 700; }
     .card-subtitle { margin: 2px 0 0; font-size: 12px; color: var(--text-secondary); }
 
-    /* Form Controls */
-    label.field-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
-    }
+    label.field-label { display: block; font-size: 11.5px; font-weight: 600; color: var(--text-secondary); margin-bottom: 5px; }
 
-    input[type="text"],
-    input[type="password"],
-    input[type="url"],
-    input[type="number"],
-    textarea,
-    select {
+    input[type="text"], input[type="password"], input[type="url"], input[type="number"], textarea, select {
       width: 100%;
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 14px;
-      padding: 11px 12px;
+      font-size: 13.5px;
+      padding: 10px 11px;
       outline: none;
-      transition: border-color 0.15s ease;
     }
+    input:focus, textarea:focus, select:focus { border-color: var(--cc-cyan); }
+    textarea { resize: vertical; min-height: 68px; }
 
-    input:focus, textarea:focus, select:focus { border-color: var(--accent-amber); }
-    textarea { resize: vertical; min-height: 76px; }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      align-items: end;
-    }
-
-    .field-group { margin-bottom: 12px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+    .field-group { margin-bottom: 11px; }
     .field-group:last-child { margin-bottom: 0; }
 
-    /* Buttons */
     .btn {
       width: 100%;
-      min-height: 46px;
-      padding: 11px 16px;
+      min-height: 44px;
+      padding: 10px 14px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: transform 0.1s ease, background 0.15s ease;
+      gap: 7px;
     }
-    .btn:active { transform: scale(0.985); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary { background: var(--accent-amber); color: #111317; }
-    .btn-primary:hover:not(:disabled) { background: var(--accent-amber-hover); }
+    .btn-primary { background: var(--cc-cyan); color: #05080b; }
     .btn-secondary { background: var(--bg-elevated); color: var(--text-primary); border-color: var(--border-strong); }
-    .btn-success { background: var(--accent-green); color: #05281e; }
-    .btn-danger-ghost { background: transparent; color: var(--accent-red); border-color: rgba(239, 68, 68, 0.35); }
-    .btn-sm { min-height: 36px; padding: 7px 12px; font-size: 12.5px; width: auto; }
+    .btn-success { background: var(--cc-green); color: #05281e; }
+    .btn-danger-ghost { background: transparent; color: var(--cc-red); border-color: rgba(239, 68, 68, 0.35); }
+    .btn-sm { min-height: 34px; padding: 6px 11px; font-size: 12px; width: auto; }
 
-    /* Visual Format Chips Grid */
-    .format-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
+    /* CapCut Preview Stage + Multi-Track Timeline */
+    .cc-preview-stage {
+      background: #050608;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
+    .cc-canvas-frame {
+      width: 170px;
+      height: 290px;
+      border-radius: 12px;
+      background: linear-gradient(160deg, #161b26 0%, #090b10 100%);
+      border: 1px solid var(--border-strong);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .cc-canvas-frame.ratio-16-9 { width: 280px; height: 158px; }
+    .cc-canvas-frame.ratio-1-1 { width: 220px; height: 220px; }
+
+    .cc-canvas-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: var(--cc-cyan);
+      align-self: center;
+    }
+    .cc-canvas-sticker {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fde047;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.85);
+    }
+    .cc-canvas-caption {
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.72);
+      padding: 5px 8px;
+      border-radius: 7px;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .cc-transport {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Multi-Track Timeline */
+    .cc-timeline-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      margin-bottom: 10px;
+      position: relative;
+      overflow-x: auto;
+    }
+    .cc-track-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      min-height: 34px;
+    }
+    .cc-track-row:last-child { margin-bottom: 0; }
+    .cc-track-lbl {
+      width: 54px;
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .cc-track-lane {
+      flex: 1;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+    .cc-clip-block {
+      flex: 1 0 78px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 5px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #f1f5f9;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cc-clip-block.active {
+      border-color: var(--cc-cyan);
+      background: rgba(0, 229, 255, 0.16);
+      color: var(--cc-cyan);
+    }
+    .cc-audio-bar {
+      flex: 1;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 11px;
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+    .cc-text-bar {
+      flex: 1;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 11px;
+      color: #fde68a;
+      font-weight: 600;
+    }
+    .cc-fx-bar {
+      flex: 1;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 11px;
+      color: #a5f3fc;
+      font-weight: 600;
+    }
+
+    /* CapCut Tool Strip */
+    .cc-toolbar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 2px 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .cc-toolbar::-webkit-scrollbar { display: none; }
+    .cc-tool-btn {
+      flex: 0 0 auto;
+      min-width: 68px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .cc-tool-btn.active {
+      background: var(--cc-cyan-soft);
+      border-color: var(--cc-cyan);
+      color: var(--cc-cyan);
+    }
+
+    .tool-panel { display: none; }
+    .tool-panel.active { display: block; }
+
+    /* Format Chips */
+    .format-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
     .format-chip {
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 10px 8px;
+      border-radius: 11px;
+      padding: 9px 6px;
       text-align: center;
       cursor: pointer;
       color: var(--text-secondary);
       font-family: inherit;
-      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
     }
+    .format-chip .fc-icon { font-size: 16px; display: block; margin-bottom: 2px; }
+    .format-chip .fc-name { font-size: 11px; font-weight: 700; display: block; }
+    .format-chip.active { background: var(--cc-cyan-soft); border-color: var(--cc-cyan); color: var(--text-primary); }
 
-    .format-chip .fc-icon { font-size: 18px; display: block; margin-bottom: 3px; }
-    .format-chip .fc-name { font-size: 11.5px; font-weight: 700; display: block; line-height: 1.25; }
-
-    .format-chip.active {
-      background: var(--accent-amber-soft);
-      border-color: rgba(245, 158, 11, 0.65);
-      color: var(--text-primary);
-    }
-
-    /* Niche Cards with Visual Thumbnail Preview */
-    .niche-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
-
+    /* Niche Cards */
+    .niche-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
     .niche-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 12px;
       display: grid;
-      grid-template-columns: 92px 1fr;
+      grid-template-columns: 88px 1fr;
       gap: 12px;
-      align-items: stretch;
     }
-
     .niche-thumb {
-      width: 92px;
-      min-height: 138px;
+      width: 88px;
+      min-height: 130px;
       border-radius: 10px;
       padding: 8px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255,255,255,0.12);
     }
-
     .niche-thumb.amber-dark { background: linear-gradient(160deg, #291d09 0%, #0f1218 100%); }
     .niche-thumb.emerald-gold { background: linear-gradient(160deg, #064e3b 0%, #111827 100%); }
     .niche-thumb.crimson-slate { background: linear-gradient(160deg, #7f1d1d 0%, #0f172a 100%); }
     .niche-thumb.cyan-navy { background: linear-gradient(160deg, #0c4a6e 0%, #090d16 100%); }
+    .thumb-badge { font-family: var(--font-mono); font-size: 9px; font-weight: 700; padding: 2px 5px; border-radius: 4px; background: rgba(0,0,0,0.6); color: #fff; align-self: flex-start; text-transform: uppercase; }
+    .thumb-overlay { font-size: 11.5px; font-weight: 800; line-height: 1.15; color: #fde68a; text-transform: uppercase; }
+    .thumb-caption { font-size: 9.5px; color: rgba(255,255,255,0.75); }
+    .niche-name { margin: 0 0 4px; font-size: 13.5px; font-weight: 700; }
+    .score-badge { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--cc-green-soft); color: var(--cc-green); }
+    .niche-hook { margin: 4px 0 10px; font-size: 12px; color: var(--text-secondary); }
+    .niche-actions { display: flex; gap: 6px; }
 
-    .thumb-badge {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: rgba(0, 0, 0, 0.55);
-      color: #fff;
-      align-self: flex-start;
-      text-transform: uppercase;
-    }
-
-    .thumb-overlay {
-      font-size: 12px;
-      font-weight: 800;
-      line-height: 1.15;
-      color: #fde68a;
-      text-transform: uppercase;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.85);
-      margin: 6px 0;
-    }
-
-    .thumb-caption {
-      font-size: 9.5px;
-      color: rgba(255,255,255,0.75);
-      line-height: 1.2;
-    }
-
-    .niche-body { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
-    .niche-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-    .niche-name { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.3; }
-    .score-badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--accent-green-soft);
-      color: var(--accent-green);
-      white-space: nowrap;
-    }
-    .niche-hook { margin: 0 0 10px; font-size: 12.5px; color: var(--text-secondary); line-height: 1.4; }
-    .niche-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-
-    /* Mode Switch & Stage Tabs */
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 5px;
-      margin-bottom: 14px;
-    }
-
-    .mode-btn {
-      min-height: 40px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--text-secondary);
+    /* Voice Row */
+    .voice-input-row { display: flex; gap: 6px; align-items: center; }
+    .voice-input-row select { flex: 1; min-width: 0; }
+    .demo-voice-btn {
+      flex-shrink: 0;
+      height: 40px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--cc-cyan);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
-    .mode-btn.active {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      box-shadow: inset 0 0 0 1px var(--border-strong);
-    }
-
-    .stage-tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-      scrollbar-width: none;
-    }
-    .stage-tabs::-webkit-scrollbar { display: none; }
-
-    .stage-tab {
-      flex: 0 0 auto;
-      padding: 8px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-input);
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .stage-tab.active {
-      background: var(--accent-amber-soft);
-      border-color: rgba(245, 158, 11, 0.5);
-      color: var(--accent-amber);
-    }
-
-    .stage-panel { display: none; }
-    .stage-panel.active { display: block; }
-
-    .scene-item {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .scene-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-    .scene-badge { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--accent-amber); }
+    .demo-voice-btn.playing { background: var(--cc-cyan); color: #05080b; border-color: var(--cc-cyan); }
 
     /* Sliders & Toggles */
-    .slider-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    input[type="range"] { width: 100%; accent-color: var(--accent-amber); }
-    .range-val { font-family: var(--font-mono); font-size: 12px; min-width: 52px; text-align: right; }
+    .slider-row { display: flex; align-items: center; gap: 10px; }
+    input[type="range"] { width: 100%; accent-color: var(--cc-cyan); }
+    .range-val { font-family: var(--font-mono); font-size: 12px; min-width: 48px; text-align: right; }
 
     .toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 12px;
+      padding: 9px 12px;
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
     }
-
-    .switch { position: relative; width: 46px; height: 26px; display: inline-block; }
+    .switch { position: relative; width: 44px; height: 24px; display: inline-block; }
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider-pill { position: absolute; inset: 0; background: var(--border-strong); border-radius: 999px; transition: 0.2s; cursor: pointer; }
-    .slider-pill::before { content: ""; position: absolute; height: 20px; width: 20px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
-    .switch input:checked + .slider-pill { background: var(--accent-green); }
+    .slider-pill::before { content: ""; position: absolute; height: 18px; width: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+    .switch input:checked + .slider-pill { background: var(--cc-cyan); }
     .switch input:checked + .slider-pill::before { transform: translateX(20px); }
 
-    /* Builds & In-App Log Terminal */
-    .run-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .run-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .run-pill {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
-    }
-    .run-pill.running { background: var(--accent-blue-soft); color: var(--accent-blue); }
-    .run-pill.success { background: var(--accent-green-soft); color: var(--accent-green); }
-    .run-pill.failed { background: var(--accent-red-soft); color: var(--accent-red); }
-
-    .time-metrics {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 10px 0;
-    }
-    .time-pill {
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: 9px;
-      padding: 8px 10px;
-      font-size: 12px;
-    }
-    .time-pill span { display: block; font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; }
-    .time-pill strong { font-family: var(--font-mono); font-size: 13.5px; color: var(--text-primary); }
-
-    .progress-track { width: 100%; height: 7px; background: var(--bg-input); border-radius: 999px; overflow: hidden; margin: 10px 0; }
-    .progress-fill { height: 100%; background: var(--accent-amber); transition: width 0.35s ease; }
-
-    .steps-timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin: 10px 0;
-      font-size: 12.5px;
-    }
-    .step-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 9px;
-      border-radius: 8px;
-      background: var(--bg-input);
-    }
-    .step-name { display: flex; align-items: center; gap: 7px; }
+    /* Builds & Logs */
+    .run-box { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; }
+    .run-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .run-pill { font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; text-transform: uppercase; }
+    .run-pill.running { background: var(--cc-cyan-soft); color: var(--cc-cyan); }
+    .run-pill.success { background: var(--cc-green-soft); color: var(--cc-green); }
+    .run-pill.failed { background: var(--cc-red-soft); color: var(--cc-red); }
+    .time-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+    .time-pill { background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 9px; padding: 8px 10px; }
+    .time-pill span { display: block; font-size: 10px; color: var(--text-muted); text-transform: uppercase; }
+    .time-pill strong { font-family: var(--font-mono); font-size: 13px; }
+    .progress-track { width: 100%; height: 6px; background: var(--bg-input); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .progress-fill { height: 100%; background: var(--cc-cyan); transition: width 0.35s ease; }
+    .steps-timeline { display: flex; flex-direction: column; gap: 5px; margin: 10px 0; font-size: 12px; }
+    .step-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 9px; border-radius: 8px; background: var(--bg-input); }
     .step-dur { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
-
     .log-terminal {
-      background: #07090c;
+      background: #06070a;
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
       padding: 10px;
@@ -501,7 +583,7 @@
       margin-top: 10px;
     }
 
-    /* Bottom Navigation Bar */
+    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -509,7 +591,7 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 540px;
-      background: rgba(20, 23, 31, 0.96);
+      background: rgba(19, 21, 28, 0.96);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border-subtle);
@@ -518,13 +600,12 @@
       padding: 6px 8px calc(8px + var(--safe-bottom));
       z-index: 40;
     }
-
     .nav-item {
       border: none;
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       padding: 6px 4px;
       display: flex;
@@ -534,14 +615,14 @@
       cursor: pointer;
       border-radius: 10px;
     }
-    .nav-item svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
-    .nav-item.active { color: var(--accent-amber); background: var(--accent-amber-soft); }
+    .nav-item svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .nav-item.active { color: var(--cc-cyan); background: var(--cc-cyan-soft); }
 
-    /* Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.74);
       backdrop-filter: blur(4px);
       z-index: 50;
       display: none;
@@ -563,7 +644,7 @@
 
     .toast {
       position: fixed;
-      bottom: calc(78px + var(--safe-bottom));
+      bottom: calc(76px + var(--safe-bottom));
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: var(--bg-elevated);
@@ -583,134 +664,79 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .hidden { display: none !important; }
-    .helper-text { font-size: 12px; color: var(--text-muted); margin-top: 5px; }
-    .spinner {
-      width: 15px; height: 15px;
-      border: 2px solid rgba(255,255,255,0.25);
-      border-top-color: currentColor;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      display: inline-block;
-    }
+    .spinner { width: 15px; height: 15px; border: 2px solid rgba(255,255,255,0.25); border-top-color: currentColor; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .voice-input-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-    .voice-input-row select { flex: 1; min-width: 0; }
-    .demo-voice-btn {
-      flex-shrink: 0;
-      height: 42px;
-      padding: 0 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elevated);
-      color: var(--accent-amber);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .demo-voice-btn.playing {
-      background: var(--accent-amber);
-      color: #111317;
-      border-color: var(--accent-amber);
-    }
-
-    /* Desktop Top Navigation (hidden on mobile) */
-    .desktop-nav {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 4px;
-    }
-    .desktop-nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 16px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .desktop-nav-btn.active {
-      background: var(--accent-amber-soft);
-      color: var(--accent-amber);
-    }
-
-    /* Responsive Desktop Layout (>= 900px) */
     @media (min-width: 900px) {
-      .app-shell {
-        max-width: 1120px;
-        padding: 18px 28px 44px;
-      }
+      .app-shell { max-width: 1160px; padding: 16px 28px 40px; }
       .bottom-nav { display: none; }
       .desktop-nav { display: flex; }
-      .niche-list {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-      }
-      .format-grid {
-        grid-template-columns: repeat(6, 1fr);
-      }
+      .niche-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .format-grid { grid-template-columns: repeat(6, 1fr); }
+      .cc-editor-desktop-grid { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
       .modal-backdrop { align-items: center; }
-      .modal-sheet {
-        border-radius: 20px;
-        border: 1px solid var(--border-strong);
-        max-width: 520px;
-      }
+      .modal-sheet { border-radius: 20px; border: 1px solid var(--border-strong); max-width: 520px; }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Bar -->
+    <!-- CapCut Top Bar -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <polygon points="7,4 20,12 7,20" fill="#f59e0b"/>
-          </svg>
-        </div>
+        <div class="brand-mark" aria-hidden="true">CC</div>
         <div>
-          <h1 class="brand-title">Viral Video Factory</h1>
-          <span class="brand-sub">Bilingual Creator Studio</span>
+          <h1 class="brand-title">CapCut AI Studio</h1>
+          <span class="brand-sub">Viral Video Factory</span>
         </div>
       </div>
+
       <nav class="desktop-nav" aria-label="Desktop Navigation">
-        <button type="button" class="desktop-nav-btn active" data-tab="discover">Discover</button>
-        <button type="button" class="desktop-nav-btn" data-tab="create">Create</button>
-        <button type="button" class="desktop-nav-btn" data-tab="tools">Tools</button>
+        <button type="button" class="desktop-nav-btn active" data-tab="home">Home</button>
+        <button type="button" class="desktop-nav-btn" data-tab="editor">Studio Editor</button>
+        <button type="button" class="desktop-nav-btn" data-tab="tools">AI Clipper</button>
         <button type="button" class="desktop-nav-btn" data-tab="builds">Builds &amp; Logs</button>
       </nav>
-      <button type="button" id="openSettingsBtn" class="icon-btn" aria-label="Open API and GitHub settings">
-        <span id="connDot" class="status-dot warn"></span>
-        <span>Keys</span>
-      </button>
+
+      <div class="top-actions">
+        <button type="button" id="openSettingsBtn" class="icon-btn" aria-label="API Keys">
+          <span id="connDot" class="status-dot warn"></span>
+          <span>Keys</span>
+        </button>
+        <button type="button" id="openExportBtn" class="export-top-btn">
+          <span>Export 1080p</span>
+        </button>
+      </div>
     </header>
 
     <div id="setupBanner" class="setup-banner">
-      <p>Connect your <strong>Gemini API Key</strong> &amp; <strong>GitHub Token</strong> (saved locally on your phone).</p>
+      <p>Connect your <strong>Gemini API Key</strong> &amp; <strong>GitHub Token</strong> to render videos.</p>
       <button type="button" id="bannerSetupBtn" class="btn btn-primary btn-sm">Setup</button>
     </div>
 
-    <!-- TAB 1: DISCOVER (1-CLICK NICHE HUNTER + VISUAL THUMBNAILS) -->
-    <section id="view-discover" class="view-section active">
+    <!-- TAB 1: HOME (CAPCUT "+ NEW PROJECT", SHORTCUTS & NICHE HUNTER) -->
+    <section id="view-home" class="view-section active">
+      <button type="button" id="heroNewProjectBtn" class="cc-hero">
+        <div>
+          <h2 class="cc-hero-title">+ New Project</h2>
+          <p class="cc-hero-sub">Open CapCut Timeline &amp; AI Brain Studio</p>
+        </div>
+        <div class="cc-plus">+</div>
+      </button>
+
+      <div class="quick-strip">
+        <button type="button" class="quick-tile" id="qsBrainBtn"><span class="qt-ico">🧠</span><span class="qt-lbl">AI Brain</span></button>
+        <button type="button" class="quick-tile" id="qsClipperBtn"><span class="qt-ico">✂️</span><span class="qt-lbl">Auto Clipper</span></button>
+        <button type="button" class="quick-tile" id="qsMonologueBtn"><span class="qt-ico">🎭</span><span class="qt-lbl">Monologue</span></button>
+        <button type="button" class="quick-tile" id="qsAdBtn"><span class="qt-ico">📢</span><span class="qt-lbl">Product Ad</span></button>
+      </div>
+
+      <!-- 1-Click Niche Hunter with Visual Thumbnails -->
       <div class="card">
         <div class="card-header">
           <div>
             <h2 class="card-title">1-Click Viral Niche Hunter</h2>
-            <p class="card-subtitle">Live trends + thumbnail preview cards</p>
+            <p class="card-subtitle">Live trends + 9:16 thumbnail previews</p>
           </div>
           <button type="button" id="demoNichesBtn" class="btn btn-secondary btn-sm">Demo</button>
         </div>
@@ -718,14 +744,14 @@
         <div class="row-2 field-group">
           <div>
             <label class="field-label" for="seedKeyword">Seed Keyword</label>
-            <input id="seedKeyword" type="text" placeholder="space, song, kids..." />
+            <input id="seedKeyword" type="text" placeholder="space, song, kids, monologue..." />
           </div>
           <div>
-            <label class="field-label" for="hunterLang">Target Language</label>
+            <label class="field-label" for="hunterLang">Language</label>
             <select id="hunterLang">
               <option value="hindi">Hindi (हिन्दी)</option>
               <option value="hinglish" selected>Hinglish</option>
-              <option value="english">English (India)</option>
+              <option value="english">English</option>
             </select>
           </div>
         </div>
@@ -738,290 +764,225 @@
       </div>
     </section>
 
-    <!-- TAB 2: CREATE (AI BRAIN AUTO-PILOT, AUTO EXECUTIVE & FULL MANUAL STUDIO) -->
-    <section id="view-create" class="view-section">
-      <div class="card" style="border-color: rgba(245, 158, 11, 0.4);">
-        <div class="card-header" style="margin-bottom:8px;">
-          <div>
-            <h2 class="card-title">🧠 AI Brain Auto-Pilot</h2>
-            <p class="card-subtitle">Decides niche, script, cast, background, style, voice &amp; per-scene emotions on its own</p>
-          </div>
-        </div>
-        <div class="row-2 field-group">
-          <input id="brainIdeaInput" type="text" placeholder="Optional idea (or leave blank for trending)" />
-          <button type="button" id="launchBrainBtn" class="btn btn-primary btn-sm" style="width:100%;">Let AI Brain Create</button>
-        </div>
-      </div>
-
-      <div class="mode-switch" role="tablist" aria-label="Operating Mode">
-        <button type="button" id="modeAutoBtn" class="mode-btn active" role="tab" aria-selected="true">
-          Full Auto Mode
-        </button>
-        <button type="button" id="modeManualBtn" class="mode-btn" role="tab" aria-selected="false">
-          Full Manual Studio
-        </button>
-      </div>
-
-      <!-- MODE A: AUTO -->
-      <div id="autoPanel" class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Executive Auto Producer</h2>
-            <p class="card-subtitle">Pick format, style, character, duration &amp; emotion</p>
-          </div>
-        </div>
-
-        <label class="field-label">YouTube Video Format</label>
-        <div id="autoFormatGrid" class="format-grid">
-          <button type="button" class="format-chip active" data-style="auto"><span class="fc-icon">✨</span><span class="fc-name">AI Auto</span></button>
-          <button type="button" class="format-chip" data-style="dramatic-monologue"><span class="fc-icon">🎭</span><span class="fc-name">Monologue</span></button>
-          <button type="button" class="format-chip" data-style="advertisement"><span class="fc-icon">📢</span><span class="fc-name">Product Ad</span></button>
-          <button type="button" class="format-chip" data-style="song"><span class="fc-icon">🎵</span><span class="fc-name">Song / Beat</span></button>
-          <button type="button" class="format-chip" data-style="lyric-video"><span class="fc-icon">🎤</span><span class="fc-name">Lyric Video</span></button>
-          <button type="button" class="format-chip" data-style="3d"><span class="fc-icon">🧊</span><span class="fc-name">3D Motion</span></button>
-          <button type="button" class="format-chip" data-style="2d-kids"><span class="fc-icon">🧸</span><span class="fc-name">2D Kids</span></button>
-          <button type="button" class="format-chip" data-style="realistic"><span class="fc-icon">🎬</span><span class="fc-name">Realistic</span></button>
-          <button type="button" class="format-chip" data-style="faceless-facts"><span class="fc-icon">🔥</span><span class="fc-name">Top Facts</span></button>
-          <button type="button" class="format-chip" data-style="storytelling"><span class="fc-icon">📖</span><span class="fc-name">Storytelling</span></button>
-          <button type="button" class="format-chip" data-style="quiz-trivia"><span class="fc-icon">❓</span><span class="fc-name">Quiz / Trivia</span></button>
-          <button type="button" class="format-chip" data-style="motivational"><span class="fc-icon">⚡</span><span class="fc-name">Motivational</span></button>
-        </div>
-
-        <div class="row-2 field-group">
-          <div>
-            <label class="field-label" for="autoNiche">Niche</label>
-            <select id="autoNiche">
-              <option value="General Viral" selected>Auto / Trending</option>
-              <option value="Motivation & Mindset">Motivation &amp; Mindset</option>
-              <option value="Indian History & Mythology">Indian History / Epic</option>
-              <option value="Space & Science">Space &amp; Science</option>
-              <option value="Kids Stories & Rhymes">Kids Stories &amp; Rhymes</option>
-              <option value="Product & Brand Ad">Product / Brand Ad</option>
-              <option value="Finance & Business">Finance &amp; Business</option>
-              <option value="Tech & AI">Tech &amp; AI</option>
-              <option value="Health & Fitness">Health &amp; Fitness</option>
-              <option value="Music & Song">Music &amp; Song</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-label" for="autoVisualStyle">Visual Style</label>
-            <select id="autoVisualStyle">
-              <option value="auto" selected>Auto Match</option>
-              <option value="3d-pixar">3D Pixar / Character</option>
-              <option value="2d-anime">2D Anime Motion</option>
-              <option value="2d-kids">2D Kids Cartoon</option>
-              <option value="cinematic-realistic">Cinematic Realistic</option>
-              <option value="devotional-mythology">Mythology / Epic Royal</option>
-              <option value="cyberpunk-neon">Cyberpunk / Neon Stage</option>
-              <option value="motion-infographic">Motion Infographic</option>
-              <option value="whiteboard">Whiteboard Sketch</option>
-              <option value="comic-pop">Comic Book Pop</option>
-              <option value="faceless-dark">Dark Mystery</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="row-2 field-group">
-          <div>
-            <label class="field-label" for="autoDuration">Video Duration</label>
-            <select id="autoDuration">
-              <option value="15">15 sec (Quick Hook)</option>
-              <option value="30" selected>30 sec (Standard Short)</option>
-              <option value="45">45 sec (Story Short)</option>
-              <option value="60">60 sec (Full Short)</option>
-              <option value="90">90 sec (Mini Explainer)</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-label" for="autoPersonRole">Person in Video</label>
-            <select id="autoPersonRole">
-              <option value="" selected>Auto Character</option>
-              <option value="Warrior King / Epic Leader">Warrior King / Epic Leader</option>
-              <option value="Young Indian Male Creator">Young Indian Male</option>
-              <option value="Young Indian Female Creator">Young Indian Female</option>
-              <option value="Cute Animated Kid">Cute Kid / Child</option>
-              <option value="3D Mascot / Robot">3D Mascot / Robot</option>
-              <option value="Wise Guru / Elder">Wise Elder / Guru</option>
-              <option value="Fitness Coach">Fitness Coach</option>
-              <option value="Tech Founder">Tech Founder</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="autoPersonDesc">Person Appearance &amp; Scene Description (optional)</label>
-          <input id="autoPersonDesc" type="text" placeholder="e.g. Royal golden crown, dramatic sunset palace, intense gaze" />
-        </div>
-
-        <div id="autoAdFields" class="field-group hidden" style="background:var(--bg-input); padding:12px; border-radius:12px; border:1px solid var(--border-subtle);">
-          <label class="field-label" style="color:var(--accent-amber);">Advertisement Details</label>
-          <div class="row-2 field-group">
-            <input id="adProduct" type="text" placeholder="Product / Brand Name" />
-            <input id="adOffer" type="text" placeholder="Key Benefit / 50% Off" />
-          </div>
-          <input id="adCta" type="text" placeholder="Call-to-Action (e.g. Shop Now — Link in Bio)" />
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="autoPrompt">Topic, Monologue, Song Idea, or Viral Hook</label>
-          <textarea id="autoPrompt" placeholder="e.g. Epic Hindi monologue about building an empire for parents, or an upbeat Hinglish song"></textarea>
-        </div>
-
-        <div class="row-2 field-group">
-          <div>
-            <label class="field-label" for="autoLang">Language</label>
-            <select id="autoLang">
-              <option value="hindi">Hindi (हिन्दी)</option>
-              <option value="hinglish" selected>Hinglish</option>
-              <option value="english">English</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-label" for="autoEmotion">Voice Emotion</label>
-            <select id="autoEmotion">
-              <option value="auto" selected>Auto Match</option>
-              <option value="dramatic">Dramatic / Epic Monologue</option>
-              <option value="excited">Excited / High Energy</option>
-              <option value="cheerful">Cheerful / Happy</option>
-              <option value="emotional">Emotional / Deep</option>
-              <option value="calm">Calm / Storyteller</option>
-              <option value="angry-intense">Intense / Commanding</option>
-              <option value="ad-hype">Sales / Ad Hype</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="row-2 field-group">
-          <div>
-            <label class="field-label" for="autoVoice">Natural Neural Voice</label>
-            <div class="voice-input-row">
-              <select id="autoVoice">
-                <option value="auto" selected>Auto Match</option>
-                <option value="female">Swara (Hindi Female)</option>
-                <option value="male">Madhur (Hindi Male)</option>
-                <option value="child">Child Expressive</option>
-                <option value="en-IN-NeerjaExpressiveNeural">Neerja (IN English F)</option>
-                <option value="en-IN-PrabhatNeural">Prabhat (IN English M)</option>
-                <option value="en-US-JennyNeural">Jenny (US Story F)</option>
-                <option value="en-US-GuyNeural">Guy (US Doc M)</option>
-                <option value="en-US-AriaNeural">Aria (US Energetic F)</option>
-                <option value="en-US-DavisNeural">Davis (US Dramatic M)</option>
-                <option value="en-GB-SoniaNeural">Sonia (UK Doc F)</option>
-                <option value="en-GB-RyanNeural">Ryan (UK Narrator M)</option>
-                <option value="ta-IN-PallaviNeural">Pallavi (Tamil F)</option>
-                <option value="te-IN-ShrutiNeural">Shruti (Telugu F)</option>
-                <option value="bn-IN-TanishaaNeural">Tanishaa (Bengali F)</option>
-                <option value="mr-IN-AarohiNeural">Aarohi (Marathi F)</option>
-              </select>
-              <button type="button" id="autoVoiceDemoBtn" class="demo-voice-btn" title="Play 5s voice demo">▶ 5s</button>
+    <!-- TAB 2: CAPCUT STUDIO EDITOR (PREVIEW CANVAS + MULTI-TRACK TIMELINE + BOTTOM TOOLBAR) -->
+    <section id="view-editor" class="view-section">
+      <div class="cc-editor-desktop-grid">
+        <!-- Left/Top: Preview Stage + Multi-Track Timeline -->
+        <div>
+          <div class="cc-preview-stage">
+            <div id="previewCanvasFrame" class="cc-canvas-frame">
+              <span id="previewBadge" class="cc-canvas-badge">9:16 · 1080p</span>
+              <div id="previewSticker" class="cc-canvas-sticker"></div>
+              <div id="previewCaption" class="cc-canvas-caption">Scene 1: Tap play or edit below</div>
             </div>
-          </div>
-          <div>
-            <label class="field-label" for="autoUpload">YouTube Export</label>
-            <select id="autoUpload">
-              <option value="no" selected>Download Only (.mp4 / .zip)</option>
-              <option value="private">Save YouTube Private Draft</option>
-              <option value="public">Publish YouTube Public Short</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="autoEditingCut">Pro Editing Cut &amp; Transition (12 Cuts)</label>
-          <select id="autoEditingCut">
-            <option value="auto" selected>AI Brain Auto-Select Cut</option>
-            <option value="punch-in">Punch-In (Zoom Emphasis)</option>
-            <option value="j-cut">J-Cut (Audio Leads Video)</option>
-            <option value="l-cut">L-Cut (Audio Trails Video)</option>
-            <option value="jump-cut">Jump Cut (Remove Pauses)</option>
-            <option value="smash-cut">Smash Cut (Shock Flash)</option>
-            <option value="match-cut">Match Cut (Shape/Zoom Flow)</option>
-            <option value="invisible-cut">Invisible / Whip Cut</option>
-            <option value="cut-on-action">Cut on Action</option>
-            <option value="cross-cut">Cross Cut (Parallel Tension)</option>
-            <option value="insert">Insert Shot (Close-up Detail)</option>
-            <option value="cutaway">Cutaway / B-Roll</option>
-            <option value="hard-cut">Hard Cut (Direct Switch)</option>
-          </select>
-        </div>
-
-        <button type="button" id="launchAutoBtn" class="btn btn-primary">
-          Launch Autonomous Build
-        </button>
-      </div>
-
-      <!-- MODE B: MANUAL STUDIO -->
-      <div id="manualPanel" class="card hidden">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Full Manual Studio</h2>
-            <p class="card-subtitle">Pro YouTube controls across 5 stages</p>
-          </div>
-          <button type="button" id="aiDraftStudioBtn" class="btn btn-secondary btn-sm">AI Draft</button>
-        </div>
-
-        <div class="stage-tabs" role="tablist">
-          <button type="button" class="stage-tab active" data-stage="1">1. Script</button>
-          <button type="button" class="stage-tab" data-stage="2">2. Voice &amp; Beat</button>
-          <button type="button" class="stage-tab" data-stage="3">3. Visuals</button>
-          <button type="button" class="stage-tab" data-stage="4">4. Captions</button>
-          <button type="button" class="stage-tab" data-stage="5">5. Export</button>
-        </div>
-
-        <!-- Stage 1 -->
-        <div id="stage-1" class="stage-panel active">
-          <div class="row-2 field-group">
-            <div>
-              <label class="field-label" for="manualFormat">Video Format</label>
-              <select id="manualFormat">
-                <option value="3d">3D Motion Graphics</option>
-                <option value="song">Song / Music Video (Beat-Synced)</option>
-                <option value="lyric-video">Lyric Video</option>
-                <option value="2d-kids">2D Kids Cartoon</option>
-                <option value="realistic">Realistic Cinema</option>
-                <option value="faceless-facts">Faceless Top Facts</option>
-                <option value="storytelling">Storytelling</option>
-                <option value="quiz-trivia">Quiz &amp; Trivia</option>
-                <option value="motivational">Motivational Edit</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-label" for="manualPacing">Cut Pacing</label>
-              <select id="manualPacing">
-                <option value="fast" selected>Fast Viral (2-3s)</option>
-                <option value="balanced">Balanced (4-5s)</option>
-                <option value="cinematic">Cinematic (6-8s)</option>
-              </select>
+            <div class="cc-transport">
+              <button type="button" id="previewPlayBtn" class="btn btn-secondary btn-sm">▶ Play Preview</button>
+              <span id="previewTimecode">00:00 / 00:15</span>
             </div>
           </div>
 
-          <div class="field-group">
-            <label class="field-label" for="manualHook">0–3s Hook / Opening Chorus</label>
-            <input id="manualHook" type="text" placeholder="Wait until you hear this..." />
+          <!-- CapCut Multi-Track Timeline -->
+          <div class="cc-timeline-wrap">
+            <div class="cc-track-row">
+              <span class="cc-track-lbl">Video</span>
+              <div id="timelineVideoLane" class="cc-track-lane"></div>
+            </div>
+            <div class="cc-track-row">
+              <span class="cc-track-lbl">Audio</span>
+              <div class="cc-track-lane">
+                <div id="timelineAudioBar" class="cc-audio-bar">🎙️ Hinglish · Swara · Pop Beat (120 BPM)</div>
+              </div>
+            </div>
+            <div class="cc-track-row">
+              <span class="cc-track-lbl">Text</span>
+              <div class="cc-track-lane">
+                <div id="timelineTextBar" class="cc-text-bar">🔤 Auto Captions: 3-Word Karaoke</div>
+              </div>
+            </div>
+            <div class="cc-track-row">
+              <span class="cc-track-lbl">FX/Cut</span>
+              <div class="cc-track-lane">
+                <div id="timelineFxBar" class="cc-fx-bar">✨ Punch-In Cut · Original Filter</div>
+              </div>
+            </div>
           </div>
-
-          <div id="manualScenesList"></div>
-          <button type="button" id="addSceneBtn" class="btn btn-secondary btn-sm">+ Add Scene</button>
         </div>
 
-        <!-- Stage 2 -->
-        <div id="stage-2" class="stage-panel">
-          <div class="row-2 field-group">
-            <div>
-              <label class="field-label" for="manualLang">Language</label>
-              <select id="manualLang">
-                <option value="hindi">Hindi (हिन्दी)</option>
-                <option value="hinglish" selected>Hinglish</option>
-                <option value="english">English</option>
-              </select>
+        <!-- Right/Bottom: CapCut Bottom Toolbar + Tool Inspector Panels -->
+        <div>
+          <div class="cc-toolbar" role="tablist">
+            <button type="button" class="cc-tool-btn active" data-tool="ai-auto"><span>🧠</span><span>AI Auto</span></button>
+            <button type="button" class="cc-tool-btn" data-tool="edit"><span>✂️</span><span>Edit/Scenes</span></button>
+            <button type="button" class="cc-tool-btn" data-tool="audio"><span>🎵</span><span>Audio/Voice</span></button>
+            <button type="button" class="cc-tool-btn" data-tool="text"><span>🔤</span><span>Text/Cap</span></button>
+            <button type="button" class="cc-tool-btn" data-tool="effects"><span>✨</span><span>FX/12 Cuts</span></button>
+            <button type="button" class="cc-tool-btn" data-tool="filters"><span>🎨</span><span>Filters</span></button>
+            <button type="button" class="cc-tool-btn" data-tool="ratio"><span>📐</span><span>Ratio</span></button>
+          </div>
+
+          <!-- TOOL 1: AI AUTO / AI BRAIN -->
+          <div id="tool-ai-auto" class="tool-panel active card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">AI Brain &amp; Auto Producer</h2>
+                <p class="card-subtitle">Select format, style, character, duration &amp; emotion — or leave blank for AI Brain</p>
+              </div>
+              <button type="button" id="aiDraftStudioBtn" class="btn btn-secondary btn-sm">AI Draft</button>
             </div>
-            <div>
-              <label class="field-label" for="manualVoice">Neural Voice (15)</label>
+
+            <div id="autoFormatGrid" class="format-grid">
+              <button type="button" class="format-chip active" data-style="auto"><span class="fc-icon">✨</span><span class="fc-name">AI Auto</span></button>
+              <button type="button" class="format-chip" data-style="dramatic-monologue"><span class="fc-icon">🎭</span><span class="fc-name">Monologue</span></button>
+              <button type="button" class="format-chip" data-style="advertisement"><span class="fc-icon">📢</span><span class="fc-name">Product Ad</span></button>
+              <button type="button" class="format-chip" data-style="song"><span class="fc-icon">🎵</span><span class="fc-name">Song / Beat</span></button>
+              <button type="button" class="format-chip" data-style="lyric-video"><span class="fc-icon">🎤</span><span class="fc-name">Lyric Video</span></button>
+              <button type="button" class="format-chip" data-style="3d"><span class="fc-icon">🧊</span><span class="fc-name">3D Motion</span></button>
+              <button type="button" class="format-chip" data-style="2d-kids"><span class="fc-icon">🧸</span><span class="fc-name">2D Kids</span></button>
+              <button type="button" class="format-chip" data-style="realistic"><span class="fc-icon">🎬</span><span class="fc-name">Realistic</span></button>
+              <button type="button" class="format-chip" data-style="faceless-facts"><span class="fc-icon">🔥</span><span class="fc-name">Top Facts</span></button>
+              <button type="button" class="format-chip" data-style="storytelling"><span class="fc-icon">📖</span><span class="fc-name">Storytelling</span></button>
+              <button type="button" class="format-chip" data-style="quiz-trivia"><span class="fc-icon">❓</span><span class="fc-name">Quiz / Trivia</span></button>
+              <button type="button" class="format-chip" data-style="motivational"><span class="fc-icon">⚡</span><span class="fc-name">Motivational</span></button>
+            </div>
+
+            <div class="row-2 field-group">
+              <div>
+                <label class="field-label" for="autoNiche">Niche</label>
+                <select id="autoNiche">
+                  <option value="General Viral" selected>Auto / Trending</option>
+                  <option value="Motivation & Mindset">Motivation &amp; Mindset</option>
+                  <option value="Indian History & Mythology">Indian History / Epic</option>
+                  <option value="Space & Science">Space &amp; Science</option>
+                  <option value="Kids Stories & Rhymes">Kids Stories &amp; Rhymes</option>
+                  <option value="Product & Brand Ad">Product / Brand Ad</option>
+                  <option value="Finance & Business">Finance &amp; Business</option>
+                  <option value="Tech & AI">Tech &amp; AI</option>
+                  <option value="Music & Song">Music &amp; Song</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="autoVisualStyle">Visual Style</label>
+                <select id="autoVisualStyle">
+                  <option value="auto" selected>Auto Match</option>
+                  <option value="3d-pixar">3D Pixar / Character</option>
+                  <option value="2d-anime">2D Anime Motion</option>
+                  <option value="2d-kids">2D Kids Cartoon</option>
+                  <option value="cinematic-realistic">Cinematic Realistic</option>
+                  <option value="devotional-mythology">Mythology / Epic Royal</option>
+                  <option value="cyberpunk-neon">Cyberpunk / Neon Stage</option>
+                  <option value="motion-infographic">Motion Infographic</option>
+                  <option value="comic-pop">Comic Book Pop</option>
+                  <option value="faceless-dark">Dark Mystery</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-2 field-group">
+              <div>
+                <label class="field-label" for="autoDuration">Video Duration</label>
+                <select id="autoDuration">
+                  <option value="15">15 sec</option>
+                  <option value="30" selected>30 sec</option>
+                  <option value="45">45 sec</option>
+                  <option value="60">60 sec</option>
+                  <option value="90">90 sec</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="autoPersonRole">Person in Video</label>
+                <select id="autoPersonRole">
+                  <option value="" selected>Auto Character</option>
+                  <option value="Warrior King / Epic Leader">Warrior King / Epic Leader</option>
+                  <option value="Young Indian Male Creator">Young Indian Male</option>
+                  <option value="Young Indian Female Creator">Young Indian Female</option>
+                  <option value="Cute Animated Kid">Cute Kid / Child</option>
+                  <option value="3D Mascot / Robot">3D Mascot / Robot</option>
+                  <option value="Wise Guru / Elder">Wise Elder / Guru</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="autoPersonDesc">Character Appearance &amp; Background</label>
+              <input id="autoPersonDesc" type="text" placeholder="e.g. Golden crown, dramatic sunset palace, intense gaze" />
+            </div>
+
+            <div id="autoAdFields" class="field-group hidden" style="background:var(--bg-input); padding:10px; border-radius:10px; border:1px solid var(--border-subtle);">
+              <label class="field-label" style="color:var(--cc-cyan);">Advertisement Details</label>
+              <div class="row-2 field-group">
+                <input id="adProduct" type="text" placeholder="Product Name" />
+                <input id="adOffer" type="text" placeholder="Key Benefit / Offer" />
+              </div>
+              <input id="adCta" type="text" placeholder="Call-to-Action (Shop Now)" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="autoPrompt">Topic / Idea (leave blank for AI Brain trending pick)</label>
+              <textarea id="autoPrompt" placeholder="e.g. Epic Hindi monologue, upbeat song, or leave blank for AI Brain Auto-Pilot"></textarea>
+            </div>
+
+            <button type="button" id="launchAutoBtn" class="btn btn-primary">
+              🧠 Generate with AI Brain
+            </button>
+          </div>
+
+          <!-- TOOL 2: EDIT / SCENES -->
+          <div id="tool-edit" class="tool-panel card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Scene &amp; Script Editor</h2>
+                <p class="card-subtitle">Edit individual timeline clips &amp; visual prompts</p>
+              </div>
+              <button type="button" id="addSceneBtn" class="btn btn-secondary btn-sm">+ Add Clip</button>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="manualHook">0–3s Hook / Opening Line</label>
+              <input id="manualHook" type="text" placeholder="Wait until you hear this..." />
+            </div>
+            <div id="manualScenesList"></div>
+            <button type="button" class="btn btn-primary manual-export-btn" data-export="no">Build Manual Timeline</button>
+          </div>
+
+          <!-- TOOL 3: AUDIO & VOICE -->
+          <div id="tool-audio" class="tool-panel card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Audio, Voice &amp; Beat</h2>
+                <p class="card-subtitle">Hindi, Hinglish &amp; English with Emotion Expression</p>
+              </div>
+            </div>
+            <div class="row-2 field-group">
+              <div>
+                <label class="field-label" for="autoLang">Language</label>
+                <select id="autoLang">
+                  <option value="hindi">Hindi (हिन्दी)</option>
+                  <option value="hinglish" selected>Hinglish</option>
+                  <option value="english">English</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="autoEmotion">Emotion Expression</label>
+                <select id="autoEmotion">
+                  <option value="auto" selected>Auto Match</option>
+                  <option value="dramatic">Dramatic / Epic</option>
+                  <option value="excited">Excited / Viral</option>
+                  <option value="cheerful">Cheerful / Happy</option>
+                  <option value="emotional">Emotional / Deep</option>
+                  <option value="calm">Calm / Storyteller</option>
+                  <option value="angry-intense">Intense / Commanding</option>
+                  <option value="ad-hype">Sales / Ad Hype</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="autoVoice">Natural Neural Voice (15)</label>
               <div class="voice-input-row">
-                <select id="manualVoice">
+                <select id="autoVoice">
+                  <option value="auto" selected>Auto Match</option>
                   <option value="female">Swara (Hindi Female)</option>
                   <option value="male">Madhur (Hindi Male)</option>
-                  <option value="child">Child (+24Hz Expressive)</option>
+                  <option value="child">Child Expressive</option>
                   <option value="en-IN-NeerjaExpressiveNeural">Neerja (IN English F)</option>
                   <option value="en-IN-PrabhatNeural">Prabhat (IN English M)</option>
                   <option value="en-US-JennyNeural">Jenny (US Story F)</option>
@@ -1035,347 +996,294 @@
                   <option value="bn-IN-TanishaaNeural">Tanishaa (Bengali F)</option>
                   <option value="mr-IN-AarohiNeural">Aarohi (Marathi F)</option>
                 </select>
-                <button type="button" id="manualVoiceDemoBtn" class="demo-voice-btn" title="Play 5s voice demo">▶ 5s</button>
+                <button type="button" id="autoVoiceDemoBtn" class="demo-voice-btn">▶ 5s</button>
+              </div>
+            </div>
+
+            <div class="row-2 field-group">
+              <div>
+                <label class="field-label" for="manualBgmMood">Music / Beat Genre</label>
+                <select id="manualBgmMood">
+                  <option value="pop-song" selected>Pop / Dance (120 BPM)</option>
+                  <option value="bollywood-vibe">Bollywood Groove (112 BPM)</option>
+                  <option value="hiphop-trap">Hip-Hop / Trap (96 BPM)</option>
+                  <option value="kids-rhyme">Kids Xylophone (116 BPM)</option>
+                  <option value="phonk-sigma">Phonk / Gym (130 BPM)</option>
+                  <option value="cinematic-epic">Cinematic Epic (100 BPM)</option>
+                  <option value="suspense-thriller">Suspense Pulse (92 BPM)</option>
+                  <option value="lofi-chill">Lo-Fi Chill (82 BPM)</option>
+                  <option value="devotional-flute">Devotional Calm (78 BPM)</option>
+                  <option value="none">Voice Only</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="manualBgmVol">Music Volume</label>
+                <div class="slider-row" style="margin-top:6px;">
+                  <input id="manualBgmVol" type="range" min="-30" max="-6" step="1" value="-12" />
+                  <span id="manualBgmVolVal" class="range-val">-12dB</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row-2 field-group">
+              <div>
+                <label class="field-label" for="manualSpeed">Speed</label>
+                <div class="slider-row"><input id="manualSpeed" type="range" min="0.8" max="1.3" step="0.05" value="1.05" /><span id="manualSpeedVal" class="range-val">1.05x</span></div>
+              </div>
+              <div>
+                <label class="field-label" for="manualPitch">Pitch</label>
+                <div class="slider-row"><input id="manualPitch" type="range" min="-10" max="25" step="1" value="0" /><span id="manualPitchVal" class="range-val">+0Hz</span></div>
               </div>
             </div>
           </div>
 
-          <div class="field-group">
-            <label class="field-label" for="manualEmotion">Voice Emotion Expression</label>
-            <select id="manualEmotion">
-              <option value="neutral" selected>Neutral / Natural</option>
-              <option value="dramatic">Dramatic / Epic Monologue</option>
-              <option value="excited">Excited / High Energy</option>
-              <option value="cheerful">Cheerful / Happy</option>
-              <option value="emotional">Emotional / Deep</option>
-              <option value="calm">Calm / Storyteller</option>
-              <option value="angry-intense">Intense / Commanding</option>
-              <option value="ad-hype">Sales / Ad Hype</option>
-            </select>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="manualSpeed">Speaking / Singing Speed</label>
-            <div class="slider-row">
-              <input id="manualSpeed" type="range" min="0.8" max="1.3" step="0.05" value="1.05" />
-              <span id="manualSpeedVal" class="range-val">1.05x</span>
+          <!-- TOOL 4: TEXT & AUTO CAPTIONS -->
+          <div id="tool-text" class="tool-panel card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Text, Auto Captions &amp; Stickers</h2>
+                <p class="card-subtitle">CapCut-style karaoke captions &amp; overlays</p>
+              </div>
+            </div>
+            <div class="field-group">
+              <div class="toggle-row">
+                <span>Auto Captions (Devanagari + Latin)</span>
+                <label class="switch"><input id="manualSubEnabled" type="checkbox" checked /><span class="slider-pill"></span></label>
+              </div>
+            </div>
+            <div class="row-2 field-group">
+              <div>
+                <label class="field-label" for="manualSubStyle">Caption Template</label>
+                <select id="manualSubStyle">
+                  <option value="karaoke" selected>3-Word Karaoke</option>
+                  <option value="mrbeast">MrBeast Bold Pop</option>
+                  <option value="hormozi">Hormozi Yellow</option>
+                  <option value="lyric-center">Center Song Lyrics</option>
+                  <option value="classic">Classic Bottom</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="manualSubSize">Font Size</label>
+                <div class="slider-row" style="margin-top:6px;"><input id="manualSubSize" type="range" min="14" max="30" step="1" value="20" /><span id="manualSubSizeVal" class="range-val">20px</span></div>
+              </div>
+            </div>
+            <div class="row-2 field-group">
+              <div>
+                <label class="field-label" for="manualSticker">Sticker / Badge Overlay</label>
+                <input id="manualSticker" type="text" placeholder="e.g. 🔥 VIRAL, PART 1" />
+              </div>
+              <div>
+                <label class="field-label" for="manualWatermark">Channel Watermark</label>
+                <input id="manualWatermark" type="text" placeholder="e.g. @MyChannel" />
+              </div>
             </div>
           </div>
 
-          <div class="field-group">
-            <label class="field-label" for="manualPitch">Voice Pitch Offset</label>
-            <div class="slider-row">
-              <input id="manualPitch" type="range" min="-10" max="25" step="1" value="0" />
-              <span id="manualPitchVal" class="range-val">+0Hz</span>
+          <!-- TOOL 5: EFFECTS & 12 EDITING CUTS -->
+          <div id="tool-effects" class="tool-panel card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Effects &amp; 12 Pro Editing Cuts</h2>
+                <p class="card-subtitle">J-Cut, L-Cut, Match Cut, Punch-In, Glitch &amp; Retro</p>
+              </div>
             </div>
-          </div>
-
-          <div class="row-2 field-group">
-            <div>
-              <label class="field-label" for="manualBgmMood">Music / Beat Genre</label>
-              <select id="manualBgmMood">
-                <option value="pop-song" selected>Pop / Dance (120 BPM)</option>
-                <option value="bollywood-vibe">Bollywood Groove (112 BPM)</option>
-                <option value="hiphop-trap">Hip-Hop / Trap (96 BPM)</option>
-                <option value="kids-rhyme">Kids Xylophone (116 BPM)</option>
-                <option value="phonk-sigma">Phonk / Gym (130 BPM)</option>
-                <option value="cinematic-epic">Cinematic Epic (100 BPM)</option>
-                <option value="suspense-thriller">Suspense Pulse (92 BPM)</option>
-                <option value="lofi-chill">Lo-Fi Chill (82 BPM)</option>
-                <option value="devotional-flute">Devotional Calm (78 BPM)</option>
-                <option value="none">Voice Only (No Music)</option>
+            <div class="field-group">
+              <label class="field-label" for="autoEditingCut">Pro Editing Cut &amp; Transition (12 Cuts)</label>
+              <select id="autoEditingCut">
+                <option value="auto" selected>AI Brain Auto-Select Cut</option>
+                <option value="punch-in">Punch-In (Zoom Emphasis)</option>
+                <option value="j-cut">J-Cut (Audio Leads Video)</option>
+                <option value="l-cut">L-Cut (Audio Trails Video)</option>
+                <option value="jump-cut">Jump Cut (Remove Pauses)</option>
+                <option value="smash-cut">Smash Cut (Shock Flash)</option>
+                <option value="match-cut">Match Cut (Zoom/Circle Flow)</option>
+                <option value="invisible-cut">Invisible / Whip Cut</option>
+                <option value="cut-on-action">Cut on Action</option>
+                <option value="cross-cut">Cross Cut (Parallel Tension)</option>
+                <option value="insert">Insert Shot (Close-Up)</option>
+                <option value="cutaway">Cutaway / B-Roll</option>
+                <option value="hard-cut">Hard Cut</option>
               </select>
             </div>
-            <div>
-              <label class="field-label" for="manualBgmVol">Music Volume</label>
-              <div class="slider-row" style="margin-top:8px;">
-                <input id="manualBgmVol" type="range" min="-30" max="-6" step="1" value="-12" />
-                <span id="manualBgmVolVal" class="range-val">-12dB</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Stage 3 -->
-        <div id="stage-3" class="stage-panel">
-          <div class="field-group">
-            <label class="field-label" for="manualAspect">Aspect Ratio</label>
-            <select id="manualAspect">
-              <option value="9:16" selected>9:16 Shorts / Reels (1080×1920)</option>
-              <option value="16:9">16:9 YouTube Widescreen (1920×1080)</option>
-              <option value="1:1">1:1 Square Feed (1080×1080)</option>
-              <option value="4:5">4:5 Instagram Portrait (1080×1350)</option>
-            </select>
-          </div>
-          <div id="visualDirectorList"></div>
-        </div>
-
-        <!-- Stage 4 -->
-        <div id="stage-4" class="stage-panel">
-          <div class="field-group">
-            <div class="toggle-row">
-              <span>Burn-in Subtitles (Devanagari + Latin)</span>
-              <label class="switch">
-                <input id="manualSubEnabled" type="checkbox" checked />
-                <span class="slider-pill"></span>
-              </label>
-            </div>
-          </div>
-
-          <div class="row-2 field-group">
-            <div>
-              <label class="field-label" for="manualSubStyle">Caption Style</label>
-              <select id="manualSubStyle">
-                <option value="karaoke" selected>3-Word Viral Karaoke</option>
-                <option value="mrbeast">MrBeast Bold Pop</option>
-                <option value="hormozi">Hormozi Yellow Box</option>
-                <option value="lyric-center">Center Song Lyrics</option>
-                <option value="classic">Classic Bottom</option>
+            <div class="field-group">
+              <label class="field-label" for="manualEffect">Visual Effect (Video FX)</label>
+              <select id="manualEffect">
+                <option value="none" selected>None (Clean)</option>
+                <option value="glitch">RGB Glitch</option>
+                <option value="vhs-retro">VHS Retro Grain</option>
+                <option value="vignette-glow">Cinematic Vignette</option>
+                <option value="blur-bg">Soft Dream Blur</option>
               </select>
             </div>
-            <div>
-              <label class="field-label" for="manualSubSize">Font Size</label>
-              <div class="slider-row" style="margin-top:8px;">
-                <input id="manualSubSize" type="range" min="14" max="30" step="1" value="20" />
-                <span id="manualSubSizeVal" class="range-val">20px</span>
+          </div>
+
+          <!-- TOOL 6: FILTERS -->
+          <div id="tool-filters" class="tool-panel card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Color Filters &amp; Grading</h2>
+                <p class="card-subtitle">Apply CapCut-style LUT presets</p>
               </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="manualFilter">Color Preset</label>
+              <select id="manualFilter">
+                <option value="none" selected>Original</option>
+                <option value="warm-cinema">Warm Cinema</option>
+                <option value="cool-tech">Cool Tech</option>
+                <option value="vibrant-pop">Vibrant Pop</option>
+                <option value="bw-noir">B&amp;W Noir</option>
+                <option value="vintage">Vintage Film</option>
+              </select>
             </div>
           </div>
 
-          <div class="field-group">
-            <label class="field-label" for="manualWatermark">Channel Watermark</label>
-            <input id="manualWatermark" type="text" placeholder="e.g. @MyChannel" />
-          </div>
-        </div>
-
-        <!-- Stage 5 -->
-        <div id="stage-5" class="stage-panel">
-          <div class="field-group">
-            <label class="field-label" for="manualTitle">YouTube Title</label>
-            <input id="manualTitle" type="text" placeholder="Viral title with #Shorts" />
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="manualDesc">SEO Description</label>
-            <textarea id="manualDesc" placeholder="Video description..."></textarea>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="manualTags">15 Viral Hashtags</label>
-            <input id="manualTags" type="text" placeholder="#shorts #viral #song #hindi" />
-          </div>
-
-          <div class="field-group" style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
-            <button type="button" data-export="no" class="btn btn-primary manual-export-btn">
-              Build &amp; Download ZIP to Phone
-            </button>
-            <div class="row-2">
-              <button type="button" data-export="private" class="btn btn-secondary manual-export-btn">
-                YT Private Draft
-              </button>
-              <button type="button" data-export="public" class="btn btn-success manual-export-btn">
-                Publish Publicly
-              </button>
+          <!-- TOOL 7: RATIO -->
+          <div id="tool-ratio" class="tool-panel card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Canvas &amp; Aspect Ratio</h2>
+                <p class="card-subtitle">Choose target platform framing</p>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="manualAspect">Aspect Ratio</label>
+              <select id="manualAspect">
+                <option value="9:16" selected>9:16 Shorts / Reels / TikTok</option>
+                <option value="16:9">16:9 YouTube Widescreen</option>
+                <option value="1:1">1:1 Square Feed</option>
+                <option value="4:5">4:5 Instagram Portrait</option>
+              </select>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: TOOLS (AUTO-CLIPPER 5-10 CLIPS + VIDEO EDITOR) -->
+    <!-- TAB 3: AI CLIPPER & CLOUD VIDEO EDITOR (EXTERNAL LINKS) -->
     <section id="view-tools" class="view-section">
-      <!-- Auto-Clipper -->
       <div class="card">
         <div class="card-header">
           <div>
             <h2 class="card-title">AI Video Auto-Clipper (5–10 Clips)</h2>
-            <p class="card-subtitle">Paste any YouTube / video link to auto-extract viral 9:16 Shorts</p>
+            <p class="card-subtitle">Paste any YouTube / video link to auto-extract 9:16 Shorts</p>
           </div>
         </div>
-
         <div class="field-group">
           <label class="field-label" for="clipperUrl">Source Video / YouTube Link</label>
-          <input id="clipperUrl" type="url" placeholder="https://youtube.com/watch?v=... or https://..." />
+          <input id="clipperUrl" type="url" placeholder="https://youtube.com/watch?v=..." />
         </div>
-
         <div class="row-2 field-group">
           <div>
-            <label class="field-label" for="clipperCount">Number of Clips</label>
-            <select id="clipperCount">
-              <option value="5" selected>5 Viral Clips</option>
-              <option value="6">6 Viral Clips</option>
-              <option value="8">8 Viral Clips</option>
-              <option value="10">10 Viral Clips</option>
-            </select>
+            <label class="field-label" for="clipperCount">Clips</label>
+            <select id="clipperCount"><option value="5" selected>5 Clips</option><option value="6">6 Clips</option><option value="8">8 Clips</option><option value="10">10 Clips</option></select>
           </div>
           <div>
-            <label class="field-label" for="clipperDur">Clip Length</label>
-            <select id="clipperDur">
-              <option value="20">20 sec</option>
-              <option value="30" selected>30 sec</option>
-              <option value="45">45 sec</option>
-            </select>
+            <label class="field-label" for="clipperDur">Length</label>
+            <select id="clipperDur"><option value="20">20s</option><option value="30" selected>30s</option><option value="45">45s</option></select>
           </div>
         </div>
-
         <div class="field-group">
           <div class="toggle-row">
-            <span>Auto-Label &amp; Crop to 9:16 Shorts</span>
-            <label class="switch">
-              <input id="clipperCaptions" type="checkbox" checked />
-              <span class="slider-pill"></span>
-            </label>
+            <span>Auto-Label &amp; Crop to 9:16</span>
+            <label class="switch"><input id="clipperCaptions" type="checkbox" checked /><span class="slider-pill"></span></label>
           </div>
         </div>
-
-        <button type="button" id="launchClipperBtn" class="btn btn-primary">
-          Auto-Clip into 5–10 Shorts
-        </button>
+        <button type="button" id="launchClipperBtn" class="btn btn-primary">Auto-Clip into 5–10 Shorts</button>
       </div>
 
-      <!-- Video Editor -->
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Cloud Video Editor</h2>
-            <p class="card-subtitle">Trim, speed, color grade, overlay text &amp; mix music</p>
+            <h2 class="card-title">External Video Editor</h2>
+            <p class="card-subtitle">Edit an existing YouTube or MP4 link with 12 Cuts &amp; LUTs</p>
           </div>
         </div>
-
         <div class="field-group">
-          <label class="field-label" for="editorUrl">Video Link to Edit</label>
+          <label class="field-label" for="editorUrl">Video Link</label>
           <input id="editorUrl" type="url" placeholder="https://youtube.com/... or direct MP4 URL" />
         </div>
-
         <div class="row-2 field-group">
-          <div>
-            <label class="field-label" for="editorStart">Trim Start (sec)</label>
-            <input id="editorStart" type="number" min="0" value="0" />
-          </div>
-          <div>
-            <label class="field-label" for="editorEnd">Trim End (sec, 0=full)</label>
-            <input id="editorEnd" type="number" min="0" value="30" />
-          </div>
+          <div><label class="field-label" for="editorStart">Trim Start (s)</label><input id="editorStart" type="number" min="0" value="0" /></div>
+          <div><label class="field-label" for="editorEnd">Trim End (s)</label><input id="editorEnd" type="number" min="0" value="30" /></div>
         </div>
-
         <div class="row-2 field-group">
           <div>
-            <label class="field-label" for="editorFilter">Color Grade / Filter</label>
+            <label class="field-label" for="editorCut">12 Pro Cuts</label>
+            <select id="editorCut">
+              <option value="hard-cut" selected>Hard Cut</option>
+              <option value="jump-cut">Jump Cut (No Pauses)</option>
+              <option value="punch-in">Punch-In</option>
+              <option value="j-cut">J-Cut</option>
+              <option value="l-cut">L-Cut</option>
+              <option value="smash-cut">Smash Cut</option>
+              <option value="match-cut">Match Cut</option>
+              <option value="invisible-cut">Whip Cut</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="editorFilter">Filter</label>
             <select id="editorFilter">
               <option value="none" selected>Original</option>
               <option value="warm-cinema">Warm Cinema</option>
               <option value="cool-tech">Cool Tech</option>
               <option value="vibrant-pop">Vibrant Pop</option>
               <option value="bw-noir">B&amp;W Noir</option>
-              <option value="vintage">Vintage Film</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-label" for="editorSpeed">Playback Speed</label>
-            <select id="editorSpeed">
-              <option value="0.75">0.75x Slow</option>
-              <option value="1.0" selected>1.0x Normal</option>
-              <option value="1.15">1.15x Snappy</option>
-              <option value="1.25">1.25x Fast</option>
-              <option value="1.5">1.5x Hyper</option>
+              <option value="vintage">Vintage</option>
             </select>
           </div>
         </div>
-
         <div class="row-2 field-group">
           <div>
-            <label class="field-label" for="editorAspect">Aspect Ratio</label>
-            <select id="editorAspect">
-              <option value="9:16" selected>9:16 Shorts / Reels</option>
-              <option value="16:9">16:9 YouTube</option>
-              <option value="1:1">1:1 Square</option>
-              <option value="4:5">4:5 Portrait</option>
-            </select>
+            <label class="field-label" for="editorSpeed">Speed</label>
+            <select id="editorSpeed"><option value="0.75">0.75x</option><option value="1.0" selected>1.0x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option></select>
           </div>
           <div>
-            <label class="field-label" for="editorBgm">Add Music</label>
-            <select id="editorBgm">
-              <option value="none" selected>Keep Original Audio</option>
-              <option value="pop-song">Pop Beat (120 BPM)</option>
-              <option value="cinematic-epic">Cinematic Epic</option>
-              <option value="lofi-chill">Lo-Fi Chill</option>
-              <option value="phonk-sigma">Phonk / Gym</option>
-            </select>
+            <label class="field-label" for="editorBgm">Music</label>
+            <select id="editorBgm"><option value="none" selected>Original</option><option value="pop-song">Pop Beat</option><option value="cinematic-epic">Cinematic</option><option value="lofi-chill">Lo-Fi</option></select>
           </div>
         </div>
-
-        <div class="field-group">
-          <label class="field-label" for="editorCut">Pro Editing Cut &amp; Transition (12 Cuts)</label>
-          <select id="editorCut">
-            <option value="hard-cut" selected>Hard Cut (Standard)</option>
-            <option value="jump-cut">Jump Cut (Remove Pauses)</option>
-            <option value="punch-in">Punch-In (Zoom Emphasis)</option>
-            <option value="j-cut">J-Cut (Audio Leads Video)</option>
-            <option value="l-cut">L-Cut (Audio Trails Video)</option>
-            <option value="smash-cut">Smash Cut (Shock Flash)</option>
-            <option value="match-cut">Match Cut (Zoom/Circle Flow)</option>
-            <option value="invisible-cut">Invisible / Whip Cut</option>
-            <option value="cut-on-action">Cut on Action</option>
-            <option value="cross-cut">Cross Cut</option>
-            <option value="insert">Insert Shot (Close-Up)</option>
-            <option value="cutaway">Cutaway / B-Roll</option>
-          </select>
-        </div>
-
         <div class="field-group">
           <div class="toggle-row">
             <span>Jump-Cut Silence Removal</span>
-            <label class="switch">
-              <input id="editorRemoveSilence" type="checkbox" />
-              <span class="slider-pill"></span>
-            </label>
+            <label class="switch"><input id="editorRemoveSilence" type="checkbox" /><span class="slider-pill"></span></label>
           </div>
         </div>
-
-        <div class="field-group">
-          <label class="field-label" for="editorOverlay">Top Text Overlay (optional)</label>
-          <input id="editorOverlay" type="text" placeholder="e.g. WAIT FOR THE END!" />
-        </div>
-
-        <button type="button" id="launchEditorBtn" class="btn btn-primary">
-          Render Edited Video
-        </button>
+        <div class="field-group"><label class="field-label" for="editorOverlay">Text Overlay</label><input id="editorOverlay" type="text" placeholder="WAIT FOR THE END!" /></div>
+        <button type="button" id="launchEditorBtn" class="btn btn-primary">Render Edited Video</button>
       </div>
     </section>
 
-    <!-- TAB 4: BUILDS (LIVE TIMER, IN-APP STEPS & LOGS, DOWNLOADS) -->
+    <!-- TAB 4: BUILDS & IN-APP LOGS -->
     <section id="view-builds" class="view-section">
       <div class="card">
         <div class="card-header">
           <div>
             <h2 class="card-title">Cloud Builds &amp; Live Logs</h2>
-            <p class="card-subtitle">Real-time timer, step progress &amp; in-app logs</p>
+            <p class="card-subtitle">Live timer, step progress, in-app logs &amp; direct MP4 download</p>
           </div>
           <button type="button" id="refreshRunsBtn" class="btn btn-secondary btn-sm">Refresh</button>
         </div>
-
         <div id="runsContainer" class="run-box">
-          <p style="margin:0; font-size:13px; color:var(--text-secondary);">
-            No active build yet. Create a video in the <strong>Create</strong>, <strong>Tools</strong>, or <strong>Discover</strong> tab.
-          </p>
+          <p style="margin:0; font-size:13px; color:var(--text-secondary);">No builds yet. Tap <strong>+ New Project</strong> or <strong>Export 1080p</strong>.</p>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- BOTTOM NAVIGATION -->
+  <!-- MOBILE BOTTOM NAVIGATION -->
   <nav class="bottom-nav" aria-label="Primary Navigation">
-    <button type="button" class="nav-item active" data-tab="discover">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <span>Discover</span>
+    <button type="button" class="nav-item active" data-tab="home">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Home</span>
     </button>
-    <button type="button" class="nav-item" data-tab="create">
-      <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-      <span>Create</span>
+    <button type="button" class="nav-item" data-tab="editor">
+      <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      <span>Edit</span>
     </button>
     <button type="button" class="nav-item" data-tab="tools">
-      <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-      <span>Tools</span>
+      <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg>
+      <span>Clipper</span>
     </button>
     <button type="button" class="nav-item" data-tab="builds">
       <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
@@ -1383,7 +1291,39 @@
     </button>
   </nav>
 
-  <!-- SETTINGS BOTTOM SHEET -->
+  <!-- EXPORT 1080p SHEET -->
+  <div id="exportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="card-header">
+        <h2 id="exportTitle" class="card-title">Export Project</h2>
+        <button type="button" id="closeExportBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <div class="row-2 field-group">
+        <div>
+          <label class="field-label" for="exportRes">Resolution</label>
+          <select id="exportRes"><option value="1080p" selected>1080p HD</option><option value="720p">720p Fast</option></select>
+        </div>
+        <div>
+          <label class="field-label" for="exportFps">Frame Rate</label>
+          <select id="exportFps"><option value="30" selected>30 fps</option><option value="60">60 fps Smooth</option></select>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="autoUpload">Export Target</label>
+        <select id="autoUpload">
+          <option value="no" selected>Download to Phone (.mp4 / .zip)</option>
+          <option value="private">YouTube Private Draft</option>
+          <option value="public">Publish YouTube Public Short</option>
+        </select>
+      </div>
+      <button type="button" id="confirmExportBtn" class="btn btn-primary" style="margin-top:8px;">
+        Export Video Now
+      </button>
+    </div>
+  </div>
+
+  <!-- SETTINGS SHEET -->
   <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal-sheet">
       <div class="modal-handle"></div>
@@ -1391,30 +1331,14 @@
         <h2 id="settingsTitle" class="card-title">API &amp; Repository Credentials</h2>
         <button type="button" id="closeSettingsBtn" class="btn btn-secondary btn-sm">Close</button>
       </div>
-
-      <div class="field-group">
-        <label class="field-label" for="cfgGeminiKey">Gemini API Key (Google AI Studio)</label>
-        <input id="cfgGeminiKey" type="password" placeholder="AIza..." autocomplete="off" />
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="cfgGithubToken">GitHub Personal Access Token (repo + workflow)</label>
-        <input id="cfgGithubToken" type="password" placeholder="ghp_..." autocomplete="off" />
-      </div>
-
+      <div class="field-group"><label class="field-label" for="cfgGeminiKey">Gemini API Key</label><input id="cfgGeminiKey" type="password" placeholder="AIza..." /></div>
+      <div class="field-group"><label class="field-label" for="cfgGithubToken">GitHub Personal Access Token</label><input id="cfgGithubToken" type="password" placeholder="ghp_..." /></div>
       <div class="row-2 field-group">
-        <div>
-          <label class="field-label" for="cfgRepoOwner">GitHub Owner</label>
-          <input id="cfgRepoOwner" type="text" placeholder="ravi47864-creator" />
-        </div>
-        <div>
-          <label class="field-label" for="cfgRepoName">Repository Name</label>
-          <input id="cfgRepoName" type="text" placeholder="ai-video-factory" />
-        </div>
+        <div><label class="field-label" for="cfgRepoOwner">GitHub Owner</label><input id="cfgRepoOwner" type="text" placeholder="ravi47864-creator" /></div>
+        <div><label class="field-label" for="cfgRepoName">Repository</label><input id="cfgRepoName" type="text" placeholder="ai-video-factory" /></div>
       </div>
-
-      <div style="display:flex; gap:8px; margin-top:16px;">
-        <button type="button" id="saveSettingsBtn" class="btn btn-primary">Save Credentials</button>
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button type="button" id="saveSettingsBtn" class="btn btn-primary">Save</button>
         <button type="button" id="testConnBtn" class="btn btn-secondary">Test</button>
       </div>
     </div>
@@ -1426,44 +1350,19 @@
     (() => {
       'use strict';
 
-      const KEYS = {
-        GEMINI: 'avf_gemini_key',
-        GH_TOKEN: 'avf_github_token',
-        OWNER: 'avf_repo_owner',
-        REPO: 'avf_repo_name'
-      };
-
+      const KEYS = { GEMINI: 'avf_gemini_key', GH_TOKEN: 'avf_github_token', OWNER: 'avf_repo_owner', REPO: 'avf_repo_name' };
       const defaultScenes = [
-        {
-          id: 1,
-          narration: 'Kya aap jaante hain ki Shani grah ke rings har saal gayab ho rahe hain?',
-          visualPrompt: '3D cinematic zoom into Saturn icy rings glowing in deep space, volumetric lighting',
-          engine: 'auto',
-          customUrl: '',
-          duration: 5
-        },
-        {
-          id: 2,
-          narration: 'NASA ke mutabik, har second hazaron kilo barf grah par gir rahi hai!',
-          visualPrompt: 'Realistic space probe scanning ice particles raining down toward Saturn atmosphere',
-          engine: 'auto',
-          customUrl: '',
-          duration: 5
-        },
-        {
-          id: 3,
-          narration: 'Agle 100 million saalon mein yeh rings poori tarah khatam ho jayenge!',
-          visualPrompt: 'Dramatic timelapse of Saturn rings fading into darkness, seamless loop',
-          engine: 'auto',
-          customUrl: '',
-          duration: 5
-        }
+        { id: 1, narration: 'Kya aap jaante hain ki Shani grah ke rings har saal gayab ho rahe hain?', visualPrompt: '3D cinematic zoom into Saturn icy rings glowing in deep space', engine: 'auto', customUrl: '', duration: 5 },
+        { id: 2, narration: 'NASA ke mutabik, har second hazaron kilo barf grah par gir rahi hai!', visualPrompt: 'Realistic space probe scanning ice particles raining down', engine: 'auto', customUrl: '', duration: 5 },
+        { id: 3, narration: 'Agle 100 million saalon mein yeh rings poori tarah khatam ho jayenge!', visualPrompt: 'Dramatic timelapse of Saturn rings fading into darkness', engine: 'auto', customUrl: '', duration: 5 }
       ];
 
       let manualScenes = JSON.parse(JSON.stringify(defaultScenes));
+      let selectedSceneIdx = 0;
       let selectedAutoStyle = 'auto';
       let pollTimer = null;
       let timerInterval = null;
+      let previewTimer = null;
       let latestRunSnapshot = null;
       let cachedGeminiModels = null;
 
@@ -1485,11 +1384,7 @@
       }
 
       function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
       function getConfig() {
@@ -1508,100 +1403,132 @@
         $('setupBanner').classList.toggle('hidden', ready);
       }
 
-      // --- Navigation (Mobile Bottom + Desktop Top) ---
+      // --- Navigation ---
       function switchTab(tabName) {
         document.querySelectorAll('.nav-item, .desktop-nav-btn').forEach((n) => n.classList.toggle('active', n.dataset.tab === tabName));
         document.querySelectorAll('.view-section').forEach((v) => v.classList.toggle('active', v.id === `view-${tabName}`));
         if (tabName === 'builds') fetchWorkflowRuns();
       }
+      document.querySelectorAll('.nav-item, .desktop-nav-btn').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
-      document.querySelectorAll('.nav-item, .desktop-nav-btn').forEach((btn) => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      // --- CapCut Home Shortcuts ---
+      $('heroNewProjectBtn').addEventListener('click', () => switchTab('editor'));
+      $('qsBrainBtn').addEventListener('click', () => { switchTab('editor'); selectTool('ai-auto'); });
+      $('qsClipperBtn').addEventListener('click', () => switchTab('tools'));
+      $('qsMonologueBtn').addEventListener('click', () => {
+        switchTab('editor'); selectTool('ai-auto');
+        document.querySelector('.format-chip[data-style="dramatic-monologue"]')?.click();
+      });
+      $('qsAdBtn').addEventListener('click', () => {
+        switchTab('editor'); selectTool('ai-auto');
+        document.querySelector('.format-chip[data-style="advertisement"]')?.click();
       });
 
-      // --- 5-Second Voice Demo Player ---
-      let activeDemoBtn = null;
-      let demoStopTimer = null;
+      // --- CapCut Bottom Toolbar ---
+      function selectTool(toolName) {
+        document.querySelectorAll('.cc-tool-btn').forEach((b) => b.classList.toggle('active', b.dataset.tool === toolName));
+        document.querySelectorAll('.tool-panel').forEach((p) => p.classList.toggle('active', p.id === `tool-${toolName}`));
+      }
+      document.querySelectorAll('.cc-tool-btn').forEach((btn) => btn.addEventListener('click', () => selectTool(btn.dataset.tool)));
 
-      function stopVoiceDemo() {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-        clearTimeout(demoStopTimer);
-        if (activeDemoBtn) {
-          activeDemoBtn.classList.remove('playing');
-          activeDemoBtn.textContent = '▶ 5s';
-          activeDemoBtn = null;
-        }
+      // --- Timeline & Preview Sync ---
+      function syncTimelineUI() {
+        const lane = $('timelineVideoLane');
+        lane.innerHTML = '';
+        let totalSec = 0;
+        manualScenes.forEach((s, idx) => {
+          totalSec += Number(s.duration || 5);
+          const blk = document.createElement('button');
+          blk.type = 'button';
+          blk.className = 'cc-clip-block' + (idx === selectedSceneIdx ? ' active' : '');
+          blk.textContent = `Clip ${idx + 1} (${s.duration}s)`;
+          blk.addEventListener('click', () => {
+            selectedSceneIdx = idx;
+            syncTimelineUI();
+            selectTool('edit');
+          });
+          lane.appendChild(blk);
+        });
+
+        const ratio = $('manualAspect').value;
+        const frame = $('previewCanvasFrame');
+        frame.className = 'cc-canvas-frame' + (ratio === '16:9' ? ' ratio-16-9' : ratio === '1:1' ? ' ratio-1-1' : '');
+        $('previewBadge').textContent = `${ratio} · ${$('exportRes').value}`;
+        $('previewSticker').textContent = $('manualSticker').value.trim();
+        const activeScene = manualScenes[selectedSceneIdx] || manualScenes[0];
+        $('previewCaption').textContent = activeScene?.narration || 'Tap AI Brain or edit clip';
+        $('previewTimecode').textContent = `00:00 / 00:${String(totalSec).padStart(2, '0')}`;
+
+        $('timelineAudioBar').textContent = `🎙️ ${$('autoLang').value} · ${$('autoVoice').value} · ${$('manualBgmMood').value}`;
+        $('timelineTextBar').textContent = $('manualSubEnabled').checked ? `🔤 Captions: ${$('manualSubStyle').value}` : '🔤 Captions OFF';
+        $('timelineFxBar').textContent = `✨ ${$('autoEditingCut').value} · ${$('manualEffect').value} · ${$('manualFilter').value}`;
       }
 
-      function playVoiceDemo(voiceVal, langVal, speed, pitchHz, btn) {
-        if (activeDemoBtn === btn) {
-          stopVoiceDemo();
+      $('previewPlayBtn').addEventListener('click', () => {
+        if (previewTimer) {
+          clearInterval(previewTimer);
+          previewTimer = null;
+          $('previewPlayBtn').textContent = '▶ Play Preview';
           return;
         }
-        stopVoiceDemo();
+        let idx = 0;
+        $('previewPlayBtn').textContent = '⏸ Pause';
+        previewTimer = setInterval(() => {
+          selectedSceneIdx = idx % manualScenes.length;
+          syncTimelineUI();
+          idx++;
+        }, 1600);
+      });
 
-        if (!('speechSynthesis' in window)) {
-          showToast('Voice preview not supported on this browser');
-          return;
-        }
+      ['manualAspect', 'manualSticker', 'autoLang', 'autoVoice', 'manualBgmMood', 'manualSubEnabled', 'manualSubStyle', 'autoEditingCut', 'manualEffect', 'manualFilter', 'exportRes'].forEach((id) => {
+        $(id)?.addEventListener('change', syncTimelineUI);
+        $(id)?.addEventListener('input', syncTimelineUI);
+      });
 
-        const samples = {
-          hindi: 'नमस्ते! यह आपकी एआई वायरल वीडियो आवाज़ का पाँच सेकंड का डेमो है।',
-          hinglish: 'Namaste! Yeh aapki AI viral video voice ka 5 second demo hai, ready for YouTube Shorts!',
-          english: 'Hello! This is a five-second preview of your AI viral video voice for YouTube Shorts.'
-        };
-        const langMap = {
-          'ta-IN-PallaviNeural': 'ta-IN',
-          'te-IN-ShrutiNeural': 'te-IN',
-          'bn-IN-TanishaaNeural': 'bn-IN',
-          'mr-IN-AarohiNeural': 'mr-IN',
-          'en-US-JennyNeural': 'en-US',
-          'en-US-GuyNeural': 'en-US',
-          'en-US-AriaNeural': 'en-US',
-          'en-US-DavisNeural': 'en-US',
-          'en-GB-SoniaNeural': 'en-GB',
-          'en-GB-RyanNeural': 'en-GB',
-          'en-IN-NeerjaExpressiveNeural': 'en-IN',
-          'en-IN-PrabhatNeural': 'en-IN'
-        };
-
-        const targetLang = langMap[voiceVal] || (langVal === 'english' ? 'en-IN' : 'hi-IN');
-        const text = targetLang.startsWith('en') ? samples.english : (samples[langVal] || samples.hinglish);
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = targetLang;
-        utter.rate = Math.max(0.7, Math.min(1.4, speed || 1.0));
-        const basePitch = voiceVal === 'child' ? 1.35 : voiceVal === 'male' ? 0.85 : 1.05;
-        utter.pitch = Math.max(0.5, Math.min(1.8, basePitch + (pitchHz || 0) / 40));
-
-        const voices = window.speechSynthesis.getVoices() || [];
-        const match = voices.find((v) => v.lang.toLowerCase().startsWith(targetLang.toLowerCase().slice(0, 2)));
-        if (match) utter.voice = match;
-
-        activeDemoBtn = btn;
-        btn.classList.add('playing');
-        btn.textContent = '■ Stop';
-
-        utter.onend = stopVoiceDemo;
-        utter.onerror = stopVoiceDemo;
-        demoStopTimer = setTimeout(stopVoiceDemo, 5500);
-        window.speechSynthesis.speak(utter);
-        showToast(`Playing 5s demo (${voiceVal})`);
+      // --- Render Manual Scenes ---
+      function renderManualScenes() {
+        const list = $('manualScenesList');
+        list.innerHTML = '';
+        manualScenes.forEach((scene, idx) => {
+          const card = document.createElement('div');
+          card.style.cssText = 'background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:10px;margin-bottom:8px;';
+          card.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong style="font-size:12px;color:var(--cc-cyan);">CLIP ${idx + 1}</strong>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <input type="number" min="2" max="20" value="${scene.duration}" data-idx="${idx}" data-field="duration" style="width:58px;padding:4px 6px;font-size:12px;" />
+                ${manualScenes.length > 1 ? `<button type="button" class="btn btn-danger-ghost btn-sm remove-scene-btn" data-idx="${idx}">Del</button>` : ''}
+              </div>
+            </div>
+            <textarea data-idx="${idx}" data-field="narration" style="min-height:50px;margin-bottom:6px;" placeholder="Narration / Lyric">${escapeHtml(scene.narration)}</textarea>
+            <input type="text" data-idx="${idx}" data-field="visualPrompt" value="${escapeHtml(scene.visualPrompt)}" placeholder="Visual prompt" />
+          `;
+          list.appendChild(card);
+        });
+        document.querySelectorAll('[data-field]').forEach((el) => {
+          el.addEventListener('input', (e) => {
+            const i = parseInt(e.target.dataset.idx, 10);
+            const f = e.target.dataset.field;
+            manualScenes[i][f] = f === 'duration' ? Number(e.target.value) : e.target.value;
+            syncTimelineUI();
+          });
+        });
+        document.querySelectorAll('.remove-scene-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            manualScenes.splice(parseInt(e.target.dataset.idx, 10), 1);
+            selectedSceneIdx = 0;
+            renderManualScenes();
+            syncTimelineUI();
+          });
+        });
       }
-
-      $('autoVoiceDemoBtn').addEventListener('click', () => {
-        playVoiceDemo($('autoVoice').value, $('autoLang').value, 1.05, 0, $('autoVoiceDemoBtn'));
-      });
-      $('manualVoiceDemoBtn').addEventListener('click', () => {
-        playVoiceDemo(
-          $('manualVoice').value,
-          $('manualLang').value,
-          parseFloat($('manualSpeed').value),
-          parseInt($('manualPitch').value, 10),
-          $('manualVoiceDemoBtn')
-        );
+      $('addSceneBtn').addEventListener('click', () => {
+        manualScenes.push({ id: manualScenes.length + 1, narration: '', visualPrompt: '', engine: 'auto', customUrl: '', duration: 5 });
+        renderManualScenes();
+        syncTimelineUI();
       });
 
-      // --- Settings Modal ---
+      // --- Modals (Settings & Export) ---
       function openSettings() {
         const cfg = getConfig();
         $('cfgGeminiKey').value = cfg.geminiKey;
@@ -1610,13 +1537,9 @@
         $('cfgRepoName').value = cfg.repo;
         $('settingsModal').classList.add('open');
       }
-
-      function closeSettings() { $('settingsModal').classList.remove('open'); }
       $('openSettingsBtn').addEventListener('click', openSettings);
       $('bannerSetupBtn').addEventListener('click', openSettings);
-      $('closeSettingsBtn').addEventListener('click', closeSettings);
-      $('settingsModal').addEventListener('click', (e) => { if (e.target === $('settingsModal')) closeSettings(); });
-
+      $('closeSettingsBtn').addEventListener('click', () => $('settingsModal').classList.remove('open'));
       $('saveSettingsBtn').addEventListener('click', () => {
         localStorage.setItem(KEYS.GEMINI, $('cfgGeminiKey').value.trim());
         localStorage.setItem(KEYS.GH_TOKEN, $('cfgGithubToken').value.trim());
@@ -1624,34 +1547,31 @@
         localStorage.setItem(KEYS.REPO, $('cfgRepoName').value.trim() || 'ai-video-factory');
         cachedGeminiModels = null;
         updateConnectionUI();
-        closeSettings();
-        showToast('Credentials saved locally');
+        $('settingsModal').classList.remove('open');
+        showToast('Credentials saved');
         fetchWorkflowRuns();
       });
-
       $('testConnBtn').addEventListener('click', async () => {
-        const owner = $('cfgRepoOwner').value.trim();
-        const repo = $('cfgRepoName').value.trim();
-        const ghToken = $('cfgGithubToken').value.trim();
-        const geminiKey = $('cfgGeminiKey').value.trim();
-        if (!ghToken || !geminiKey) {
-          showToast('Enter both Gemini Key & GitHub Token');
-          return;
-        }
+        const owner = $('cfgRepoOwner').value.trim(), repo = $('cfgRepoName').value.trim();
+        const ghToken = $('cfgGithubToken').value.trim(), geminiKey = $('cfgGeminiKey').value.trim();
+        if (!ghToken || !geminiKey) { showToast('Enter both keys first'); return; }
         try {
-          const [ghRes, gemRes] = await Promise.all([
-            fetch(`https://api.github.com/repos/${owner}/${repo}`, {
-              headers: { Authorization: `Bearer ${ghToken}`, Accept: 'application/vnd.github+json' }
-            }),
+          const [gh, gm] = await Promise.all([
+            fetch(`https://api.github.com/repos/${owner}/${repo}`, { headers: { Authorization: `Bearer ${ghToken}` } }),
             fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(geminiKey)}`)
           ]);
-          showToast(ghRes.ok && gemRes.ok ? 'GitHub & Gemini connected!' : `Status — GitHub: ${ghRes.status}, Gemini: ${gemRes.status}`);
-        } catch (_) {
-          showToast('Network error testing connection');
-        }
+          showToast(gh.ok && gm.ok ? 'Connected!' : `GitHub: ${gh.status}, Gemini: ${gm.status}`);
+        } catch (_) { showToast('Connection error'); }
       });
 
-      // --- Format Chips (Auto Mode) ---
+      $('openExportBtn').addEventListener('click', () => $('exportModal').classList.add('open'));
+      $('closeExportBtn').addEventListener('click', () => $('exportModal').classList.remove('open'));
+      $('confirmExportBtn').addEventListener('click', async () => {
+        $('exportModal').classList.remove('open');
+        await triggerAutoWorkflow();
+      });
+
+      // --- Format Chips ---
       document.querySelectorAll('#autoFormatGrid .format-chip').forEach((chip) => {
         chip.addEventListener('click', () => {
           document.querySelectorAll('#autoFormatGrid .format-chip').forEach((c) => c.classList.remove('active'));
@@ -1661,368 +1581,191 @@
         });
       });
 
-      // --- Mode Switch ---
-      function setMode(mode) {
-        const isAuto = mode === 'auto';
-        $('modeAutoBtn').classList.toggle('active', isAuto);
-        $('modeManualBtn').classList.toggle('active', !isAuto);
-        $('autoPanel').classList.toggle('hidden', !isAuto);
-        $('manualPanel').classList.toggle('hidden', isAuto);
-      }
-      $('modeAutoBtn').addEventListener('click', () => setMode('auto'));
-      $('modeManualBtn').addEventListener('click', () => setMode('manual'));
-
-      // --- Manual Stage Tabs ---
-      document.querySelectorAll('.stage-tab').forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const target = tab.dataset.stage;
-          document.querySelectorAll('.stage-tab').forEach((t) => t.classList.toggle('active', t === tab));
-          document.querySelectorAll('.stage-panel').forEach((p) => p.classList.toggle('active', p.id === `stage-${target}`));
-        });
-      });
-
       // --- Sliders ---
       $('manualSpeed').addEventListener('input', (e) => { $('manualSpeedVal').textContent = `${parseFloat(e.target.value).toFixed(2)}x`; });
-      $('manualPitch').addEventListener('input', (e) => {
-        const v = parseInt(e.target.value, 10);
-        $('manualPitchVal').textContent = `${v >= 0 ? '+' : ''}${v}Hz`;
-      });
+      $('manualPitch').addEventListener('input', (e) => { const v = parseInt(e.target.value, 10); $('manualPitchVal').textContent = `${v >= 0 ? '+' : ''}${v}Hz`; });
       $('manualBgmVol').addEventListener('input', (e) => { $('manualBgmVolVal').textContent = `${e.target.value}dB`; });
       $('manualSubSize').addEventListener('input', (e) => { $('manualSubSizeVal').textContent = `${e.target.value}px`; });
 
-      // --- Render Manual Scenes ---
-      function renderManualScenes() {
-        const list1 = $('manualScenesList');
-        const list3 = $('visualDirectorList');
-        list1.innerHTML = '';
-        list3.innerHTML = '';
-
-        manualScenes.forEach((scene, idx) => {
-          const card1 = document.createElement('div');
-          card1.className = 'scene-item';
-          card1.innerHTML = `
-            <div class="scene-header">
-              <span class="scene-badge">SCENE ${idx + 1}</span>
-              <div style="display:flex; gap:6px; align-items:center;">
-                <input type="number" min="2" max="20" value="${scene.duration}" data-idx="${idx}" data-field="duration" style="width:64px; padding:6px 8px; font-size:12px;" />
-                <span style="font-size:12px; color:var(--text-muted);">s</span>
-                ${manualScenes.length > 1 ? `<button type="button" class="btn btn-danger-ghost btn-sm remove-scene-btn" data-idx="${idx}">Remove</button>` : ''}
-              </div>
-            </div>
-            <div class="field-group">
-              <label class="field-label">Narration / Song Lyric Line</label>
-              <textarea data-idx="${idx}" data-field="narration" style="min-height:58px;">${escapeHtml(scene.narration)}</textarea>
-            </div>
-          `;
-          list1.appendChild(card1);
-
-          const card3 = document.createElement('div');
-          card3.className = 'scene-item';
-          card3.innerHTML = `
-            <div class="scene-header">
-              <span class="scene-badge">SCENE ${idx + 1} VISUAL</span>
-            </div>
-            <div class="field-group">
-              <label class="field-label">Visual Prompt</label>
-              <textarea data-idx="${idx}" data-field="visualPrompt" style="min-height:60px;">${escapeHtml(scene.visualPrompt)}</textarea>
-            </div>
-            <div class="field-group">
-              <label class="field-label">Render Engine Override</label>
-              <select data-idx="${idx}" data-field="engine">
-                <option value="auto" ${scene.engine === 'auto' ? 'selected' : ''}>Auto Route</option>
-                <option value="veo" ${scene.engine === 'veo' ? 'selected' : ''}>Veo / Gemini Imagen</option>
-                <option value="wan2.1" ${scene.engine === 'wan2.1' ? 'selected' : ''}>Colab Wan2.1 Realistic</option>
-                <option value="multitalk" ${scene.engine === 'multitalk' ? 'selected' : ''}>Colab MultiTalk Singing</option>
-                <option value="3d" ${scene.engine === '3d' ? 'selected' : ''}>3D Motion Graphics</option>
-                <option value="2d-kids" ${scene.engine === '2d-kids' ? 'selected' : ''}>2D Kids Cartoon</option>
-                <option value="custom-url" ${scene.engine === 'custom-url' ? 'selected' : ''}>Custom Image/Video URL</option>
-              </select>
-            </div>
-            <div class="field-group ${scene.engine === 'custom-url' ? '' : 'hidden'}">
-              <label class="field-label">Custom Media URL</label>
-              <input type="url" data-idx="${idx}" data-field="customUrl" value="${escapeHtml(scene.customUrl || '')}" placeholder="https://..." />
-            </div>
-          `;
-          list3.appendChild(card3);
-        });
-
-        document.querySelectorAll('[data-field]').forEach((el) => {
-          el.addEventListener('input', (e) => {
-            const idx = parseInt(e.target.dataset.idx, 10);
-            const field = e.target.dataset.field;
-            manualScenes[idx][field] = field === 'duration' ? Number(e.target.value) : e.target.value;
-            if (field === 'engine') renderManualScenes();
-          });
-        });
-
-        document.querySelectorAll('.remove-scene-btn').forEach((btn) => {
-          btn.addEventListener('click', (e) => {
-            manualScenes.splice(parseInt(e.target.dataset.idx, 10), 1);
-            renderManualScenes();
-          });
-        });
+      // --- 5-Second Voice Demo ---
+      let activeDemoBtn = null, demoStopTimer = null;
+      function stopVoiceDemo() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        clearTimeout(demoStopTimer);
+        if (activeDemoBtn) { activeDemoBtn.classList.remove('playing'); activeDemoBtn.textContent = '▶ 5s'; activeDemoBtn = null; }
       }
-
-      $('addSceneBtn').addEventListener('click', () => {
-        manualScenes.push({ id: manualScenes.length + 1, narration: '', visualPrompt: '', engine: 'auto', customUrl: '', duration: 5 });
-        renderManualScenes();
+      $('autoVoiceDemoBtn').addEventListener('click', () => {
+        const btn = $('autoVoiceDemoBtn');
+        if (activeDemoBtn === btn) { stopVoiceDemo(); return; }
+        stopVoiceDemo();
+        if (!('speechSynthesis' in window)) { showToast('Voice preview unavailable'); return; }
+        const lang = $('autoLang').value, voiceVal = $('autoVoice').value;
+        const text = lang === 'hindi' ? 'नमस्ते! यह आपकी एआई वायरल वीडियो आवाज़ का डेमो है।' : lang === 'english' ? 'Hello! This is a five-second preview of your AI video voice.' : 'Namaste! Yeh aapki AI viral video voice ka 5 second demo hai!';
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang === 'english' ? 'en-IN' : 'hi-IN';
+        utter.rate = parseFloat($('manualSpeed').value) || 1.05;
+        utter.pitch = voiceVal === 'child' ? 1.35 : voiceVal === 'male' ? 0.85 : 1.05;
+        activeDemoBtn = btn; btn.classList.add('playing'); btn.textContent = '■ Stop';
+        utter.onend = stopVoiceDemo; utter.onerror = stopVoiceDemo;
+        demoStopTimer = setTimeout(stopVoiceDemo, 5500);
+        window.speechSynthesis.speak(utter);
+        showToast(`Playing 5s demo (${voiceVal})`);
       });
 
-      // --- Gemini Auto-Discovery Helper ---
+      // --- Gemini Helper ---
       async function getAvailableGeminiModels(apiKey) {
-        if (cachedGeminiModels && cachedGeminiModels.length) return cachedGeminiModels;
-        const preferred = ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-flash-latest', 'gemini-2.0-flash'];
+        if (cachedGeminiModels?.length) return cachedGeminiModels;
+        const pref = ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-flash-latest'];
         try {
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
           if (res.ok) {
             const data = await res.json();
-            const supported = (data.models || [])
-              .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent') && /gemini/i.test(m.name))
-              .map((m) => m.name.replace(/^models\//, ''))
-              .filter((n) => !/embedding|tts|image|audio|live|aqa/i.test(n));
-            if (supported.length) {
-              cachedGeminiModels = [...preferred.filter((p) => supported.includes(p)), ...supported.filter((s) => !preferred.includes(s))];
-              return cachedGeminiModels;
-            }
+            const sup = (data.models || []).filter((m) => (m.supportedGenerationMethods || []).includes('generateContent') && /gemini/i.test(m.name)).map((m) => m.name.replace(/^models\//, '')).filter((n) => !/embedding|tts|image|audio|live|aqa/i.test(n));
+            if (sup.length) { cachedGeminiModels = [...pref.filter((p) => sup.includes(p)), ...sup.filter((s) => !pref.includes(s))]; return cachedGeminiModels; }
           }
         } catch (_) {}
-        return preferred;
+        return pref;
       }
 
       async function callGemini(promptText, useSearchGrounding = false) {
         const cfg = getConfig();
-        if (!cfg.geminiKey) {
-          openSettings();
-          throw new Error('Missing Gemini API Key');
-        }
+        if (!cfg.geminiKey) { openSettings(); throw new Error('Missing Gemini API Key'); }
         const models = await getAvailableGeminiModels(cfg.geminiKey);
         let lastErr = 'No Gemini models responded';
         for (const model of models.slice(0, 5)) {
-          for (const grounding of (useSearchGrounding ? [true, false] : [false])) {
-            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
+          for (const g of (useSearchGrounding ? [true, false] : [false])) {
             const body = { contents: [{ parts: [{ text: promptText }] }], generationConfig: { temperature: 0.7 } };
-            if (grounding) body.tools = [{ google_search: {} }];
-            const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+            if (g) body.tools = [{ google_search: {} }];
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
             if (res.ok) {
-              const data = await res.json();
-              const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
-              if (text) return text;
-            } else {
-              const errText = await res.text();
-              lastErr = `${model} (${res.status}): ${errText.slice(0, 90)}`;
-              if (res.status === 401 || res.status === 403) throw new Error(`Invalid Gemini API Key (${res.status})`);
-            }
+              const d = await res.json();
+              const t = d?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+              if (t) return t;
+            } else { lastErr = `${model} (${res.status})`; }
           }
         }
         throw new Error(`Gemini error: ${lastErr}`);
       }
 
       function parseJsonBlock(raw) {
-        const cleaned = raw.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
-        const startArr = cleaned.indexOf('[');
-        const startObj = cleaned.indexOf('{');
-        if (startArr !== -1 && (startObj === -1 || startArr < startObj)) {
-          return JSON.parse(cleaned.slice(startArr, cleaned.lastIndexOf(']') + 1));
-        }
-        if (startObj !== -1) {
-          return JSON.parse(cleaned.slice(startObj, cleaned.lastIndexOf('}') + 1));
-        }
-        throw new Error('Could not parse JSON from Gemini response');
+        const c = raw.replace(/```json\s*|```\s*/gi, '').trim();
+        const a = c.indexOf('['), o = c.indexOf('{');
+        if (a !== -1 && (o === -1 || a < o)) return JSON.parse(c.slice(a, c.lastIndexOf(']') + 1));
+        if (o !== -1) return JSON.parse(c.slice(o, c.lastIndexOf('}') + 1));
+        throw new Error('Invalid JSON');
       }
 
-      // --- 1-Click Niche Hunter with Visual Thumbnail Preview ---
+      // --- Niche Hunter ---
       function renderNiches(niches) {
         const container = $('nicheResults');
         container.innerHTML = '';
         container.classList.remove('hidden');
         const lang = $('hunterLang').value;
-        const palettes = ['amber-dark', 'emerald-gold', 'crimson-slate', 'cyan-navy'];
-
+        const pals = ['amber-dark', 'emerald-gold', 'crimson-slate', 'cyan-navy'];
         niches.forEach((n, idx) => {
           const tc = n.thumbnail_concept || {};
-          const pal = palettes.includes(tc.palette) ? tc.palette : palettes[idx % palettes.length];
-          const overlayText = tc.overlay_text || (n.niche || 'VIRAL').split(' ').slice(0, 3).join(' ');
-          const visualSummary = tc.visual_summary || n.recommended_style || '9:16 Short';
-
+          const pal = pals.includes(tc.palette) ? tc.palette : pals[idx % pals.length];
           const card = document.createElement('div');
           card.className = 'niche-card';
           card.innerHTML = `
             <div class="niche-thumb ${pal}">
               <span class="thumb-badge">${escapeHtml(n.recommended_style || '3d')}</span>
-              <div class="thumb-overlay">${escapeHtml(overlayText)}</div>
-              <div class="thumb-caption">${escapeHtml(visualSummary)}</div>
+              <div class="thumb-overlay">${escapeHtml(tc.overlay_text || 'VIRAL')}</div>
+              <div class="thumb-caption">${escapeHtml(tc.visual_summary || '9:16 Short')}</div>
             </div>
-            <div class="niche-body">
-              <div>
-                <div class="niche-top">
-                  <h3 class="niche-name">${escapeHtml(n.niche || n.title)}</h3>
-                  <span class="score-badge">${escapeHtml(n.virality_score || 92)}/100</span>
-                </div>
-                <p class="niche-hook">${escapeHtml(n.hook_angle || n.hook)}</p>
+            <div>
+              <div style="display:flex;justify-content:space-between;gap:6px;">
+                <h3 class="niche-name">${escapeHtml(n.niche || n.title)}</h3>
+                <span class="score-badge">${escapeHtml(n.virality_score || 92)}/100</span>
               </div>
+              <p class="niche-hook">${escapeHtml(n.hook_angle || n.hook)}</p>
               <div class="niche-actions">
                 <button type="button" class="btn btn-primary btn-sm niche-auto-btn">Auto-Create</button>
-                <button type="button" class="btn btn-secondary btn-sm niche-edit-btn">Studio</button>
+                <button type="button" class="btn btn-secondary btn-sm niche-edit-btn">Open Editor</button>
               </div>
             </div>
           `;
-
           card.querySelector('.niche-auto-btn').addEventListener('click', () => {
             $('autoPrompt').value = `${n.niche}: ${n.hook_angle}`;
             $('autoLang').value = lang;
             selectedAutoStyle = n.recommended_style || 'auto';
-            document.querySelectorAll('#autoFormatGrid .format-chip').forEach((c) => {
-              c.classList.toggle('active', c.dataset.style === selectedAutoStyle);
-            });
-            switchTab('create');
-            setMode('auto');
+            document.querySelectorAll('#autoFormatGrid .format-chip').forEach((c) => c.classList.toggle('active', c.dataset.style === selectedAutoStyle));
+            switchTab('editor');
             triggerAutoWorkflow();
           });
-
           card.querySelector('.niche-edit-btn').addEventListener('click', () => {
             $('manualHook').value = n.hook_angle || '';
-            $('manualTitle').value = `${n.niche} #Shorts`;
-            $('manualLang').value = lang;
-            if (n.recommended_style) $('manualFormat').value = n.recommended_style;
-            switchTab('create');
-            setMode('manual');
-            showToast('Loaded into Manual Studio');
+            $('autoPrompt').value = n.niche || '';
+            $('autoLang').value = lang;
+            switchTab('editor');
+            selectTool('edit');
           });
-
           container.appendChild(card);
         });
       }
 
       $('demoNichesBtn').addEventListener('click', () => {
         renderNiches([
-          {
-            niche: 'Saturn Disappearing Rings Mystery',
-            hook_angle: 'Wait! Shani grah ke rings har second gayab ho rahe hain...',
-            recommended_style: '3d',
-            virality_score: 96,
-            thumbnail_concept: { overlay_text: 'RINGS VANISHING!', palette: 'amber-dark', visual_summary: '3D Saturn glowing in space' }
-          },
-          {
-            niche: 'Hinglish Motivation Beat Anthem',
-            hook_angle: 'Uth ja bhai, aaj apna waqt badalne ka gaana sun!',
-            recommended_style: 'song',
-            virality_score: 95,
-            thumbnail_concept: { overlay_text: 'NEVER GIVE UP', palette: 'cyan-navy', visual_summary: 'Neon beat waves & mic' }
-          },
-          {
-            niche: '2D Kids Counting Jungle Song',
-            hook_angle: '1 se 10 tak ginti seekho Sheru ke saath!',
-            recommended_style: '2d-kids',
-            virality_score: 93,
-            thumbnail_concept: { overlay_text: '1 TO 10 SONG', palette: 'emerald-gold', visual_summary: 'Cute cartoon jungle train' }
-          }
+          { niche: 'Epic Royal Hindi Monologue', hook_angle: 'Kal ka surya ek naya itihaas dekhega!', recommended_style: 'dramatic-monologue', virality_score: 97, thumbnail_concept: { overlay_text: 'NEW ERA!', palette: 'amber-dark', visual_summary: 'Royal warrior silhouette' } },
+          { niche: 'Hinglish Motivation Beat Song', hook_angle: 'Uth ja bhai, aaj apna waqt badalne ka gaana sun!', recommended_style: 'song', virality_score: 95, thumbnail_concept: { overlay_text: 'NEVER GIVE UP', palette: 'cyan-navy', visual_summary: 'Neon beat stage' } },
+          { niche: '2D Kids Jungle Counting Song', hook_angle: '1 se 10 tak ginti seekho Sheru ke saath!', recommended_style: '2d-kids', virality_score: 93, thumbnail_concept: { overlay_text: '1 TO 10 SONG', palette: 'emerald-gold', visual_summary: 'Cute jungle mascot' } }
         ]);
-        showToast('Loaded sample niches with thumbnails');
       });
 
       $('huntNichesBtn').addEventListener('click', async () => {
         const btn = $('huntNichesBtn');
         const seed = $('seedKeyword').value.trim() || 'global trending viral shorts';
         const lang = $('hunterLang').value;
-        btn.disabled = true;
-        btn.innerHTML = '<span class="spinner"></span> Hunting Live Trends...';
+        btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Hunting...';
         try {
-          const prompt = `You are a viral YouTube Shorts & Instagram Reels strategist.
-Search current trends for seed keyword: "${seed}" in target language "${lang}".
-Return ONLY a valid JSON array of exactly 5 high-retention viral sub-niches.
-Each object must have:
-- "niche": string
-- "hook_angle": string (0-3s hook in ${lang})
-- "recommended_style": one of "song", "lyric-video", "3d", "2d-kids", "realistic", "faceless-facts", "storytelling", "quiz-trivia"
-- "virality_score": integer 75-99
-- "thumbnail_concept": {"overlay_text": "2-3 WORD BOLD TEXT", "palette": "amber-dark|emerald-gold|crimson-slate|cyan-navy", "visual_summary": "short visual description"}`;
-          const raw = await callGemini(prompt, true);
-          const parsed = parseJsonBlock(raw);
-          renderNiches(Array.isArray(parsed) ? parsed.slice(0, 5) : []);
-          showToast('Found 5 viral niches with thumbnails!');
-        } catch (err) {
-          showToast(err.message || 'Niche hunt failed');
-        } finally {
-          btn.disabled = false;
-          btn.textContent = 'Hunt Viral Niches (1-Click)';
-        }
+          const raw = await callGemini(`Find 5 high-retention viral sub-niches for "${seed}" in "${lang}". Return ONLY JSON array with keys: niche, hook_angle, recommended_style, virality_score, thumbnail_concept:{overlay_text,palette,visual_summary}.`, true);
+          renderNiches(parseJsonBlock(raw).slice(0, 5));
+        } catch (err) { showToast(err.message); }
+        finally { btn.disabled = false; btn.textContent = 'Hunt Viral Niches (1-Click)'; }
       });
 
-      // --- AI Draft for Manual Studio ---
       $('aiDraftStudioBtn').addEventListener('click', async () => {
         const btn = $('aiDraftStudioBtn');
-        const topic = $('manualHook').value.trim() || $('autoPrompt').value.trim() || 'Amazing space mystery';
-        const lang = $('manualLang').value;
-        const fmt = $('manualFormat').value;
-        btn.disabled = true;
-        btn.textContent = 'Drafting...';
+        const topic = $('autoPrompt').value.trim() || $('manualHook').value.trim() || 'Amazing space mystery';
+        btn.disabled = true; btn.textContent = 'Drafting...';
         try {
-          const songNote = fmt === 'song' || fmt === 'lyric-video'
-            ? 'Write 4 short RHYMING, rhythmic song verses/chorus (6-10 words each) synced to a musical beat.'
-            : 'Write 4 high-retention scenes.';
-          const prompt = `Create a 4-scene viral Short script about "${topic}" in "${lang}" for format "${fmt}". ${songNote}
-Return ONLY valid JSON:
-{
-  "hook": "0-3s hook",
-  "title": "viral title with #Shorts",
-  "description": "2-line SEO description",
-  "tags": "#shorts #viral ...",
-  "scenes": [{"narration": "line", "visualPrompt": "detailed visual prompt", "duration": 5}]
-}`;
-          const raw = await callGemini(prompt, false);
+          const raw = await callGemini(`Create 4 scenes for "${topic}" in "${$('autoLang').value}". Return ONLY JSON: {"hook": str, "scenes": [{"narration": str, "visualPrompt": str, "duration": 5}]}`, false);
           const data = parseJsonBlock(raw);
           if (data.hook) $('manualHook').value = data.hook;
-          if (data.title) $('manualTitle').value = data.title;
-          if (data.description) $('manualDesc').value = data.description;
-          if (data.tags) $('manualTags').value = data.tags;
           if (Array.isArray(data.scenes) && data.scenes.length) {
-            manualScenes = data.scenes.map((s, i) => ({
-              id: i + 1, narration: s.narration || '', visualPrompt: s.visualPrompt || '',
-              engine: 'auto', customUrl: '', duration: s.duration || 5
-            }));
-            renderManualScenes();
+            manualScenes = data.scenes.map((s, i) => ({ id: i + 1, narration: s.narration || '', visualPrompt: s.visualPrompt || '', engine: 'auto', customUrl: '', duration: s.duration || 5 }));
+            renderManualScenes(); syncTimelineUI(); selectTool('edit');
           }
-          showToast('AI script drafted!');
-        } catch (err) {
-          showToast(err.message || 'Draft failed');
-        } finally {
-          btn.disabled = false;
-          btn.textContent = 'AI Draft';
-        }
+          showToast('AI drafted clips into timeline!');
+        } catch (err) { showToast(err.message); }
+        finally { btn.disabled = false; btn.textContent = 'AI Draft'; }
       });
 
-      // --- GitHub Actions Dispatch & In-App Tracker/Logs ---
+      // --- GitHub Dispatch & Builds ---
       async function dispatchWorkflow(inputs) {
         const cfg = getConfig();
-        if (!cfg.ghToken || !cfg.owner || !cfg.repo) {
-          openSettings();
-          showToast('Configure GitHub Token & Repo first');
-          return false;
-        }
-        const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/workflows/generate_video.yml/dispatches`;
-        const res = await fetch(url, {
+        if (!cfg.ghToken || !cfg.owner || !cfg.repo) { openSettings(); showToast('Set GitHub Token first'); return false; }
+        const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/workflows/generate_video.yml/dispatches`, {
           method: 'POST',
           headers: { Authorization: `Bearer ${cfg.ghToken}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
           body: JSON.stringify({ ref: 'main', inputs })
         });
         if (res.status === 204 || res.ok) {
-          showToast('Build launched! Opening live tracker...');
+          showToast('Export started! Tracking build...');
           switchTab('builds');
           setTimeout(fetchWorkflowRuns, 2200);
-          startPolling();
+          if (pollTimer) clearInterval(pollTimer);
+          pollTimer = setInterval(fetchWorkflowRuns, 5000);
           return true;
         }
-        const err = await res.text();
-        showToast(`Dispatch failed (${res.status}): ${err.slice(0, 70)}`);
+        showToast(`Dispatch failed (${res.status})`);
         return false;
       }
 
-      async function triggerAutoWorkflow(overridePrompt = null) {
-        const prompt = overridePrompt !== null ? overridePrompt : $('autoPrompt').value.trim();
+      async function triggerAutoWorkflow() {
+        const prompt = $('autoPrompt').value.trim();
         const btn = $('launchAutoBtn');
-        btn.disabled = true;
-        btn.innerHTML = '<span class="spinner"></span> Triggering Build...';
-
+        btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Launching...';
         const autoConfig = {
           mode: 'auto',
           prompt: prompt || ($('adProduct').value.trim() ? `${$('adProduct').value.trim()} — ${$('adOffer').value.trim()}` : ''),
@@ -2039,9 +1782,13 @@ Return ONLY valid JSON:
           ad_offer: $('adOffer').value.trim(),
           ad_cta: $('adCta').value.trim(),
           editing_cut: $('autoEditingCut').value,
+          visual_effect: $('manualEffect').value,
+          color_filter: $('manualFilter').value,
+          sticker_text: $('manualSticker').value.trim(),
+          aspect_ratio: $('manualAspect').value,
+          export_fps: parseInt($('exportFps').value, 10),
           auto_upload: $('autoUpload').value
         };
-
         await dispatchWorkflow({
           mode: 'auto',
           prompt: (autoConfig.prompt || 'AI Brain Auto-Pilot').slice(0, 120),
@@ -2051,387 +1798,163 @@ Return ONLY valid JSON:
           auto_upload: autoConfig.auto_upload,
           manual_config_b64: utf8ToBase64(JSON.stringify(autoConfig))
         });
-        btn.disabled = false;
-        btn.textContent = 'Launch Autonomous Build';
+        btn.disabled = false; btn.textContent = '🧠 Generate with AI Brain';
       }
-      $('launchAutoBtn').addEventListener('click', () => triggerAutoWorkflow(null));
-
-      $('launchBrainBtn').addEventListener('click', async () => {
-        const btn = $('launchBrainBtn');
-        btn.disabled = true;
-        btn.innerHTML = '<span class="spinner"></span> Thinking...';
-        await triggerAutoWorkflow($('brainIdeaInput').value.trim());
-        btn.disabled = false;
-        btn.textContent = 'Let AI Brain Create';
-      });
-
-      $('launchClipperBtn').addEventListener('click', async () => {
-        const url = $('clipperUrl').value.trim();
-        if (!url) { showToast('Paste a YouTube or video URL first'); return; }
-        const btn = $('launchClipperBtn');
-        btn.disabled = true;
-        btn.innerHTML = '<span class="spinner"></span> Launching Auto-Clipper...';
-        const cfg = {
-          mode: 'clipper',
-          source_url: url,
-          num_clips: parseInt($('clipperCount').value, 10),
-          clip_duration: parseInt($('clipperDur').value, 10),
-          burn_captions: $('clipperCaptions').checked
-        };
-        await dispatchWorkflow({
-          mode: 'clipper',
-          language: 'hinglish',
-          auto_upload: 'no',
-          manual_config_b64: utf8ToBase64(JSON.stringify(cfg))
-        });
-        btn.disabled = false;
-        btn.textContent = 'Auto-Clip into 5–10 Shorts';
-      });
-
-      $('launchEditorBtn').addEventListener('click', async () => {
-        const url = $('editorUrl').value.trim();
-        if (!url) { showToast('Paste a video URL to edit first'); return; }
-        const btn = $('launchEditorBtn');
-        btn.disabled = true;
-        btn.innerHTML = '<span class="spinner"></span> Rendering Edit...';
-        const cfg = {
-          mode: 'editor',
-          source_url: url,
-          trim_start: parseFloat($('editorStart').value) || 0,
-          trim_end: parseFloat($('editorEnd').value) || 0,
-          speed: parseFloat($('editorSpeed').value) || 1.0,
-          color_filter: $('editorFilter').value,
-          aspect_ratio: $('editorAspect').value,
-          bgm_mood: $('editorBgm').value,
-          editing_cut: $('editorCut').value,
-          remove_silence: $('editorRemoveSilence').checked,
-          overlay_text: $('editorOverlay').value.trim()
-        };
-        await dispatchWorkflow({
-          mode: 'editor',
-          language: 'hinglish',
-          auto_upload: 'no',
-          manual_config_b64: utf8ToBase64(JSON.stringify(cfg))
-        });
-        btn.disabled = false;
-        btn.textContent = 'Render Edited Video';
-      });
+      $('launchAutoBtn').addEventListener('click', triggerAutoWorkflow);
 
       document.querySelectorAll('.manual-export-btn').forEach((btn) => {
         btn.addEventListener('click', async () => {
-          const autoUpload = btn.dataset.export;
           const payload = {
             mode: 'manual',
-            style: $('manualFormat').value,
-            pacing: $('manualPacing').value,
+            style: selectedAutoStyle === 'auto' ? '3d' : selectedAutoStyle,
             hook: $('manualHook').value.trim(),
-            language: $('manualLang').value,
-            voice: $('manualVoice').value,
-            emotion: $('manualEmotion').value,
+            language: $('autoLang').value,
+            voice: $('autoVoice').value === 'auto' ? 'female' : $('autoVoice').value,
+            emotion: $('autoEmotion').value === 'auto' ? 'neutral' : $('autoEmotion').value,
             speed: parseFloat($('manualSpeed').value),
             pitch_hz: parseInt($('manualPitch').value, 10),
             bgm_mood: $('manualBgmMood').value,
             bgm_volume_db: parseInt($('manualBgmVol').value, 10),
             aspect_ratio: $('manualAspect').value,
-            subtitles: {
-              enabled: $('manualSubEnabled').checked,
-              style: $('manualSubStyle').value,
-              font_size: parseInt($('manualSubSize').value, 10),
-              watermark: $('manualWatermark').value.trim()
-            },
-            metadata: {
-              title: $('manualTitle').value.trim(),
-              description: $('manualDesc').value.trim(),
-              tags: $('manualTags').value.trim()
-            },
+            editing_cut: $('autoEditingCut').value,
+            visual_effect: $('manualEffect').value,
+            color_filter: $('manualFilter').value,
+            sticker_text: $('manualSticker').value.trim(),
+            export_fps: parseInt($('exportFps').value, 10),
+            subtitles: { enabled: $('manualSubEnabled').checked, style: $('manualSubStyle').value, font_size: parseInt($('manualSubSize').value, 10), watermark: $('manualWatermark').value.trim() },
             scenes: manualScenes,
-            auto_upload: autoUpload
+            auto_upload: $('autoUpload').value
           };
-          btn.disabled = true;
-          const orig = btn.textContent;
-          btn.textContent = 'Dispatching...';
-          await dispatchWorkflow({
-            mode: 'manual',
-            language: payload.language,
-            auto_upload: autoUpload,
-            manual_config_b64: utf8ToBase64(JSON.stringify(payload))
-          });
-          btn.disabled = false;
-          btn.textContent = orig;
+          await dispatchWorkflow({ mode: 'manual', language: payload.language, auto_upload: payload.auto_upload, manual_config_b64: utf8ToBase64(JSON.stringify(payload)) });
         });
+      });
+
+      $('launchClipperBtn').addEventListener('click', async () => {
+        const url = $('clipperUrl').value.trim();
+        if (!url) { showToast('Paste a video URL first'); return; }
+        const cfg = { mode: 'clipper', source_url: url, num_clips: parseInt($('clipperCount').value, 10), clip_duration: parseInt($('clipperDur').value, 10), burn_captions: $('clipperCaptions').checked };
+        await dispatchWorkflow({ mode: 'clipper', language: 'hinglish', auto_upload: 'no', manual_config_b64: utf8ToBase64(JSON.stringify(cfg)) });
+      });
+
+      $('launchEditorBtn').addEventListener('click', async () => {
+        const url = $('editorUrl').value.trim();
+        if (!url) { showToast('Paste a video URL first'); return; }
+        const cfg = { mode: 'editor', source_url: url, trim_start: parseFloat($('editorStart').value) || 0, trim_end: parseFloat($('editorEnd').value) || 0, speed: parseFloat($('editorSpeed').value) || 1.0, color_filter: $('editorFilter').value, aspect_ratio: $('manualAspect').value, bgm_mood: $('editorBgm').value, editing_cut: $('editorCut').value, remove_silence: $('editorRemoveSilence').checked, overlay_text: $('editorOverlay').value.trim() };
+        await dispatchWorkflow({ mode: 'editor', language: 'hinglish', auto_upload: 'no', manual_config_b64: utf8ToBase64(JSON.stringify(cfg)) });
       });
 
       function formatDuration(sec) {
         const s = Math.max(0, Math.floor(sec));
-        const m = Math.floor(s / 60);
-        const rem = s % 60;
-        return `${String(m).padStart(2, '0')}m ${String(rem).padStart(2, '0')}s`;
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}m ${String(s % 60).padStart(2, '0')}s`;
+      }
+
+      function updateLiveClock() {
+        if (!latestRunSnapshot) return;
+        const el = $('elapsedTimeVal'), remEl = $('remainingTimeVal');
+        if (!el || !remEl) return;
+        const startMs = Date.parse(latestRunSnapshot.run_started_at || latestRunSnapshot.created_at);
+        const endMs = latestRunSnapshot.status === 'completed' ? Date.parse(latestRunSnapshot.updated_at) : Date.now();
+        const elapsed = Math.max(0, (endMs - startMs) / 1000);
+        el.textContent = formatDuration(elapsed);
+        remEl.textContent = latestRunSnapshot.status === 'completed' ? '00m 00s' : `~${formatDuration(Math.max(8, 105 - elapsed))}`;
       }
 
       async function fetchWorkflowRuns() {
         const cfg = getConfig();
         if (!cfg.ghToken || !cfg.owner || !cfg.repo) return;
         try {
-          const res = await fetch(
-            `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/runs?event=workflow_dispatch&per_page=3`,
-            { headers: { Authorization: `Bearer ${cfg.ghToken}`, Accept: 'application/vnd.github+json' } }
-          );
+          const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/runs?event=workflow_dispatch&per_page=3`, { headers: { Authorization: `Bearer ${cfg.ghToken}`, Accept: 'application/vnd.github+json' } });
           if (!res.ok) return;
           const data = await res.json();
           const runs = data.workflow_runs || [];
-          if (!runs.length) {
-            renderRuns([], null);
-            return;
-          }
-          const latest = runs[0];
+          if (!runs.length) { renderRuns([], null); return; }
           let jobInfo = null;
           try {
-            const jRes = await fetch(
-              `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/runs/${latest.id}/jobs`,
-              { headers: { Authorization: `Bearer ${cfg.ghToken}`, Accept: 'application/vnd.github+json' } }
-            );
-            if (jRes.ok) {
-              const jData = await jRes.json();
-              jobInfo = (jData.jobs || [])[0] || null;
-            }
+            const jRes = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/runs/${runs[0].id}/jobs`, { headers: { Authorization: `Bearer ${cfg.ghToken}`, Accept: 'application/vnd.github+json' } });
+            if (jRes.ok) jobInfo = (await jRes.json()).jobs?.[0] || null;
           } catch (_) {}
-
           renderRuns(runs, jobInfo);
-          if (latest.status === 'completed' && pollTimer) {
-            clearInterval(pollTimer);
-            pollTimer = null;
-          }
+          if (runs[0].status === 'completed' && pollTimer) { clearInterval(pollTimer); pollTimer = null; }
         } catch (_) {}
-      }
-
-      function startPolling() {
-        if (pollTimer) clearInterval(pollTimer);
-        pollTimer = setInterval(fetchWorkflowRuns, 5000);
-      }
-
-      function updateLiveClock() {
-        if (!latestRunSnapshot) return;
-        const el = $('elapsedTimeVal');
-        const remEl = $('remainingTimeVal');
-        if (!el || !remEl) return;
-
-        const startMs = Date.parse(latestRunSnapshot.run_started_at || latestRunSnapshot.created_at);
-        const endMs = latestRunSnapshot.status === 'completed' ? Date.parse(latestRunSnapshot.updated_at) : Date.now();
-        const elapsed = Math.max(0, (endMs - startMs) / 1000);
-        el.textContent = formatDuration(elapsed);
-
-        if (latestRunSnapshot.status === 'completed') {
-          remEl.textContent = '00m 00s';
-        } else {
-          const estTotal = 105; // typical ~1m45s build time
-          const left = Math.max(8, estTotal - elapsed);
-          remEl.textContent = `~${formatDuration(left)}`;
-        }
       }
 
       function renderRuns(runs, jobInfo) {
         const box = $('runsContainer');
-        if (!runs.length) {
-          latestRunSnapshot = null;
-          box.innerHTML = '<p style="margin:0; font-size:13px; color:var(--text-secondary);">No builds yet.</p>';
-          return;
-        }
-        const latest = runs[0];
-        latestRunSnapshot = latest;
-        const isDone = latest.status === 'completed';
-        const isSuccess = latest.conclusion === 'success';
-        const pillClass = !isDone ? 'running' : isSuccess ? 'success' : 'failed';
-        const pillText = !isDone ? latest.status.replace('_', ' ') : latest.conclusion;
-
+        if (!runs.length) { latestRunSnapshot = null; box.innerHTML = '<p style="margin:0;font-size:13px;color:var(--text-secondary);">No builds yet.</p>'; return; }
+        const latest = runs[0]; latestRunSnapshot = latest;
+        const isDone = latest.status === 'completed', isSuccess = latest.conclusion === 'success';
         const steps = jobInfo?.steps || [];
-        const doneSteps = steps.filter((s) => s.status === 'completed').length;
-        const pct = isDone ? 100 : steps.length ? Math.max(15, Math.round((doneSteps / steps.length) * 95)) : 20;
-
-        const stepsHtml = steps.map((s) => {
-          const icon = s.status === 'completed'
-            ? (s.conclusion === 'success' ? '✅' : s.conclusion === 'skipped' ? '⏭️' : '❌')
-            : s.status === 'in_progress' ? '⏳' : '•';
-          let durText = s.status;
-          if (s.started_at && s.completed_at) {
-            durText = formatDuration((Date.parse(s.completed_at) - Date.parse(s.started_at)) / 1000);
-          }
-          return `<div class="step-row"><span class="step-name">${icon} ${escapeHtml(s.name)}</span><span class="step-dur">${escapeHtml(durText)}</span></div>`;
-        }).join('');
-
+        const pct = isDone ? 100 : steps.length ? Math.max(15, Math.round((steps.filter((s) => s.status === 'completed').length / steps.length) * 95)) : 20;
+        const stepsHtml = steps.map((s) => `<div class="step-row"><span>${s.status === 'completed' ? (s.conclusion === 'success' ? '✅' : '❌') : '⏳'} ${escapeHtml(s.name)}</span><span class="step-dur">${escapeHtml(s.status)}</span></div>`).join('');
         box.innerHTML = `
-          <div class="run-header">
-            <strong style="font-size:14px;">Build #${latest.run_number}</strong>
-            <span class="run-pill ${pillClass}">${escapeHtml(pillText)}</span>
-          </div>
-          <div class="time-metrics">
-            <div class="time-pill"><span>Time Spent</span><strong id="elapsedTimeVal">--</strong></div>
-            <div class="time-pill"><span>Est. Time Left</span><strong id="remainingTimeVal">--</strong></div>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${pct}%; background:${isDone && !isSuccess ? 'var(--accent-red)' : isSuccess ? 'var(--accent-green)' : 'var(--accent-amber)'}"></div>
-          </div>
+          <div class="run-header"><strong>Build #${latest.run_number}</strong><span class="run-pill ${!isDone ? 'running' : isSuccess ? 'success' : 'failed'}">${escapeHtml(!isDone ? latest.status : latest.conclusion)}</span></div>
+          <div class="time-metrics"><div class="time-pill"><span>Time Spent</span><strong id="elapsedTimeVal">--</strong></div><div class="time-pill"><span>Est. Left</span><strong id="remainingTimeVal">--</strong></div></div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
           ${stepsHtml ? `<div class="steps-timeline">${stepsHtml}</div>` : ''}
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
             ${isSuccess ? `<button type="button" id="dlVideoMp4Btn" class="btn btn-success btn-sm">Download Video (.mp4)</button>` : ''}
             ${isSuccess ? `<button type="button" id="dlArtifactBtn" class="btn btn-secondary btn-sm">Download Bundle (.zip)</button>` : ''}
-            ${jobInfo ? `<button type="button" id="viewLogsInAppBtn" class="btn btn-secondary btn-sm">Show In-App Logs</button>` : ''}
+            ${jobInfo ? `<button type="button" id="viewLogsInAppBtn" class="btn btn-secondary btn-sm">In-App Logs</button>` : ''}
           </div>
           <pre id="inAppLogBox" class="log-terminal hidden"></pre>
         `;
-
         updateLiveClock();
-        if (!timerInterval) {
-          timerInterval = setInterval(updateLiveClock, 1000);
-        }
-
-        const mp4Btn = $('dlVideoMp4Btn');
-        if (mp4Btn) mp4Btn.addEventListener('click', () => downloadLatestArtifact(latest.id, mp4Btn, 'mp4'));
-
-        const dlBtn = $('dlArtifactBtn');
-        if (dlBtn) dlBtn.addEventListener('click', () => downloadLatestArtifact(latest.id, dlBtn, 'zip'));
-
-        const logBtn = $('viewLogsInAppBtn');
-        if (logBtn && jobInfo) {
-          logBtn.addEventListener('click', () => loadInAppLogs(jobInfo, logBtn));
-        }
-      }
-
-      async function loadInAppLogs(jobInfo, btn) {
-        const cfg = getConfig();
-        const box = $('inAppLogBox');
-        box.classList.remove('hidden');
-        btn.disabled = true;
-        btn.textContent = 'Loading Logs...';
-
-        const stepSummary = (jobInfo.steps || [])
-          .map((s) => `[${s.status.toUpperCase()}${s.conclusion ? '/' + s.conclusion : ''}] ${s.name}`)
-          .join('\n');
-
-        try {
-          const res = await fetch(
-            `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/jobs/${jobInfo.id}/logs`,
-            { headers: { Authorization: `Bearer ${cfg.ghToken}` } }
-          );
-          if (res.ok) {
-            const rawText = await res.text();
-            box.textContent = rawText.slice(-8000) || stepSummary;
-            box.scrollTop = box.scrollHeight;
-          } else {
-            box.textContent = `Job: ${jobInfo.name} (${jobInfo.status})\n\n${stepSummary}\n\n(Full raw log stream available once job completes or if CORS permits.)`;
-          }
-        } catch (_) {
-          box.textContent = `Job: ${jobInfo.name} (${jobInfo.status})\n\n${stepSummary}\n\n(Detailed step status shown above — browser CORS blocked raw log redirect.)`;
-        } finally {
-          btn.disabled = false;
-          btn.textContent = 'Refresh In-App Logs';
-        }
+        if (!timerInterval) timerInterval = setInterval(updateLiveClock, 1000);
+        $('dlVideoMp4Btn')?.addEventListener('click', (e) => downloadLatestArtifact(latest.id, e.target, 'mp4'));
+        $('dlArtifactBtn')?.addEventListener('click', (e) => downloadLatestArtifact(latest.id, e.target, 'zip'));
+        $('viewLogsInAppBtn')?.addEventListener('click', (e) => {
+          const logBox = $('inAppLogBox'); logBox.classList.remove('hidden');
+          logBox.textContent = (jobInfo.steps || []).map((s) => `[${s.status.toUpperCase()}] ${s.name}`).join('\n');
+        });
       }
 
       async function extractFileFromZip(arrayBuffer, targetExt = '.mp4') {
-        const view = new DataView(arrayBuffer);
-        const bytes = new Uint8Array(arrayBuffer);
-        // Locate End of Central Directory (0x06054b50)
-        let eocdOffset = -1;
-        for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
-          if (view.getUint32(i, true) === 0x06054b50) {
-            eocdOffset = i;
-            break;
-          }
-        }
-        if (eocdOffset === -1) throw new Error('Invalid ZIP');
-
-        const cdOffset = view.getUint32(eocdOffset + 16, true);
-        const totalEntries = view.getUint16(eocdOffset + 10, true);
-        let ptr = cdOffset;
-        const decoder = new TextDecoder();
-
-        for (let e = 0; e < totalEntries; e++) {
+        const view = new DataView(arrayBuffer), bytes = new Uint8Array(arrayBuffer);
+        let eocd = -1;
+        for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) { if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; } }
+        if (eocd === -1) throw new Error('Invalid ZIP');
+        let ptr = view.getUint32(eocd + 16, true), total = view.getUint16(eocd + 10, true);
+        const dec = new TextDecoder();
+        for (let e = 0; e < total; e++) {
           if (view.getUint32(ptr, true) !== 0x02014b50) break;
-          const method = view.getUint16(ptr + 10, true);
-          const compSize = view.getUint32(ptr + 20, true);
-          const nameLen = view.getUint16(ptr + 28, true);
-          const extraLen = view.getUint16(ptr + 30, true);
-          const commentLen = view.getUint16(ptr + 32, true);
-          const localHeaderOffset = view.getUint32(ptr + 42, true);
-          const fileName = decoder.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
-
-          if (fileName.toLowerCase().endsWith(targetExt)) {
-            const lhNameLen = view.getUint16(localHeaderOffset + 26, true);
-            const lhExtraLen = view.getUint16(localHeaderOffset + 28, true);
-            const dataStart = localHeaderOffset + 30 + lhNameLen + lhExtraLen;
-            const compressed = bytes.subarray(dataStart, dataStart + compSize);
-
-            if (method === 0) {
-              return new Blob([compressed], { type: 'video/mp4' });
+          const m = view.getUint16(ptr + 10, true), cs = view.getUint32(ptr + 20, true), nl = view.getUint16(ptr + 28, true), el = view.getUint16(ptr + 30, true), cl = view.getUint16(ptr + 32, true), lh = view.getUint32(ptr + 42, true);
+          const fn = dec.decode(bytes.subarray(ptr + 46, ptr + 46 + nl));
+          if (fn.toLowerCase().endsWith(targetExt)) {
+            const ds = lh + 30 + view.getUint16(lh + 26, true) + view.getUint16(lh + 28, true);
+            const comp = bytes.subarray(ds, ds + cs);
+            if (m === 0) return new Blob([comp], { type: 'video/mp4' });
+            if (m === 8 && 'DecompressionStream' in window) {
+              const ab = await new Response(new Blob([comp]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+              return new Blob([ab], { type: 'video/mp4' });
             }
-            if (method === 8 && 'DecompressionStream' in window) {
-              const ds = new DecompressionStream('deflate-raw');
-              const stream = new Blob([compressed]).stream().pipeThrough(ds);
-              const decompressed = await new Response(stream).arrayBuffer();
-              return new Blob([decompressed], { type: 'video/mp4' });
-            }
-            throw new Error('Unsupported compression');
           }
-          ptr += 46 + nameLen + extraLen + commentLen;
+          ptr += 46 + nl + el + cl;
         }
-        throw new Error('MP4 not found in bundle');
+        throw new Error('Not found');
       }
 
       async function downloadLatestArtifact(runId, btn, mode = 'mp4') {
-        const cfg = getConfig();
-        const origText = btn.textContent;
-        btn.disabled = true;
-        btn.textContent = mode === 'mp4' ? 'Extracting MP4...' : 'Preparing ZIP...';
+        const cfg = getConfig(); btn.disabled = true; const orig = btn.textContent; btn.textContent = 'Downloading...';
         try {
-          const res = await fetch(
-            `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/runs/${runId}/artifacts`,
-            { headers: { Authorization: `Bearer ${cfg.ghToken}`, Accept: 'application/vnd.github+json' } }
-          );
-          const data = await res.json();
-          const artifact = data.artifacts?.[0];
-          if (!artifact) { showToast('No artifact found'); return; }
-          const zipRes = await fetch(artifact.archive_download_url, { headers: { Authorization: `Bearer ${cfg.ghToken}` } });
-          const buf = await zipRes.arrayBuffer();
-
-          let outBlob;
-          let outName;
+          const data = await (await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/runs/${runId}/artifacts`, { headers: { Authorization: `Bearer ${cfg.ghToken}` } })).json();
+          const art = data.artifacts?.[0]; if (!art) { showToast('No artifact'); return; }
+          const buf = await (await fetch(art.archive_download_url, { headers: { Authorization: `Bearer ${cfg.ghToken}` } })).arrayBuffer();
+          let blob, name;
           if (mode === 'mp4') {
-            try {
-              outBlob = await extractFileFromZip(buf, '.mp4');
-              outName = `${artifact.name || 'ai-viral-video'}.mp4`;
-            } catch (_) {
-              outBlob = new Blob([buf], { type: 'application/zip' });
-              outName = `${artifact.name || 'ai-viral-video'}.zip`;
-              showToast('MP4 extraction fallback — saving ZIP');
-            }
-          } else {
-            outBlob = new Blob([buf], { type: 'application/zip' });
-            outName = `${artifact.name || 'ai-viral-video'}.zip`;
-          }
-
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(outBlob);
-          a.download = outName;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          showToast(outName.endsWith('.mp4') ? 'Video (.mp4) saved to Downloads!' : 'Bundle (.zip) downloaded!');
-        } catch (_) {
-          showToast('Download failed — check token permissions');
-        } finally {
-          btn.disabled = false;
-          btn.textContent = origText;
-        }
+            try { blob = await extractFileFromZip(buf, '.mp4'); name = `${art.name || 'video'}.mp4`; }
+            catch (_) { blob = new Blob([buf], { type: 'application/zip' }); name = `${art.name || 'video'}.zip`; }
+          } else { blob = new Blob([buf], { type: 'application/zip' }); name = `${art.name || 'video'}.zip`; }
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+          showToast(`Saved ${name}!`);
+        } catch (_) { showToast('Download failed'); }
+        finally { btn.disabled = false; btn.textContent = orig; }
       }
 
       $('refreshRunsBtn').addEventListener('click', fetchWorkflowRuns);
-
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
-
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
       updateConnectionUI();
       renderManualScenes();
+      syncTimelineUI();
       fetchWorkflowRuns();
     })();
   </script>
