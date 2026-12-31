@@ -462,30 +462,78 @@
         </div>
 
         <details open style="margin:10px 0 12px; background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:10px; padding:10px 12px;">
-          <summary style="cursor:pointer; font-size:12.5px; font-weight:700; color:var(--cc-cyan);">Cinematic Shot, Character, Background &amp; Lighting (Saved)</summary>
-          <div class="toggle-row" style="margin:8px 0;">
-            <span style="font-size:12px;">Apply 4-Part Cinematic Spec to Video</span>
+          <summary style="cursor:pointer; font-size:12.5px; font-weight:700; color:var(--cc-cyan);">Saved 4-Part Cinematic Spec (Auto-Modified per Scene)</summary>
+          <div class="toggle-row" style="margin:8px 0 4px;">
+            <span style="font-size:12px;">Apply to Video, Photo &amp; Ad Gen</span>
             <label class="switch"><input id="specEnabled" type="checkbox" checked /><span class="slider-pill"></span></label>
+          </div>
+          <div class="toggle-row" style="margin:0 0 10px;">
+            <span style="font-size:12px;">AI Auto-Modify Template per Scene</span>
+            <label class="switch"><input id="specAutoModify" type="checkbox" checked /><span class="slider-pill"></span></label>
+          </div>
+          <div class="row-2 field-group" style="margin-bottom:8px;">
+            <div>
+              <label class="field-label" for="specQuickShot">Quick Shot</label>
+              <select id="specQuickShot">
+                <option value="">Keep Template</option>
+                <option value="Medium shot">Medium shot</option>
+                <option value="Close-up">Close-up</option>
+                <option value="Wide shot">Wide shot</option>
+                <option value="Extreme close-up">Extreme close-up</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="specQuickLens">Quick Lens</label>
+              <select id="specQuickLens">
+                <option value="">Keep Template</option>
+                <option value="35mm">35mm</option>
+                <option value="50mm">50mm</option>
+                <option value="85mm">85mm</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-2 field-group" style="margin-bottom:10px;">
+            <div>
+              <label class="field-label" for="specQuickAngle">Quick Angle</label>
+              <select id="specQuickAngle">
+                <option value="">Keep Template</option>
+                <option value="eye-level">Eye-level</option>
+                <option value="slightly low">Slightly low</option>
+                <option value="slightly high">Slightly high</option>
+                <option value="over-the-shoulder">Over-the-shoulder</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="specQuickLight">Quick Lighting</label>
+              <select id="specQuickLight">
+                <option value="">Keep Template</option>
+                <option value="overcast window light">Overcast window light</option>
+                <option value="warm streetlamp + cool shadow fill">Warm streetlamp + cool shadow fill</option>
+                <option value="golden hour natural sunlight">Golden hour sunlight</option>
+                <option value="dim indoor tungsten + soft shadow">Dim indoor tungsten</option>
+              </select>
+            </div>
           </div>
           <div class="field-group">
             <label class="field-label" for="specShot">Shot</label>
-            <textarea id="specShot" rows="2" style="min-height:48px;"></textarea>
+            <textarea id="specShot" rows="2" style="min-height:50px;"></textarea>
           </div>
           <div class="field-group">
             <label class="field-label" for="specCharacter">Character</label>
-            <textarea id="specCharacter" rows="2" style="min-height:54px;"></textarea>
+            <textarea id="specCharacter" rows="2" style="min-height:56px;"></textarea>
           </div>
           <div class="field-group">
             <label class="field-label" for="specBackground">Background</label>
-            <textarea id="specBackground" rows="2" style="min-height:48px;"></textarea>
+            <textarea id="specBackground" rows="2" style="min-height:50px;"></textarea>
           </div>
           <div class="field-group">
             <label class="field-label" for="specLighting">Lighting &amp; Color</label>
-            <textarea id="specLighting" rows="2" style="min-height:54px;"></textarea>
+            <textarea id="specLighting" rows="2" style="min-height:56px;"></textarea>
           </div>
+          <button type="button" id="aiModifySpecBtn" class="btn btn-primary" style="margin-bottom:8px;">AI Modify Spec for My Prompt</button>
           <div class="row-2">
-            <button type="button" id="saveSpecBtn" class="btn btn-secondary">Save Spec</button>
-            <button type="button" id="resetSpecBtn" class="btn btn-secondary">Reset Default</button>
+            <button type="button" id="saveSpecBtn" class="btn btn-secondary">Save Template</button>
+            <button type="button" id="resetSpecBtn" class="btn btn-secondary">Reset Template</button>
           </div>
         </details>
 
@@ -1235,13 +1283,14 @@
         showToast(`Dispatch failed (${res.status})`); return false;
       }
 
-      // --- 4-PART CINEMATIC SPEC (SAVED & EDITABLE) ---
+      // --- 4-PART CINEMATIC SPEC (SAVED & DYNAMICALLY MODIFIED) ---
       const DEFAULT_CINEMATIC_SPEC = {
         enabled: true,
-        shot: 'Medium shot, eye-level candid photograph on 50mm lens, shallow depth of field.',
-        character: 'Subject with natural skin texture, detailed hair, authentic outfit/fabric wear, specific pose, subtle micro-expression, hands/props in motion.',
-        background: 'Realistic location with subtle wear details: scuffs, dust, signage, distant clutter, softly out of focus.',
-        lighting: 'Unified overcast window light and warm ambient fill wrapping both subject and background, natural film grain, unpolished exposure, no plastic skin smoothing, no text or watermarks.'
+        autoModify: true,
+        shot: '[Medium shot / close-up / wide shot], [camera angle, e.g., eye-level / slightly low] candid photograph on [35mm / 50mm / 85mm] lens, shallow depth of field.',
+        character: '[Subject from reference sheet/image, exact age, skin texture, hair, outfit/fabric wear, specific pose, micro-expression, hands/props in motion].',
+        background: '[Location, 2–3 realistic wear details: scuffs, dust, signage, distant clutter], softly out of focus.',
+        lighting: 'Unified [time/light source, e.g., overcast window light / warm streetlamp + cool shadow fill] wrapping both subject and background, natural film grain, unpolished exposure, no plastic skin smoothing, no text or watermarks.'
       };
       const loadCinematicSpec = () => {
         let saved = DEFAULT_CINEMATIC_SPEC;
@@ -1250,6 +1299,7 @@
           if (raw) saved = { ...DEFAULT_CINEMATIC_SPEC, ...JSON.parse(raw) };
         } catch {}
         $('specEnabled').checked = saved.enabled !== false;
+        $('specAutoModify').checked = saved.autoModify !== false;
         $('specShot').value = saved.shot || DEFAULT_CINEMATIC_SPEC.shot;
         $('specCharacter').value = saved.character || DEFAULT_CINEMATIC_SPEC.character;
         $('specBackground').value = saved.background || DEFAULT_CINEMATIC_SPEC.background;
@@ -1258,14 +1308,32 @@
       const saveCinematicSpec = (quiet = false) => {
         const spec = {
           enabled: $('specEnabled').checked,
+          autoModify: $('specAutoModify').checked,
           shot: $('specShot').value.trim(),
           character: $('specCharacter').value.trim(),
           background: $('specBackground').value.trim(),
           lighting: $('specLighting').value.trim()
         };
         localStorage.setItem('avf_cinematic_spec', JSON.stringify(spec));
-        if (!quiet) showToast('Cinematic spec saved');
+        if (!quiet) showToast('4-part template saved');
         return spec;
+      };
+      const applyQuickSpecModifiers = () => {
+        const qShot = $('specQuickShot').value;
+        const qAngle = $('specQuickAngle').value;
+        const qLens = $('specQuickLens').value;
+        const qLight = $('specQuickLight').value;
+        let shot = $('specShot').value.trim() || DEFAULT_CINEMATIC_SPEC.shot;
+        if (qShot) shot = shot.replace(/\[Medium shot[^\]]*\]|Medium shot|Close-up|Wide shot|Extreme close-up/i, qShot);
+        if (qAngle) shot = shot.replace(/\[camera angle[^\]]*\]|eye-level|slightly low|slightly high|over-the-shoulder/i, qAngle);
+        if (qLens) shot = shot.replace(/\[35mm[^\]]*\]|35mm|50mm|85mm/i, qLens);
+        $('specShot').value = shot;
+        if (qLight) {
+          let lighting = $('specLighting').value.trim() || DEFAULT_CINEMATIC_SPEC.lighting;
+          lighting = lighting.replace(/\[time\/light source[^\]]*\]|overcast window light(?: and warm ambient fill)?|warm streetlamp \+ cool shadow fill|golden hour natural sunlight|dim indoor tungsten \+ soft shadow/i, qLight);
+          $('specLighting').value = lighting;
+        }
+        saveCinematicSpec(true);
       };
       const getCinematicSpecPayload = () => {
         if (!$('specEnabled').checked) return null;
@@ -1277,14 +1345,38 @@
         };
       };
       loadCinematicSpec();
-      ['specEnabled', 'specShot', 'specCharacter', 'specBackground', 'specLighting'].forEach((id) => {
+      ['specEnabled', 'specAutoModify', 'specShot', 'specCharacter', 'specBackground', 'specLighting'].forEach((id) => {
         $(id).addEventListener('change', () => saveCinematicSpec(true));
+      });
+      ['specQuickShot', 'specQuickAngle', 'specQuickLens', 'specQuickLight'].forEach((id) => {
+        $(id).addEventListener('change', applyQuickSpecModifiers);
+      });
+      $('aiModifySpecBtn').addEventListener('click', async () => {
+        const scenePrompt = $('t2vPrompt').value.trim() || $('photoGenPrompt').value.trim();
+        if (!scenePrompt) { showToast('Enter a video or photo prompt first'); return; }
+        const btn = $('aiModifySpecBtn');
+        btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Modifying...';
+        try {
+          const raw = await callGemini(
+            `You are a candid film cinematographer. Modify this saved 4-part prompt template specifically for the scene below. Replace every bracketed placeholder with concrete photorealistic details while keeping natural skin texture, fabric/location wear details, unified lighting, natural film grain, unpolished exposure, no plastic skin smoothing, no text or watermarks.\n\nScene: "${scenePrompt}"\nShot template: "${$('specShot').value}"\nCharacter template: "${$('specCharacter').value}"\nBackground template: "${$('specBackground').value}"\nLighting template: "${$('specLighting').value}"\n\nReturn ONLY JSON: {"shot": str, "character": str, "background": str, "lighting": str}`,
+            false
+          );
+          const d = parseJsonBlock(raw);
+          if (d.shot) $('specShot').value = d.shot;
+          if (d.character) $('specCharacter').value = d.character;
+          if (d.background) $('specBackground').value = d.background;
+          if (d.lighting) $('specLighting').value = d.lighting;
+          saveCinematicSpec(true);
+          showToast('4-part spec modified for your prompt!');
+        } catch (err) { showToast(err.message || 'Could not modify spec'); }
+        finally { btn.disabled = false; btn.textContent = 'AI Modify Spec for My Prompt'; }
       });
       $('saveSpecBtn').addEventListener('click', () => saveCinematicSpec(false));
       $('resetSpecBtn').addEventListener('click', () => {
         localStorage.setItem('avf_cinematic_spec', JSON.stringify(DEFAULT_CINEMATIC_SPEC));
+        ['specQuickShot', 'specQuickAngle', 'specQuickLens', 'specQuickLight'].forEach((id) => { $(id).value = ''; });
         loadCinematicSpec();
-        showToast('Cinematic spec reset to default');
+        showToast('4-part template reset to exact default');
       });
 
       // --- CATEGORY 1: GENERATION HANDLERS ---
@@ -1305,6 +1397,7 @@
           camera_motion: $('t2vCamera').value,
           negative_prompt: $('t2vNeg').value.trim(),
           export_fps: parseInt($('exportFps').value, 10),
+          auto_modify_spec: $('specAutoModify').checked,
           ...(cinematic_spec ? { cinematic_spec } : {}),
           scenes: [{ narration: prompt, visualPrompt: prompt, duration: 6 }],
           auto_upload: $('exportTarget').value
@@ -1333,7 +1426,16 @@
 
       $('launchPhotoGenBtn').addEventListener('click', async () => {
         const p = $('photoGenPrompt').value.trim(); if (!p) { showToast('Enter a photo prompt'); return; }
-        const cfg = { mode: 'photo_gen', prompt: p, visual_style: $('photoGenStyle').value, aspect_ratio: $('photoGenRatio').value, negative_prompt: $('photoGenNeg').value.trim() };
+        const cinematic_spec = getCinematicSpecPayload();
+        const cfg = {
+          mode: 'photo_gen',
+          prompt: p,
+          visual_style: $('photoGenStyle').value,
+          aspect_ratio: $('photoGenRatio').value,
+          negative_prompt: $('photoGenNeg').value.trim(),
+          auto_modify_spec: $('specAutoModify').checked,
+          ...(cinematic_spec ? { cinematic_spec } : {})
+        };
         await dispatchWorkflow({ mode: 'photo_gen', language: 'english', auto_upload: 'no', manual_config_b64: utf8ToBase64(JSON.stringify(cfg)) });
       });
 
@@ -1353,6 +1455,7 @@
             bgm_mood: $('t2vBgm').value, aspect_ratio: $('t2vAspect').value, editing_cut: $('t2vCut').value,
             visual_effect: $('manualEffect').value, color_filter: $('manualFilter').value, sticker_text: $('manualSticker').value.trim(),
             export_fps: parseInt($('exportFps').value, 10),
+            auto_modify_spec: $('specAutoModify').checked,
             ...(cinematic_spec ? { cinematic_spec } : {}),
             subtitles: { enabled: $('manualSubEnabled').checked, style: $('manualSubStyle').value, font_size: 20, watermark: '' },
             scenes: manualScenes, auto_upload: $('exportTarget').value
@@ -1414,10 +1517,13 @@
       // --- CATEGORY 4: AD STUDIO ---
       $('launchAdBtn').addEventListener('click', async () => {
         const brand = $('adBrand').value.trim(); if (!brand) { showToast('Enter Product / Brand Name'); return; }
+        const cinematic_spec = getCinematicSpecPayload();
         const payload = {
           mode: 'manual', style: 'advertisement', hook: `Stop scrolling! ${brand} changes everything!`,
           language: $('adLang').value, voice: $('adVoice').value, emotion: 'ad-hype', bgm_mood: 'pop-song',
           aspect_ratio: $('adRatio').value, editing_cut: 'punch-in',
+          auto_modify_spec: $('specAutoModify').checked,
+          ...(cinematic_spec ? { cinematic_spec } : {}),
           scenes: [
             { narration: `Tired of old solutions? Meet ${brand} made for ${$('adAudience').value || 'you'}!`, visualPrompt: `Commercial studio shot of ${brand}, ${$('adStyle').value}`, duration: 5 },
             { narration: `Get ${$('adBenefit').value || 'amazing results'} starting today.`, visualPrompt: `Close-up product showcase of ${brand} with glowing offer badge`, duration: 5 },
