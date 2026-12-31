@@ -593,6 +593,83 @@
       display: inline-block;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    .voice-input-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .voice-input-row select { flex: 1; min-width: 0; }
+    .demo-voice-btn {
+      flex-shrink: 0;
+      height: 42px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--accent-amber);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .demo-voice-btn.playing {
+      background: var(--accent-amber);
+      color: #111317;
+      border-color: var(--accent-amber);
+    }
+
+    /* Desktop Top Navigation (hidden on mobile) */
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 4px;
+    }
+    .desktop-nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .desktop-nav-btn.active {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+    }
+
+    /* Responsive Desktop Layout (>= 900px) */
+    @media (min-width: 900px) {
+      .app-shell {
+        max-width: 1120px;
+        padding: 18px 28px 44px;
+      }
+      .bottom-nav { display: none; }
+      .desktop-nav { display: flex; }
+      .niche-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .format-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .modal-backdrop { align-items: center; }
+      .modal-sheet {
+        border-radius: 20px;
+        border: 1px solid var(--border-strong);
+        max-width: 520px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -610,6 +687,11 @@
           <span class="brand-sub">Bilingual Creator Studio</span>
         </div>
       </div>
+      <nav class="desktop-nav" aria-label="Desktop Navigation">
+        <button type="button" class="desktop-nav-btn active" data-tab="discover">Discover</button>
+        <button type="button" class="desktop-nav-btn" data-tab="create">Create</button>
+        <button type="button" class="desktop-nav-btn" data-tab="builds">Builds &amp; Logs</button>
+      </nav>
       <button type="button" id="openSettingsBtn" class="icon-btn" aria-label="Open API and GitHub settings">
         <span id="connDot" class="status-dot warn"></span>
         <span>Keys</span>
@@ -707,24 +789,27 @@
           </div>
           <div>
             <label class="field-label" for="autoVoice">Neural Voice</label>
-            <select id="autoVoice">
-              <option value="auto" selected>Auto Match</option>
-              <option value="female">Swara (Hindi Female)</option>
-              <option value="male">Madhur (Hindi Male)</option>
-              <option value="child">Child Expressive</option>
-              <option value="en-IN-NeerjaExpressiveNeural">Neerja (IN English F)</option>
-              <option value="en-IN-PrabhatNeural">Prabhat (IN English M)</option>
-              <option value="en-US-JennyNeural">Jenny (US Story F)</option>
-              <option value="en-US-GuyNeural">Guy (US Doc M)</option>
-              <option value="en-US-AriaNeural">Aria (US Energetic F)</option>
-              <option value="en-US-DavisNeural">Davis (US Dramatic M)</option>
-              <option value="en-GB-SoniaNeural">Sonia (UK Doc F)</option>
-              <option value="en-GB-RyanNeural">Ryan (UK Narrator M)</option>
-              <option value="ta-IN-PallaviNeural">Pallavi (Tamil F)</option>
-              <option value="te-IN-ShrutiNeural">Shruti (Telugu F)</option>
-              <option value="bn-IN-TanishaaNeural">Tanishaa (Bengali F)</option>
-              <option value="mr-IN-AarohiNeural">Aarohi (Marathi F)</option>
-            </select>
+            <div class="voice-input-row">
+              <select id="autoVoice">
+                <option value="auto" selected>Auto Match</option>
+                <option value="female">Swara (Hindi Female)</option>
+                <option value="male">Madhur (Hindi Male)</option>
+                <option value="child">Child Expressive</option>
+                <option value="en-IN-NeerjaExpressiveNeural">Neerja (IN English F)</option>
+                <option value="en-IN-PrabhatNeural">Prabhat (IN English M)</option>
+                <option value="en-US-JennyNeural">Jenny (US Story F)</option>
+                <option value="en-US-GuyNeural">Guy (US Doc M)</option>
+                <option value="en-US-AriaNeural">Aria (US Energetic F)</option>
+                <option value="en-US-DavisNeural">Davis (US Dramatic M)</option>
+                <option value="en-GB-SoniaNeural">Sonia (UK Doc F)</option>
+                <option value="en-GB-RyanNeural">Ryan (UK Narrator M)</option>
+                <option value="ta-IN-PallaviNeural">Pallavi (Tamil F)</option>
+                <option value="te-IN-ShrutiNeural">Shruti (Telugu F)</option>
+                <option value="bn-IN-TanishaaNeural">Tanishaa (Bengali F)</option>
+                <option value="mr-IN-AarohiNeural">Aarohi (Marathi F)</option>
+              </select>
+              <button type="button" id="autoVoiceDemoBtn" class="demo-voice-btn" title="Play 5s voice demo">▶ 5s</button>
+            </div>
           </div>
         </div>
 
@@ -809,23 +894,26 @@
             </div>
             <div>
               <label class="field-label" for="manualVoice">Neural Voice (15)</label>
-              <select id="manualVoice">
-                <option value="female">Swara (Hindi Female)</option>
-                <option value="male">Madhur (Hindi Male)</option>
-                <option value="child">Child (+24Hz Expressive)</option>
-                <option value="en-IN-NeerjaExpressiveNeural">Neerja (IN English F)</option>
-                <option value="en-IN-PrabhatNeural">Prabhat (IN English M)</option>
-                <option value="en-US-JennyNeural">Jenny (US Story F)</option>
-                <option value="en-US-GuyNeural">Guy (US Doc M)</option>
-                <option value="en-US-AriaNeural">Aria (US Energetic F)</option>
-                <option value="en-US-DavisNeural">Davis (US Dramatic M)</option>
-                <option value="en-GB-SoniaNeural">Sonia (UK Doc F)</option>
-                <option value="en-GB-RyanNeural">Ryan (UK Narrator M)</option>
-                <option value="ta-IN-PallaviNeural">Pallavi (Tamil F)</option>
-                <option value="te-IN-ShrutiNeural">Shruti (Telugu F)</option>
-                <option value="bn-IN-TanishaaNeural">Tanishaa (Bengali F)</option>
-                <option value="mr-IN-AarohiNeural">Aarohi (Marathi F)</option>
-              </select>
+              <div class="voice-input-row">
+                <select id="manualVoice">
+                  <option value="female">Swara (Hindi Female)</option>
+                  <option value="male">Madhur (Hindi Male)</option>
+                  <option value="child">Child (+24Hz Expressive)</option>
+                  <option value="en-IN-NeerjaExpressiveNeural">Neerja (IN English F)</option>
+                  <option value="en-IN-PrabhatNeural">Prabhat (IN English M)</option>
+                  <option value="en-US-JennyNeural">Jenny (US Story F)</option>
+                  <option value="en-US-GuyNeural">Guy (US Doc M)</option>
+                  <option value="en-US-AriaNeural">Aria (US Energetic F)</option>
+                  <option value="en-US-DavisNeural">Davis (US Dramatic M)</option>
+                  <option value="en-GB-SoniaNeural">Sonia (UK Doc F)</option>
+                  <option value="en-GB-RyanNeural">Ryan (UK Narrator M)</option>
+                  <option value="ta-IN-PallaviNeural">Pallavi (Tamil F)</option>
+                  <option value="te-IN-ShrutiNeural">Shruti (Telugu F)</option>
+                  <option value="bn-IN-TanishaaNeural">Tanishaa (Bengali F)</option>
+                  <option value="mr-IN-AarohiNeural">Aarohi (Marathi F)</option>
+                </select>
+                <button type="button" id="manualVoiceDemoBtn" class="demo-voice-btn" title="Play 5s voice demo">▶ 5s</button>
+              </div>
             </div>
           </div>
 
@@ -1118,15 +1206,97 @@
         $('setupBanner').classList.toggle('hidden', ready);
       }
 
-      // --- Bottom Navigation ---
+      // --- Navigation (Mobile Bottom + Desktop Top) ---
       function switchTab(tabName) {
-        document.querySelectorAll('.nav-item').forEach((n) => n.classList.toggle('active', n.dataset.tab === tabName));
+        document.querySelectorAll('.nav-item, .desktop-nav-btn').forEach((n) => n.classList.toggle('active', n.dataset.tab === tabName));
         document.querySelectorAll('.view-section').forEach((v) => v.classList.toggle('active', v.id === `view-${tabName}`));
         if (tabName === 'builds') fetchWorkflowRuns();
       }
 
-      document.querySelectorAll('.nav-item').forEach((btn) => {
+      document.querySelectorAll('.nav-item, .desktop-nav-btn').forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // --- 5-Second Voice Demo Player ---
+      let activeDemoBtn = null;
+      let demoStopTimer = null;
+
+      function stopVoiceDemo() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        clearTimeout(demoStopTimer);
+        if (activeDemoBtn) {
+          activeDemoBtn.classList.remove('playing');
+          activeDemoBtn.textContent = '▶ 5s';
+          activeDemoBtn = null;
+        }
+      }
+
+      function playVoiceDemo(voiceVal, langVal, speed, pitchHz, btn) {
+        if (activeDemoBtn === btn) {
+          stopVoiceDemo();
+          return;
+        }
+        stopVoiceDemo();
+
+        if (!('speechSynthesis' in window)) {
+          showToast('Voice preview not supported on this browser');
+          return;
+        }
+
+        const samples = {
+          hindi: 'नमस्ते! यह आपकी एआई वायरल वीडियो आवाज़ का पाँच सेकंड का डेमो है।',
+          hinglish: 'Namaste! Yeh aapki AI viral video voice ka 5 second demo hai, ready for YouTube Shorts!',
+          english: 'Hello! This is a five-second preview of your AI viral video voice for YouTube Shorts.'
+        };
+        const langMap = {
+          'ta-IN-PallaviNeural': 'ta-IN',
+          'te-IN-ShrutiNeural': 'te-IN',
+          'bn-IN-TanishaaNeural': 'bn-IN',
+          'mr-IN-AarohiNeural': 'mr-IN',
+          'en-US-JennyNeural': 'en-US',
+          'en-US-GuyNeural': 'en-US',
+          'en-US-AriaNeural': 'en-US',
+          'en-US-DavisNeural': 'en-US',
+          'en-GB-SoniaNeural': 'en-GB',
+          'en-GB-RyanNeural': 'en-GB',
+          'en-IN-NeerjaExpressiveNeural': 'en-IN',
+          'en-IN-PrabhatNeural': 'en-IN'
+        };
+
+        const targetLang = langMap[voiceVal] || (langVal === 'english' ? 'en-IN' : 'hi-IN');
+        const text = targetLang.startsWith('en') ? samples.english : (samples[langVal] || samples.hinglish);
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = targetLang;
+        utter.rate = Math.max(0.7, Math.min(1.4, speed || 1.0));
+        const basePitch = voiceVal === 'child' ? 1.35 : voiceVal === 'male' ? 0.85 : 1.05;
+        utter.pitch = Math.max(0.5, Math.min(1.8, basePitch + (pitchHz || 0) / 40));
+
+        const voices = window.speechSynthesis.getVoices() || [];
+        const match = voices.find((v) => v.lang.toLowerCase().startsWith(targetLang.toLowerCase().slice(0, 2)));
+        if (match) utter.voice = match;
+
+        activeDemoBtn = btn;
+        btn.classList.add('playing');
+        btn.textContent = '■ Stop';
+
+        utter.onend = stopVoiceDemo;
+        utter.onerror = stopVoiceDemo;
+        demoStopTimer = setTimeout(stopVoiceDemo, 5500);
+        window.speechSynthesis.speak(utter);
+        showToast(`Playing 5s demo (${voiceVal})`);
+      }
+
+      $('autoVoiceDemoBtn').addEventListener('click', () => {
+        playVoiceDemo($('autoVoice').value, $('autoLang').value, 1.05, 0, $('autoVoiceDemoBtn'));
+      });
+      $('manualVoiceDemoBtn').addEventListener('click', () => {
+        playVoiceDemo(
+          $('manualVoice').value,
+          $('manualLang').value,
+          parseFloat($('manualSpeed').value),
+          parseInt($('manualPitch').value, 10),
+          $('manualVoiceDemoBtn')
+        );
       });
 
       // --- Settings Modal ---
@@ -1720,7 +1890,8 @@ Return ONLY valid JSON:
           </div>
           ${stepsHtml ? `<div class="steps-timeline">${stepsHtml}</div>` : ''}
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-            ${isSuccess ? `<button type="button" id="dlArtifactBtn" class="btn btn-success btn-sm">Download Video &amp; Bundle (.zip)</button>` : ''}
+            ${isSuccess ? `<button type="button" id="dlVideoMp4Btn" class="btn btn-success btn-sm">Download Video (.mp4)</button>` : ''}
+            ${isSuccess ? `<button type="button" id="dlArtifactBtn" class="btn btn-secondary btn-sm">Download Bundle (.zip)</button>` : ''}
             ${jobInfo ? `<button type="button" id="viewLogsInAppBtn" class="btn btn-secondary btn-sm">Show In-App Logs</button>` : ''}
           </div>
           <pre id="inAppLogBox" class="log-terminal hidden"></pre>
@@ -1731,8 +1902,11 @@ Return ONLY valid JSON:
           timerInterval = setInterval(updateLiveClock, 1000);
         }
 
+        const mp4Btn = $('dlVideoMp4Btn');
+        if (mp4Btn) mp4Btn.addEventListener('click', () => downloadLatestArtifact(latest.id, mp4Btn, 'mp4'));
+
         const dlBtn = $('dlArtifactBtn');
-        if (dlBtn) dlBtn.addEventListener('click', () => downloadLatestArtifact(latest.id, dlBtn));
+        if (dlBtn) dlBtn.addEventListener('click', () => downloadLatestArtifact(latest.id, dlBtn, 'zip'));
 
         const logBtn = $('viewLogsInAppBtn');
         if (logBtn && jobInfo) {
@@ -1771,10 +1945,61 @@ Return ONLY valid JSON:
         }
       }
 
-      async function downloadLatestArtifact(runId, btn) {
+      async function extractFileFromZip(arrayBuffer, targetExt = '.mp4') {
+        const view = new DataView(arrayBuffer);
+        const bytes = new Uint8Array(arrayBuffer);
+        // Locate End of Central Directory (0x06054b50)
+        let eocdOffset = -1;
+        for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+          if (view.getUint32(i, true) === 0x06054b50) {
+            eocdOffset = i;
+            break;
+          }
+        }
+        if (eocdOffset === -1) throw new Error('Invalid ZIP');
+
+        const cdOffset = view.getUint32(eocdOffset + 16, true);
+        const totalEntries = view.getUint16(eocdOffset + 10, true);
+        let ptr = cdOffset;
+        const decoder = new TextDecoder();
+
+        for (let e = 0; e < totalEntries; e++) {
+          if (view.getUint32(ptr, true) !== 0x02014b50) break;
+          const method = view.getUint16(ptr + 10, true);
+          const compSize = view.getUint32(ptr + 20, true);
+          const nameLen = view.getUint16(ptr + 28, true);
+          const extraLen = view.getUint16(ptr + 30, true);
+          const commentLen = view.getUint16(ptr + 32, true);
+          const localHeaderOffset = view.getUint32(ptr + 42, true);
+          const fileName = decoder.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+
+          if (fileName.toLowerCase().endsWith(targetExt)) {
+            const lhNameLen = view.getUint16(localHeaderOffset + 26, true);
+            const lhExtraLen = view.getUint16(localHeaderOffset + 28, true);
+            const dataStart = localHeaderOffset + 30 + lhNameLen + lhExtraLen;
+            const compressed = bytes.subarray(dataStart, dataStart + compSize);
+
+            if (method === 0) {
+              return new Blob([compressed], { type: 'video/mp4' });
+            }
+            if (method === 8 && 'DecompressionStream' in window) {
+              const ds = new DecompressionStream('deflate-raw');
+              const stream = new Blob([compressed]).stream().pipeThrough(ds);
+              const decompressed = await new Response(stream).arrayBuffer();
+              return new Blob([decompressed], { type: 'video/mp4' });
+            }
+            throw new Error('Unsupported compression');
+          }
+          ptr += 46 + nameLen + extraLen + commentLen;
+        }
+        throw new Error('MP4 not found in bundle');
+      }
+
+      async function downloadLatestArtifact(runId, btn, mode = 'mp4') {
         const cfg = getConfig();
+        const origText = btn.textContent;
         btn.disabled = true;
-        btn.textContent = 'Preparing ZIP...';
+        btn.textContent = mode === 'mp4' ? 'Extracting MP4...' : 'Preparing ZIP...';
         try {
           const res = await fetch(
             `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/runs/${runId}/artifacts`,
@@ -1784,19 +2009,36 @@ Return ONLY valid JSON:
           const artifact = data.artifacts?.[0];
           if (!artifact) { showToast('No artifact found'); return; }
           const zipRes = await fetch(artifact.archive_download_url, { headers: { Authorization: `Bearer ${cfg.ghToken}` } });
-          const blob = await zipRes.blob();
+          const buf = await zipRes.arrayBuffer();
+
+          let outBlob;
+          let outName;
+          if (mode === 'mp4') {
+            try {
+              outBlob = await extractFileFromZip(buf, '.mp4');
+              outName = `${artifact.name || 'ai-viral-video'}.mp4`;
+            } catch (_) {
+              outBlob = new Blob([buf], { type: 'application/zip' });
+              outName = `${artifact.name || 'ai-viral-video'}.zip`;
+              showToast('MP4 extraction fallback — saving ZIP');
+            }
+          } else {
+            outBlob = new Blob([buf], { type: 'application/zip' });
+            outName = `${artifact.name || 'ai-viral-video'}.zip`;
+          }
+
           const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = `${artifact.name || 'ai-viral-video'}.zip`;
+          a.href = URL.createObjectURL(outBlob);
+          a.download = outName;
           document.body.appendChild(a);
           a.click();
           a.remove();
-          showToast('Bundle downloaded!');
+          showToast(outName.endsWith('.mp4') ? 'Video (.mp4) saved to Downloads!' : 'Bundle (.zip) downloaded!');
         } catch (_) {
           showToast('Download failed — check token permissions');
         } finally {
           btn.disabled = false;
-          btn.textContent = 'Download Video & Bundle (.zip)';
+          btn.textContent = origText;
         }
       }
 
