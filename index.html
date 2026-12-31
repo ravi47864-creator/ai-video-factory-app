@@ -738,8 +738,21 @@
       </div>
     </section>
 
-    <!-- TAB 2: CREATE (AUTO EXECUTIVE & FULL MANUAL STUDIO) -->
+    <!-- TAB 2: CREATE (AI BRAIN AUTO-PILOT, AUTO EXECUTIVE & FULL MANUAL STUDIO) -->
     <section id="view-create" class="view-section">
+      <div class="card" style="border-color: rgba(245, 158, 11, 0.4);">
+        <div class="card-header" style="margin-bottom:8px;">
+          <div>
+            <h2 class="card-title">🧠 AI Brain Auto-Pilot</h2>
+            <p class="card-subtitle">Decides niche, script, cast, background, style, voice &amp; per-scene emotions on its own</p>
+          </div>
+        </div>
+        <div class="row-2 field-group">
+          <input id="brainIdeaInput" type="text" placeholder="Optional idea (or leave blank for trending)" />
+          <button type="button" id="launchBrainBtn" class="btn btn-primary btn-sm" style="width:100%;">Let AI Brain Create</button>
+        </div>
+      </div>
+
       <div class="mode-switch" role="tablist" aria-label="Operating Mode">
         <button type="button" id="modeAutoBtn" class="mode-btn active" role="tab" aria-selected="true">
           Full Auto Mode
@@ -1957,19 +1970,15 @@ Return ONLY valid JSON:
         return false;
       }
 
-      async function triggerAutoWorkflow() {
-        const prompt = $('autoPrompt').value.trim();
-        if (!prompt && selectedAutoStyle !== 'advertisement') {
-          showToast('Enter a topic, monologue, or song idea first');
-          return;
-        }
+      async function triggerAutoWorkflow(overridePrompt = null) {
+        const prompt = overridePrompt !== null ? overridePrompt : $('autoPrompt').value.trim();
         const btn = $('launchAutoBtn');
         btn.disabled = true;
         btn.innerHTML = '<span class="spinner"></span> Triggering Build...';
 
         const autoConfig = {
           mode: 'auto',
-          prompt: prompt || `${$('adProduct').value.trim()} — ${$('adOffer').value.trim()}`,
+          prompt: prompt || ($('adProduct').value.trim() ? `${$('adProduct').value.trim()} — ${$('adOffer').value.trim()}` : ''),
           language: $('autoLang').value,
           voice_type: $('autoVoice').value,
           emotion: $('autoEmotion').value,
@@ -1987,7 +1996,7 @@ Return ONLY valid JSON:
 
         await dispatchWorkflow({
           mode: 'auto',
-          prompt: autoConfig.prompt.slice(0, 120),
+          prompt: (autoConfig.prompt || 'AI Brain Auto-Pilot').slice(0, 120),
           language: autoConfig.language,
           voice_type: autoConfig.voice_type,
           style: autoConfig.style,
@@ -1997,7 +2006,16 @@ Return ONLY valid JSON:
         btn.disabled = false;
         btn.textContent = 'Launch Autonomous Build';
       }
-      $('launchAutoBtn').addEventListener('click', triggerAutoWorkflow);
+      $('launchAutoBtn').addEventListener('click', () => triggerAutoWorkflow(null));
+
+      $('launchBrainBtn').addEventListener('click', async () => {
+        const btn = $('launchBrainBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Thinking...';
+        await triggerAutoWorkflow($('brainIdeaInput').value.trim());
+        btn.disabled = false;
+        btn.textContent = 'Let AI Brain Create';
+      });
 
       $('launchClipperBtn').addEventListener('click', async () => {
         const url = $('clipperUrl').value.trim();
