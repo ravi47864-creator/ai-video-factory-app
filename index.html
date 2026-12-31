@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0a0b0e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="CapCut AI Studio — Sorted Workspaces for Generation, Video/Photo Editing, Script Writing, Ad Studio, and Cloud Builds" />
-  <title>CapCut AI Studio — Creative Suite</title>
+  <meta name="description" content="AI Video Studio — Simple, Sorted Workspace for Video/Photo/Audio Generation, Editing, Script Writing, and Ad Creation" />
+  <title>AI Video Studio</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -308,10 +308,10 @@
     <!-- CapCut Top Bar -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">CC</div>
+        <div class="brand-mark" aria-hidden="true">▶</div>
         <div>
-          <h1 class="brand-title">CapCut AI Studio</h1>
-          <span class="brand-sub">Sorted Creative Suite</span>
+          <h1 class="brand-title">AI Video Studio</h1>
+          <span class="brand-sub">Create · Edit · Script · Ads</span>
         </div>
       </div>
 
@@ -353,8 +353,8 @@
       <div id="sub-gen-t2v" class="sub-panel active card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Text-to-Video Generation</h2>
-            <p class="card-subtitle">Kling 6-Axis Camera, 10 Styles, 15 Voices &amp; 8 Emotions</p>
+            <h2 class="card-title">Text-to-Video Studio</h2>
+            <p class="card-subtitle">3D characters, script-matched backgrounds &amp; expressive voices</p>
           </div>
         </div>
 
@@ -375,7 +375,7 @@
               <option value="dramatic-monologue">Dramatic Monologue</option>
               <option value="song">Song / Music Video (Beat-Synced)</option>
               <option value="lyric-video">Lyric Video</option>
-              <option value="3d" selected>3D Motion &amp; Explainer</option>
+              <option value="3d" selected>3D Character &amp; Explainer</option>
               <option value="2d-kids">2D Kids Cartoon</option>
               <option value="realistic">Realistic Cinema</option>
               <option value="storytelling">Storytelling</option>
@@ -385,7 +385,7 @@
           <div>
             <label class="field-label" for="t2vVisualStyle">Visual Style</label>
             <select id="t2vVisualStyle">
-              <option value="3d-pixar" selected>3D Pixar / Character</option>
+              <option value="3d-pixar" selected>3D Character Render</option>
               <option value="2d-anime">2D Anime Motion</option>
               <option value="2d-kids">2D Kids Cartoon</option>
               <option value="cinematic-realistic">Cinematic Realistic</option>
@@ -461,59 +461,62 @@
           </div>
         </div>
 
-        <div class="row-2 field-group">
-          <div>
-            <label class="field-label" for="t2vCamera">Kling Camera Motion</label>
-            <select id="t2vCamera">
-              <option value="dolly-in" selected>Dolly In (Push Zoom)</option>
-              <option value="dolly-out">Dolly Out (Pull Back)</option>
-              <option value="pan-left">Pan Left</option>
-              <option value="pan-right">Pan Right</option>
-              <option value="tilt-up">Tilt Up</option>
-              <option value="tilt-down">Tilt Down</option>
-              <option value="fpv-orbit">FPV Orbit</option>
-              <option value="handheld">Handheld Cinema</option>
-            </select>
+        <details style="margin:10px 0 12px; background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:10px; padding:10px 12px;">
+          <summary style="cursor:pointer; font-size:12.5px; font-weight:700; color:var(--cc-cyan);">Advanced Camera, Cuts &amp; Ratio</summary>
+          <div class="row-2 field-group" style="margin-top:10px;">
+            <div>
+              <label class="field-label" for="t2vCamera">6-Axis Camera Motion</label>
+              <select id="t2vCamera">
+                <option value="dolly-in" selected>Dolly In (Push Zoom)</option>
+                <option value="dolly-out">Dolly Out (Pull Back)</option>
+                <option value="pan-left">Pan Left</option>
+                <option value="pan-right">Pan Right</option>
+                <option value="tilt-up">Tilt Up</option>
+                <option value="tilt-down">Tilt Down</option>
+                <option value="fpv-orbit">FPV Orbit</option>
+                <option value="handheld">Handheld Cinema</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="t2vCut">12 Pro Editing Cuts</label>
+              <select id="t2vCut">
+                <option value="punch-in" selected>Punch-In</option>
+                <option value="j-cut">J-Cut</option>
+                <option value="l-cut">L-Cut</option>
+                <option value="jump-cut">Jump Cut</option>
+                <option value="smash-cut">Smash Cut</option>
+                <option value="match-cut">Match Cut</option>
+                <option value="invisible-cut">Whip Cut</option>
+                <option value="hard-cut">Hard Cut</option>
+              </select>
+            </div>
           </div>
-          <div>
-            <label class="field-label" for="t2vCut">12 Pro Editing Cuts</label>
-            <select id="t2vCut">
-              <option value="punch-in" selected>Punch-In</option>
-              <option value="j-cut">J-Cut</option>
-              <option value="l-cut">L-Cut</option>
-              <option value="jump-cut">Jump Cut</option>
-              <option value="smash-cut">Smash Cut</option>
-              <option value="match-cut">Match Cut</option>
-              <option value="invisible-cut">Whip Cut</option>
-              <option value="hard-cut">Hard Cut</option>
-            </select>
-          </div>
-        </div>
 
-        <div class="row-2 field-group">
-          <div>
-            <label class="field-label" for="t2vAspect">Aspect Ratio</label>
-            <select id="t2vAspect">
-              <option value="9:16" selected>9:16 Shorts / Reels</option>
-              <option value="16:9">16:9 YouTube</option>
-              <option value="1:1">1:1 Square</option>
-              <option value="4:5">4:5 Portrait</option>
-            </select>
+          <div class="row-2 field-group">
+            <div>
+              <label class="field-label" for="t2vAspect">Aspect Ratio</label>
+              <select id="t2vAspect">
+                <option value="9:16" selected>9:16 Shorts / Reels</option>
+                <option value="16:9">16:9 YouTube</option>
+                <option value="1:1">1:1 Square</option>
+                <option value="4:5">4:5 Portrait</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="t2vNeg">Negative Prompt</label>
+              <input id="t2vNeg" type="text" placeholder="blurry, distorted, low quality" />
+            </div>
           </div>
-          <div>
-            <label class="field-label" for="t2vNeg">Negative Prompt</label>
-            <input id="t2vNeg" type="text" placeholder="blurry, distorted, low quality" />
-          </div>
-        </div>
+        </details>
 
-        <button type="button" id="launchT2vBtn" class="btn btn-primary">Generate Text-to-Video</button>
+        <button type="button" id="launchT2vBtn" class="btn btn-primary">Generate Video</button>
       </div>
 
       <!-- 1B: Image-to-Video (Kling Start/End Keyframes) -->
       <div id="sub-gen-i2v" class="sub-panel card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Image-to-Video (Kling Keyframes)</h2>
+            <h2 class="card-title">Image-to-Video (Keyframes)</h2>
             <p class="card-subtitle">Animate Start &amp; End frames with 6-axis camera motion</p>
           </div>
         </div>
