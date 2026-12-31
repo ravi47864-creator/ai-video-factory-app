@@ -461,6 +461,34 @@
           </div>
         </div>
 
+        <details open style="margin:10px 0 12px; background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:10px; padding:10px 12px;">
+          <summary style="cursor:pointer; font-size:12.5px; font-weight:700; color:var(--cc-cyan);">Cinematic Shot, Character, Background &amp; Lighting (Saved)</summary>
+          <div class="toggle-row" style="margin:8px 0;">
+            <span style="font-size:12px;">Apply 4-Part Cinematic Spec to Video</span>
+            <label class="switch"><input id="specEnabled" type="checkbox" checked /><span class="slider-pill"></span></label>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="specShot">Shot</label>
+            <textarea id="specShot" rows="2" style="min-height:48px;"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="specCharacter">Character</label>
+            <textarea id="specCharacter" rows="2" style="min-height:54px;"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="specBackground">Background</label>
+            <textarea id="specBackground" rows="2" style="min-height:48px;"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="specLighting">Lighting &amp; Color</label>
+            <textarea id="specLighting" rows="2" style="min-height:54px;"></textarea>
+          </div>
+          <div class="row-2">
+            <button type="button" id="saveSpecBtn" class="btn btn-secondary">Save Spec</button>
+            <button type="button" id="resetSpecBtn" class="btn btn-secondary">Reset Default</button>
+          </div>
+        </details>
+
         <details style="margin:10px 0 12px; background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:10px; padding:10px 12px;">
           <summary style="cursor:pointer; font-size:12.5px; font-weight:700; color:var(--cc-cyan);">Advanced Camera, Cuts &amp; Ratio</summary>
           <div class="row-2 field-group" style="margin-top:10px;">
@@ -1207,9 +1235,62 @@
         showToast(`Dispatch failed (${res.status})`); return false;
       }
 
+      // --- 4-PART CINEMATIC SPEC (SAVED & EDITABLE) ---
+      const DEFAULT_CINEMATIC_SPEC = {
+        enabled: true,
+        shot: 'Medium shot, eye-level candid photograph on 50mm lens, shallow depth of field.',
+        character: 'Subject with natural skin texture, detailed hair, authentic outfit/fabric wear, specific pose, subtle micro-expression, hands/props in motion.',
+        background: 'Realistic location with subtle wear details: scuffs, dust, signage, distant clutter, softly out of focus.',
+        lighting: 'Unified overcast window light and warm ambient fill wrapping both subject and background, natural film grain, unpolished exposure, no plastic skin smoothing, no text or watermarks.'
+      };
+      const loadCinematicSpec = () => {
+        let saved = DEFAULT_CINEMATIC_SPEC;
+        try {
+          const raw = localStorage.getItem('avf_cinematic_spec');
+          if (raw) saved = { ...DEFAULT_CINEMATIC_SPEC, ...JSON.parse(raw) };
+        } catch {}
+        $('specEnabled').checked = saved.enabled !== false;
+        $('specShot').value = saved.shot || DEFAULT_CINEMATIC_SPEC.shot;
+        $('specCharacter').value = saved.character || DEFAULT_CINEMATIC_SPEC.character;
+        $('specBackground').value = saved.background || DEFAULT_CINEMATIC_SPEC.background;
+        $('specLighting').value = saved.lighting || DEFAULT_CINEMATIC_SPEC.lighting;
+      };
+      const saveCinematicSpec = (quiet = false) => {
+        const spec = {
+          enabled: $('specEnabled').checked,
+          shot: $('specShot').value.trim(),
+          character: $('specCharacter').value.trim(),
+          background: $('specBackground').value.trim(),
+          lighting: $('specLighting').value.trim()
+        };
+        localStorage.setItem('avf_cinematic_spec', JSON.stringify(spec));
+        if (!quiet) showToast('Cinematic spec saved');
+        return spec;
+      };
+      const getCinematicSpecPayload = () => {
+        if (!$('specEnabled').checked) return null;
+        return {
+          shot: $('specShot').value.trim(),
+          character: $('specCharacter').value.trim(),
+          background: $('specBackground').value.trim(),
+          lighting: $('specLighting').value.trim()
+        };
+      };
+      loadCinematicSpec();
+      ['specEnabled', 'specShot', 'specCharacter', 'specBackground', 'specLighting'].forEach((id) => {
+        $(id).addEventListener('change', () => saveCinematicSpec(true));
+      });
+      $('saveSpecBtn').addEventListener('click', () => saveCinematicSpec(false));
+      $('resetSpecBtn').addEventListener('click', () => {
+        localStorage.setItem('avf_cinematic_spec', JSON.stringify(DEFAULT_CINEMATIC_SPEC));
+        loadCinematicSpec();
+        showToast('Cinematic spec reset to default');
+      });
+
       // --- CATEGORY 1: GENERATION HANDLERS ---
       $('launchT2vBtn').addEventListener('click', async () => {
         const prompt = $('t2vPrompt').value.trim(); if (!prompt) { showToast('Enter a video prompt'); return; }
+        const cinematic_spec = getCinematicSpecPayload();
         const payload = {
           mode: 'manual',
           style: $('t2vFormat').value,
@@ -1224,6 +1305,7 @@
           camera_motion: $('t2vCamera').value,
           negative_prompt: $('t2vNeg').value.trim(),
           export_fps: parseInt($('exportFps').value, 10),
+          ...(cinematic_spec ? { cinematic_spec } : {}),
           scenes: [{ narration: prompt, visualPrompt: prompt, duration: 6 }],
           auto_upload: $('exportTarget').value
         };
@@ -1264,12 +1346,14 @@
       // --- CATEGORY 2: EDITOR HANDLERS ---
       document.querySelectorAll('.manual-export-btn').forEach((btn) => {
         btn.addEventListener('click', async () => {
+          const cinematic_spec = getCinematicSpecPayload();
           const payload = {
             mode: 'manual', style: $('t2vFormat').value, hook: $('manualHook').value.trim(),
             language: $('t2vLang').value, voice: $('t2vVoice').value, emotion: $('t2vEmotion').value,
             bgm_mood: $('t2vBgm').value, aspect_ratio: $('t2vAspect').value, editing_cut: $('t2vCut').value,
             visual_effect: $('manualEffect').value, color_filter: $('manualFilter').value, sticker_text: $('manualSticker').value.trim(),
             export_fps: parseInt($('exportFps').value, 10),
+            ...(cinematic_spec ? { cinematic_spec } : {}),
             subtitles: { enabled: $('manualSubEnabled').checked, style: $('manualSubStyle').value, font_size: 20, watermark: '' },
             scenes: manualScenes, auto_upload: $('exportTarget').value
           };
