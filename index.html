@@ -514,7 +514,7 @@
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border-subtle);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       padding: 6px 8px calc(8px + var(--safe-bottom));
       z-index: 40;
     }
@@ -690,6 +690,7 @@
       <nav class="desktop-nav" aria-label="Desktop Navigation">
         <button type="button" class="desktop-nav-btn active" data-tab="discover">Discover</button>
         <button type="button" class="desktop-nav-btn" data-tab="create">Create</button>
+        <button type="button" class="desktop-nav-btn" data-tab="tools">Tools</button>
         <button type="button" class="desktop-nav-btn" data-tab="builds">Builds &amp; Logs</button>
       </nav>
       <button type="button" id="openSettingsBtn" class="icon-btn" aria-label="Open API and GitHub settings">
@@ -753,13 +754,15 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Executive Auto Producer</h2>
-            <p class="card-subtitle">Pick a YouTube format &amp; topic — AI handles the rest</p>
+            <p class="card-subtitle">Pick format, style, character, duration &amp; emotion</p>
           </div>
         </div>
 
         <label class="field-label">YouTube Video Format</label>
         <div id="autoFormatGrid" class="format-grid">
           <button type="button" class="format-chip active" data-style="auto"><span class="fc-icon">✨</span><span class="fc-name">AI Auto</span></button>
+          <button type="button" class="format-chip" data-style="dramatic-monologue"><span class="fc-icon">🎭</span><span class="fc-name">Monologue</span></button>
+          <button type="button" class="format-chip" data-style="advertisement"><span class="fc-icon">📢</span><span class="fc-name">Product Ad</span></button>
           <button type="button" class="format-chip" data-style="song"><span class="fc-icon">🎵</span><span class="fc-name">Song / Beat</span></button>
           <button type="button" class="format-chip" data-style="lyric-video"><span class="fc-icon">🎤</span><span class="fc-name">Lyric Video</span></button>
           <button type="button" class="format-chip" data-style="3d"><span class="fc-icon">🧊</span><span class="fc-name">3D Motion</span></button>
@@ -768,27 +771,116 @@
           <button type="button" class="format-chip" data-style="faceless-facts"><span class="fc-icon">🔥</span><span class="fc-name">Top Facts</span></button>
           <button type="button" class="format-chip" data-style="storytelling"><span class="fc-icon">📖</span><span class="fc-name">Storytelling</span></button>
           <button type="button" class="format-chip" data-style="quiz-trivia"><span class="fc-icon">❓</span><span class="fc-name">Quiz / Trivia</span></button>
-          <button type="button" class="format-chip" data-style="podcast-clip"><span class="fc-icon">🎙️</span><span class="fc-name">Podcast Clip</span></button>
-          <button type="button" class="format-chip" data-style="news-recap"><span class="fc-icon">📰</span><span class="fc-name">News Recap</span></button>
           <button type="button" class="format-chip" data-style="motivational"><span class="fc-icon">⚡</span><span class="fc-name">Motivational</span></button>
         </div>
 
+        <div class="row-2 field-group">
+          <div>
+            <label class="field-label" for="autoNiche">Niche</label>
+            <select id="autoNiche">
+              <option value="General Viral" selected>Auto / Trending</option>
+              <option value="Motivation & Mindset">Motivation &amp; Mindset</option>
+              <option value="Indian History & Mythology">Indian History / Epic</option>
+              <option value="Space & Science">Space &amp; Science</option>
+              <option value="Kids Stories & Rhymes">Kids Stories &amp; Rhymes</option>
+              <option value="Product & Brand Ad">Product / Brand Ad</option>
+              <option value="Finance & Business">Finance &amp; Business</option>
+              <option value="Tech & AI">Tech &amp; AI</option>
+              <option value="Health & Fitness">Health &amp; Fitness</option>
+              <option value="Music & Song">Music &amp; Song</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="autoVisualStyle">Visual Style</label>
+            <select id="autoVisualStyle">
+              <option value="auto" selected>Auto Match</option>
+              <option value="3d-pixar">3D Pixar / Character</option>
+              <option value="2d-anime">2D Anime Motion</option>
+              <option value="2d-kids">2D Kids Cartoon</option>
+              <option value="cinematic-realistic">Cinematic Realistic</option>
+              <option value="devotional-mythology">Mythology / Epic Royal</option>
+              <option value="cyberpunk-neon">Cyberpunk / Neon Stage</option>
+              <option value="motion-infographic">Motion Infographic</option>
+              <option value="whiteboard">Whiteboard Sketch</option>
+              <option value="comic-pop">Comic Book Pop</option>
+              <option value="faceless-dark">Dark Mystery</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2 field-group">
+          <div>
+            <label class="field-label" for="autoDuration">Video Duration</label>
+            <select id="autoDuration">
+              <option value="15">15 sec (Quick Hook)</option>
+              <option value="30" selected>30 sec (Standard Short)</option>
+              <option value="45">45 sec (Story Short)</option>
+              <option value="60">60 sec (Full Short)</option>
+              <option value="90">90 sec (Mini Explainer)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="autoPersonRole">Person in Video</label>
+            <select id="autoPersonRole">
+              <option value="" selected>Auto Character</option>
+              <option value="Warrior King / Epic Leader">Warrior King / Epic Leader</option>
+              <option value="Young Indian Male Creator">Young Indian Male</option>
+              <option value="Young Indian Female Creator">Young Indian Female</option>
+              <option value="Cute Animated Kid">Cute Kid / Child</option>
+              <option value="3D Mascot / Robot">3D Mascot / Robot</option>
+              <option value="Wise Guru / Elder">Wise Elder / Guru</option>
+              <option value="Fitness Coach">Fitness Coach</option>
+              <option value="Tech Founder">Tech Founder</option>
+            </select>
+          </div>
+        </div>
+
         <div class="field-group">
-          <label class="field-label" for="autoPrompt">Topic, Song Idea, or Viral Hook</label>
-          <textarea id="autoPrompt" placeholder="e.g. Make an upbeat Hinglish motivational song about never giving up"></textarea>
+          <label class="field-label" for="autoPersonDesc">Person Appearance &amp; Scene Description (optional)</label>
+          <input id="autoPersonDesc" type="text" placeholder="e.g. Royal golden crown, dramatic sunset palace, intense gaze" />
+        </div>
+
+        <div id="autoAdFields" class="field-group hidden" style="background:var(--bg-input); padding:12px; border-radius:12px; border:1px solid var(--border-subtle);">
+          <label class="field-label" style="color:var(--accent-amber);">Advertisement Details</label>
+          <div class="row-2 field-group">
+            <input id="adProduct" type="text" placeholder="Product / Brand Name" />
+            <input id="adOffer" type="text" placeholder="Key Benefit / 50% Off" />
+          </div>
+          <input id="adCta" type="text" placeholder="Call-to-Action (e.g. Shop Now — Link in Bio)" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="autoPrompt">Topic, Monologue, Song Idea, or Viral Hook</label>
+          <textarea id="autoPrompt" placeholder="e.g. Epic Hindi monologue about building an empire for parents, or an upbeat Hinglish song"></textarea>
         </div>
 
         <div class="row-2 field-group">
           <div>
             <label class="field-label" for="autoLang">Language</label>
             <select id="autoLang">
-              <option value="hindi">Hindi (Devanagari)</option>
+              <option value="hindi">Hindi (हिन्दी)</option>
               <option value="hinglish" selected>Hinglish</option>
               <option value="english">English</option>
             </select>
           </div>
           <div>
-            <label class="field-label" for="autoVoice">Neural Voice</label>
+            <label class="field-label" for="autoEmotion">Voice Emotion</label>
+            <select id="autoEmotion">
+              <option value="auto" selected>Auto Match</option>
+              <option value="dramatic">Dramatic / Epic Monologue</option>
+              <option value="excited">Excited / High Energy</option>
+              <option value="cheerful">Cheerful / Happy</option>
+              <option value="emotional">Emotional / Deep</option>
+              <option value="calm">Calm / Storyteller</option>
+              <option value="angry-intense">Intense / Commanding</option>
+              <option value="ad-hype">Sales / Ad Hype</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2 field-group">
+          <div>
+            <label class="field-label" for="autoVoice">Natural Neural Voice</label>
             <div class="voice-input-row">
               <select id="autoVoice">
                 <option value="auto" selected>Auto Match</option>
@@ -811,15 +903,14 @@
               <button type="button" id="autoVoiceDemoBtn" class="demo-voice-btn" title="Play 5s voice demo">▶ 5s</button>
             </div>
           </div>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="autoUpload">YouTube Export</label>
-          <select id="autoUpload">
-            <option value="no" selected>Download Only (.zip)</option>
-            <option value="private">Save YouTube Private Draft</option>
-            <option value="public">Publish YouTube Public Short</option>
-          </select>
+          <div>
+            <label class="field-label" for="autoUpload">YouTube Export</label>
+            <select id="autoUpload">
+              <option value="no" selected>Download Only (.mp4 / .zip)</option>
+              <option value="private">Save YouTube Private Draft</option>
+              <option value="public">Publish YouTube Public Short</option>
+            </select>
+          </div>
         </div>
 
         <button type="button" id="launchAutoBtn" class="btn btn-primary">
@@ -915,6 +1006,20 @@
                 <button type="button" id="manualVoiceDemoBtn" class="demo-voice-btn" title="Play 5s voice demo">▶ 5s</button>
               </div>
             </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="manualEmotion">Voice Emotion Expression</label>
+            <select id="manualEmotion">
+              <option value="neutral" selected>Neutral / Natural</option>
+              <option value="dramatic">Dramatic / Epic Monologue</option>
+              <option value="excited">Excited / High Energy</option>
+              <option value="cheerful">Cheerful / Happy</option>
+              <option value="emotional">Emotional / Deep</option>
+              <option value="calm">Calm / Storyteller</option>
+              <option value="angry-intense">Intense / Commanding</option>
+              <option value="ad-hype">Sales / Ad Hype</option>
+            </select>
           </div>
 
           <div class="field-group">
@@ -1045,7 +1150,140 @@
       </div>
     </section>
 
-    <!-- TAB 3: BUILDS (LIVE TIMER, IN-APP STEPS & LOGS, DOWNLOADS) -->
+    <!-- TAB 3: TOOLS (AUTO-CLIPPER 5-10 CLIPS + VIDEO EDITOR) -->
+    <section id="view-tools" class="view-section">
+      <!-- Auto-Clipper -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">AI Video Auto-Clipper (5–10 Clips)</h2>
+            <p class="card-subtitle">Paste any YouTube / video link to auto-extract viral 9:16 Shorts</p>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="clipperUrl">Source Video / YouTube Link</label>
+          <input id="clipperUrl" type="url" placeholder="https://youtube.com/watch?v=... or https://..." />
+        </div>
+
+        <div class="row-2 field-group">
+          <div>
+            <label class="field-label" for="clipperCount">Number of Clips</label>
+            <select id="clipperCount">
+              <option value="5" selected>5 Viral Clips</option>
+              <option value="6">6 Viral Clips</option>
+              <option value="8">8 Viral Clips</option>
+              <option value="10">10 Viral Clips</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="clipperDur">Clip Length</label>
+            <select id="clipperDur">
+              <option value="20">20 sec</option>
+              <option value="30" selected>30 sec</option>
+              <option value="45">45 sec</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="toggle-row">
+            <span>Auto-Label &amp; Crop to 9:16 Shorts</span>
+            <label class="switch">
+              <input id="clipperCaptions" type="checkbox" checked />
+              <span class="slider-pill"></span>
+            </label>
+          </div>
+        </div>
+
+        <button type="button" id="launchClipperBtn" class="btn btn-primary">
+          Auto-Clip into 5–10 Shorts
+        </button>
+      </div>
+
+      <!-- Video Editor -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Cloud Video Editor</h2>
+            <p class="card-subtitle">Trim, speed, color grade, overlay text &amp; mix music</p>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="editorUrl">Video Link to Edit</label>
+          <input id="editorUrl" type="url" placeholder="https://youtube.com/... or direct MP4 URL" />
+        </div>
+
+        <div class="row-2 field-group">
+          <div>
+            <label class="field-label" for="editorStart">Trim Start (sec)</label>
+            <input id="editorStart" type="number" min="0" value="0" />
+          </div>
+          <div>
+            <label class="field-label" for="editorEnd">Trim End (sec, 0=full)</label>
+            <input id="editorEnd" type="number" min="0" value="30" />
+          </div>
+        </div>
+
+        <div class="row-2 field-group">
+          <div>
+            <label class="field-label" for="editorFilter">Color Grade / Filter</label>
+            <select id="editorFilter">
+              <option value="none" selected>Original</option>
+              <option value="warm-cinema">Warm Cinema</option>
+              <option value="cool-tech">Cool Tech</option>
+              <option value="vibrant-pop">Vibrant Pop</option>
+              <option value="bw-noir">B&amp;W Noir</option>
+              <option value="vintage">Vintage Film</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="editorSpeed">Playback Speed</label>
+            <select id="editorSpeed">
+              <option value="0.75">0.75x Slow</option>
+              <option value="1.0" selected>1.0x Normal</option>
+              <option value="1.15">1.15x Snappy</option>
+              <option value="1.25">1.25x Fast</option>
+              <option value="1.5">1.5x Hyper</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2 field-group">
+          <div>
+            <label class="field-label" for="editorAspect">Aspect Ratio</label>
+            <select id="editorAspect">
+              <option value="9:16" selected>9:16 Shorts / Reels</option>
+              <option value="16:9">16:9 YouTube</option>
+              <option value="1:1">1:1 Square</option>
+              <option value="4:5">4:5 Portrait</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="editorBgm">Add Music</label>
+            <select id="editorBgm">
+              <option value="none" selected>Keep Original Audio</option>
+              <option value="pop-song">Pop Beat (120 BPM)</option>
+              <option value="cinematic-epic">Cinematic Epic</option>
+              <option value="lofi-chill">Lo-Fi Chill</option>
+              <option value="phonk-sigma">Phonk / Gym</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="editorOverlay">Top Text Overlay (optional)</label>
+          <input id="editorOverlay" type="text" placeholder="e.g. WAIT FOR THE END!" />
+        </div>
+
+        <button type="button" id="launchEditorBtn" class="btn btn-primary">
+          Render Edited Video
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 4: BUILDS (LIVE TIMER, IN-APP STEPS & LOGS, DOWNLOADS) -->
     <section id="view-builds" class="view-section">
       <div class="card">
         <div class="card-header">
@@ -1058,7 +1296,7 @@
 
         <div id="runsContainer" class="run-box">
           <p style="margin:0; font-size:13px; color:var(--text-secondary);">
-            No active build yet. Create a video in the <strong>Create</strong> or <strong>Discover</strong> tab.
+            No active build yet. Create a video in the <strong>Create</strong>, <strong>Tools</strong>, or <strong>Discover</strong> tab.
           </p>
         </div>
       </div>
@@ -1075,9 +1313,13 @@
       <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
       <span>Create</span>
     </button>
+    <button type="button" class="nav-item" data-tab="tools">
+      <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <span>Tools</span>
+    </button>
     <button type="button" class="nav-item" data-tab="builds">
       <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-      <span>Builds &amp; Logs</span>
+      <span>Builds</span>
     </button>
   </nav>
 
@@ -1355,6 +1597,7 @@
           document.querySelectorAll('#autoFormatGrid .format-chip').forEach((c) => c.classList.remove('active'));
           chip.classList.add('active');
           selectedAutoStyle = chip.dataset.style;
+          $('autoAdFields').classList.toggle('hidden', selectedAutoStyle !== 'advertisement');
         });
       });
 
@@ -1716,25 +1959,95 @@ Return ONLY valid JSON:
 
       async function triggerAutoWorkflow() {
         const prompt = $('autoPrompt').value.trim();
-        if (!prompt) {
-          showToast('Enter a topic or song idea first');
+        if (!prompt && selectedAutoStyle !== 'advertisement') {
+          showToast('Enter a topic, monologue, or song idea first');
           return;
         }
         const btn = $('launchAutoBtn');
         btn.disabled = true;
         btn.innerHTML = '<span class="spinner"></span> Triggering Build...';
-        await dispatchWorkflow({
+
+        const autoConfig = {
           mode: 'auto',
-          prompt,
+          prompt: prompt || `${$('adProduct').value.trim()} — ${$('adOffer').value.trim()}`,
           language: $('autoLang').value,
           voice_type: $('autoVoice').value,
+          emotion: $('autoEmotion').value,
           style: selectedAutoStyle,
+          visual_style: $('autoVisualStyle').value,
+          niche: $('autoNiche').value,
+          duration_sec: parseInt($('autoDuration').value, 10),
+          person_role: $('autoPersonRole').value,
+          person_desc: $('autoPersonDesc').value.trim(),
+          ad_product: $('adProduct').value.trim(),
+          ad_offer: $('adOffer').value.trim(),
+          ad_cta: $('adCta').value.trim(),
           auto_upload: $('autoUpload').value
+        };
+
+        await dispatchWorkflow({
+          mode: 'auto',
+          prompt: autoConfig.prompt.slice(0, 120),
+          language: autoConfig.language,
+          voice_type: autoConfig.voice_type,
+          style: autoConfig.style,
+          auto_upload: autoConfig.auto_upload,
+          manual_config_b64: utf8ToBase64(JSON.stringify(autoConfig))
         });
         btn.disabled = false;
         btn.textContent = 'Launch Autonomous Build';
       }
       $('launchAutoBtn').addEventListener('click', triggerAutoWorkflow);
+
+      $('launchClipperBtn').addEventListener('click', async () => {
+        const url = $('clipperUrl').value.trim();
+        if (!url) { showToast('Paste a YouTube or video URL first'); return; }
+        const btn = $('launchClipperBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Launching Auto-Clipper...';
+        const cfg = {
+          mode: 'clipper',
+          source_url: url,
+          num_clips: parseInt($('clipperCount').value, 10),
+          clip_duration: parseInt($('clipperDur').value, 10),
+          burn_captions: $('clipperCaptions').checked
+        };
+        await dispatchWorkflow({
+          mode: 'clipper',
+          language: 'hinglish',
+          auto_upload: 'no',
+          manual_config_b64: utf8ToBase64(JSON.stringify(cfg))
+        });
+        btn.disabled = false;
+        btn.textContent = 'Auto-Clip into 5–10 Shorts';
+      });
+
+      $('launchEditorBtn').addEventListener('click', async () => {
+        const url = $('editorUrl').value.trim();
+        if (!url) { showToast('Paste a video URL to edit first'); return; }
+        const btn = $('launchEditorBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Rendering Edit...';
+        const cfg = {
+          mode: 'editor',
+          source_url: url,
+          trim_start: parseFloat($('editorStart').value) || 0,
+          trim_end: parseFloat($('editorEnd').value) || 0,
+          speed: parseFloat($('editorSpeed').value) || 1.0,
+          color_filter: $('editorFilter').value,
+          aspect_ratio: $('editorAspect').value,
+          bgm_mood: $('editorBgm').value,
+          overlay_text: $('editorOverlay').value.trim()
+        };
+        await dispatchWorkflow({
+          mode: 'editor',
+          language: 'hinglish',
+          auto_upload: 'no',
+          manual_config_b64: utf8ToBase64(JSON.stringify(cfg))
+        });
+        btn.disabled = false;
+        btn.textContent = 'Render Edited Video';
+      });
 
       document.querySelectorAll('.manual-export-btn').forEach((btn) => {
         btn.addEventListener('click', async () => {
@@ -1746,6 +2059,7 @@ Return ONLY valid JSON:
             hook: $('manualHook').value.trim(),
             language: $('manualLang').value,
             voice: $('manualVoice').value,
+            emotion: $('manualEmotion').value,
             speed: parseFloat($('manualSpeed').value),
             pitch_hz: parseInt($('manualPitch').value, 10),
             bgm_mood: $('manualBgmMood').value,
