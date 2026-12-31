@@ -1,4 +1,4 @@
-const CACHE_NAME = 'avf-studio-v1';
+const CACHE_NAME = 'avf-studio-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icons/icon.svg'];
 
 self.addEventListener('install', (event) => {

@@ -241,6 +241,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+      align-items: end;
     }
 
     .field-group {
@@ -1307,37 +1308,78 @@
           .replace(/"/g, '&quot;');
       }
 
-      // --- Gemini API Helper ---
+      // --- Gemini API Helper (auto-discovers available models so 404 deprecations never break it) ---
+      let cachedGeminiModels = null;
+
+      async function getAvailableGeminiModels(apiKey) {
+        if (cachedGeminiModels && cachedGeminiModels.length) return cachedGeminiModels;
+        const preferred = [
+          'gemini-3-flash-preview',
+          'gemini-2.5-flash',
+          'gemini-2.5-pro',
+          'gemini-flash-latest',
+          'gemini-2.0-flash'
+        ];
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+          if (res.ok) {
+            const data = await res.json();
+            const supported = (data.models || [])
+              .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent') && /gemini/i.test(m.name))
+              .map((m) => m.name.replace(/^models\//, ''))
+              .filter((n) => !/embedding|tts|image|audio|live|aqa/i.test(n));
+            if (supported.length) {
+              // Sort preferred models first, then remaining supported models
+              const ordered = [
+                ...preferred.filter((p) => supported.includes(p)),
+                ...supported.filter((s) => !preferred.includes(s))
+              ];
+              cachedGeminiModels = ordered;
+              return ordered;
+            }
+          }
+        } catch (_) {}
+        return preferred;
+      }
+
       async function callGemini(promptText, useSearchGrounding = false) {
         const cfg = getConfig();
         if (!cfg.geminiKey) {
           openSettings();
           throw new Error('Missing Gemini API Key');
         }
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
-        const body = {
-          contents: [{ parts: [{ text: promptText }] }],
-          generationConfig: { temperature: 0.7 }
-        };
-        if (useSearchGrounding) {
-          body.tools = [{ google_search: {} }];
-        }
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body)
-        });
-        if (!res.ok) {
-          if (useSearchGrounding) {
-            // Fallback without grounding if key restricts grounding
-            return callGemini(promptText, false);
+        const models = await getAvailableGeminiModels(cfg.geminiKey);
+        let lastErr = 'No Gemini models responded';
+
+        for (const model of models.slice(0, 5)) {
+          for (const grounding of (useSearchGrounding ? [true, false] : [false])) {
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
+            const body = {
+              contents: [{ parts: [{ text: promptText }] }],
+              generationConfig: { temperature: 0.7 }
+            };
+            if (grounding) {
+              body.tools = [{ google_search: {} }];
+            }
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(body)
+            });
+            if (res.ok) {
+              const data = await res.json();
+              const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+              if (text) return text;
+            } else {
+              const errText = await res.text();
+              lastErr = `${model} (${res.status}): ${errText.slice(0, 100)}`;
+              if (res.status === 401 || res.status === 403) {
+                throw new Error(`Invalid Gemini API Key (${res.status})`);
+              }
+            }
           }
-          const errText = await res.text();
-          throw new Error(`Gemini error ${res.status}: ${errText.slice(0, 120)}`);
         }
-        const data = await res.json();
-        const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
-        return text;
+        throw new Error(`Gemini error: ${lastErr}`);
       }
 
       function parseJsonBlock(raw) {
