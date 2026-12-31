@@ -812,6 +812,7 @@
         <div>
           <div class="cc-toolbar" role="tablist">
             <button type="button" class="cc-tool-btn active" data-tool="ai-auto"><span>🧠</span><span>AI Auto</span></button>
+            <button type="button" class="cc-tool-btn" data-tool="kling"><span>🎥</span><span>Kling AI</span></button>
             <button type="button" class="cc-tool-btn" data-tool="edit"><span>✂️</span><span>Edit/Scenes</span></button>
             <button type="button" class="cc-tool-btn" data-tool="audio"><span>🎵</span><span>Audio/Voice</span></button>
             <button type="button" class="cc-tool-btn" data-tool="text"><span>🔤</span><span>Text/Cap</span></button>
@@ -1154,6 +1155,78 @@
                 <option value="1:1">1:1 Square Feed</option>
                 <option value="4:5">4:5 Instagram Portrait</option>
               </select>
+            </div>
+          </div>
+          <!-- TOOL 8: KLING AI VIDEO GENERATION -->
+          <div id="tool-kling" class="tool-panel card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">🎥 Kling AI Generation</h2>
+                <p class="card-subtitle">Start/End Keyframes, 6-Axis Camera, Motion Brush &amp; Elements</p>
+              </div>
+            </div>
+
+            <div class="row-2 field-group">
+              <div>
+                <label class="field-label" for="klingMode">Generation Mode</label>
+                <select id="klingMode">
+                  <option value="t2v" selected>Text-to-Video</option>
+                  <option value="i2v">Image-to-Video (Keyframes)</option>
+                  <option value="elements">Subject Consistency (Elements)</option>
+                  <option value="lip-sync">AI Lip-Sync Avatar</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="klingQuality">Quality Tier</label>
+                <select id="klingQuality">
+                  <option value="standard" selected>Standard (Fast)</option>
+                  <option value="pro">Professional (1080p Detail)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-2 field-group">
+              <div>
+                <label class="field-label" for="klingCamera">Camera Movement</label>
+                <select id="klingCamera">
+                  <option value="dolly-in" selected>Dolly In (Push Zoom)</option>
+                  <option value="dolly-out">Dolly Out (Pull Back)</option>
+                  <option value="pan-left">Pan Left</option>
+                  <option value="pan-right">Pan Right</option>
+                  <option value="tilt-up">Tilt Up</option>
+                  <option value="tilt-down">Tilt Down</option>
+                  <option value="fpv-orbit">FPV Orbit / Dynamic</option>
+                  <option value="handheld">Handheld Cinema</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="klingMotion">Motion Intensity</label>
+                <div class="slider-row" style="margin-top:6px;">
+                  <input id="klingMotion" type="range" min="0.1" max="1.0" step="0.1" value="0.6" />
+                  <span id="klingMotionVal" class="range-val">0.6</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row-2 field-group">
+              <div>
+                <label class="field-label" for="klingStartFrame">Start Frame Image URL</label>
+                <input id="klingStartFrame" type="url" placeholder="https://... (optional)" />
+              </div>
+              <div>
+                <label class="field-label" for="klingEndFrame">End Frame Image URL</label>
+                <input id="klingEndFrame" type="url" placeholder="https://... (optional)" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="klingSubjectRef">Subject / Character Reference URL (Elements)</label>
+              <input id="klingSubjectRef" type="url" placeholder="https://... character or product reference image" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="klingNegPrompt">Negative Prompt (What to Avoid)</label>
+              <input id="klingNegPrompt" type="text" placeholder="blurry, distorted hands, extra fingers, watermark" />
             </div>
           </div>
         </div>
@@ -1787,6 +1860,14 @@
           sticker_text: $('manualSticker').value.trim(),
           aspect_ratio: $('manualAspect').value,
           export_fps: parseInt($('exportFps').value, 10),
+          kling_mode: $('klingMode').value,
+          camera_motion: $('klingCamera').value,
+          motion_intensity: parseFloat($('klingMotion').value),
+          quality_tier: $('klingQuality').value,
+          negative_prompt: $('klingNegPrompt').value.trim(),
+          start_frame_url: $('klingStartFrame').value.trim(),
+          end_frame_url: $('klingEndFrame').value.trim(),
+          subject_ref_url: $('klingSubjectRef').value.trim(),
           auto_upload: $('autoUpload').value
         };
         await dispatchWorkflow({
@@ -1801,6 +1882,7 @@
         btn.disabled = false; btn.textContent = '🧠 Generate with AI Brain';
       }
       $('launchAutoBtn').addEventListener('click', triggerAutoWorkflow);
+      $('klingMotion').addEventListener('input', (e) => { $('klingMotionVal').textContent = parseFloat(e.target.value).toFixed(1); });
 
       document.querySelectorAll('.manual-export-btn').forEach((btn) => {
         btn.addEventListener('click', async () => {
@@ -1821,6 +1903,14 @@
             color_filter: $('manualFilter').value,
             sticker_text: $('manualSticker').value.trim(),
             export_fps: parseInt($('exportFps').value, 10),
+            kling_mode: $('klingMode').value,
+            camera_motion: $('klingCamera').value,
+            motion_intensity: parseFloat($('klingMotion').value),
+            quality_tier: $('klingQuality').value,
+            negative_prompt: $('klingNegPrompt').value.trim(),
+            start_frame_url: $('klingStartFrame').value.trim(),
+            end_frame_url: $('klingEndFrame').value.trim(),
+            subject_ref_url: $('klingSubjectRef').value.trim(),
             subtitles: { enabled: $('manualSubEnabled').checked, style: $('manualSubStyle').value, font_size: parseInt($('manualSubSize').value, 10), watermark: $('manualWatermark').value.trim() },
             scenes: manualScenes,
             auto_upload: $('autoUpload').value
