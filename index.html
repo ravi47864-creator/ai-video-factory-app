@@ -301,6 +301,154 @@
       .modal-backdrop { align-items: center; }
       .modal-sheet { border-radius: 20px; border: 1px solid var(--border-strong); max-width: 520px; }
     }
+    .preview-hub {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      gap: 12px;
+    }
+    .preview-hub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .preview-hub-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cc-cyan);
+    }
+    .preview-mode-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .preview-mode-btn {
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .preview-mode-btn.active {
+      border-color: var(--cc-cyan);
+      background: var(--cc-cyan-soft);
+      color: var(--text-primary);
+    }
+    .preview-stage-card {
+      background: #050608;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .preview-video {
+      width: 100%;
+      max-height: 62vh;
+      display: block;
+      background: #000;
+      border-radius: var(--radius-sm);
+    }
+    .preview-image-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+    .preview-image-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .preview-image-tile img {
+      width: 100%;
+      max-height: 46vh;
+      object-fit: cover;
+      display: block;
+    }
+    .preview-image-cap {
+      padding: 6px 8px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .preview-audio-row {
+      display: grid;
+      gap: 6px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+    .preview-audio-row label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .preview-audio-row audio { width: 100%; height: 36px; }
+    .preview-opener-frame {
+      width: 100%;
+      height: 520px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: #030407;
+    }
+    .history-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .history-pill {
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .history-pill.active {
+      border-color: var(--cc-cyan);
+      background: var(--cc-cyan-soft);
+      color: var(--text-primary);
+    }
+    .media-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .media-lightbox.open { display: flex; }
+    .media-lightbox img {
+      max-width: 96vw;
+      max-height: 88vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+    }
+    .media-lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1201;
+    }
   </style>
 </head>
 <body>
@@ -982,7 +1130,7 @@
       <!-- 5A: Builds & Downloads -->
       <div id="sub-st-builds" class="sub-panel active card">
         <div class="card-header">
-          <div><h2 class="card-title">Cloud Builds &amp; Live Logs</h2><p class="card-subtitle">Live timer, step progress, in-app logs &amp; MP4/PNG/MP3/ZIP downloads</p></div>
+          <div><h2 class="card-title">Cloud Builds &amp; In-App Preview</h2><p class="card-subtitle">Watch videos, view photos, listen to audio &amp; inspect live logs right inside the app — no download required</p></div>
           <button type="button" id="refreshRunsBtn" class="btn btn-secondary btn-sm">Refresh</button>
         </div>
         <div id="runsContainer" class="run-box">
@@ -1088,6 +1236,10 @@
     </div>
   </div>
 
+  <div id="mediaLightbox" class="media-lightbox" role="dialog" aria-modal="true" aria-label="Full Image Preview">
+    <button type="button" id="closeLightboxBtn" class="btn btn-secondary btn-sm media-lightbox-close">Close</button>
+    <img id="lightboxImg" src="" alt="Generated preview" />
+  </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1668,39 +1820,95 @@
         const elapsed = Math.max(0, (end - start) / 1000);
         el.textContent = formatDuration(elapsed); rem.textContent = latestRunSnapshot.status === 'completed' ? '00m 00s' : `~${formatDuration(Math.max(8, 105 - elapsed))}`;
       }
+      const previewCache = new Map();
+      let activePreviewUrls = [];
+      let selectedRunId = null;
+      let latestRunsList = [];
+      const closeLightbox = () => $('mediaLightbox')?.classList.remove('open');
+      $('closeLightboxBtn')?.addEventListener('click', closeLightbox);
+      $('mediaLightbox')?.addEventListener('click', (e) => { if (e.target === $('mediaLightbox')) closeLightbox(); });
+      const openLightbox = (src) => {
+        if (!$('lightboxImg') || !$('mediaLightbox')) return;
+        $('lightboxImg').src = src;
+        $('mediaLightbox').classList.add('open');
+      };
+      const revokePreviewUrls = () => {
+        activePreviewUrls.forEach((u) => { try { URL.revokeObjectURL(u); } catch (_) {} });
+        activePreviewUrls = [];
+      };
+      const mimeForPath = (fn) => {
+        const l = fn.toLowerCase();
+        if (l.endsWith('.mp4')) return 'video/mp4';
+        if (l.endsWith('.png')) return 'image/png';
+        if (l.endsWith('.jpg') || l.endsWith('.jpeg')) return 'image/jpeg';
+        if (l.endsWith('.webp')) return 'image/webp';
+        if (l.endsWith('.mp3')) return 'audio/mpeg';
+        if (l.endsWith('.wav')) return 'audio/wav';
+        if (l.endsWith('.html')) return 'text/html';
+        if (l.endsWith('.json')) return 'application/json';
+        return 'text/plain';
+      };
+
       async function fetchWorkflowRuns() {
         const cfg = getConfig(); if (!cfg.ghToken || !cfg.owner || !cfg.repo) return;
         try {
-          const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/runs?event=workflow_dispatch&per_page=3`, { headers: { Authorization: `Bearer ${cfg.ghToken}`, Accept: 'application/vnd.github+json' } });
+          const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/runs?event=workflow_dispatch&per_page=5`, { headers: { Authorization: `Bearer ${cfg.ghToken}`, Accept: 'application/vnd.github+json' } });
           if (!res.ok) return;
           const runs = (await res.json()).workflow_runs || [];
+          latestRunsList = runs;
           if (!runs.length) { renderRuns([], null); return; }
+          if (!selectedRunId || !runs.some((r) => r.id === selectedRunId)) selectedRunId = runs[0].id;
+          const targetRun = runs.find((r) => r.id === selectedRunId) || runs[0];
           let job = null;
-          try { const jr = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/runs/${runs[0].id}/jobs`, { headers: { Authorization: `Bearer ${cfg.ghToken}` } }); if (jr.ok) job = (await jr.json()).jobs?.[0] || null; } catch (_) {}
-          renderRuns(runs, job);
-          if (runs[0].status === 'completed' && pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+          try { const jr = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/runs/${targetRun.id}/jobs`, { headers: { Authorization: `Bearer ${cfg.ghToken}` } }); if (jr.ok) job = (await jr.json()).jobs?.[0] || null; } catch (_) {}
+          renderRuns(runs, job, targetRun);
+          if (targetRun.status === 'completed' && targetRun.conclusion === 'success') {
+            loadRunPreview(targetRun.id, targetRun.run_number);
+          }
+          if (runs[0].status === 'completed' && pollTimer) {
+            clearInterval(pollTimer); pollTimer = null;
+            if (runs[0].conclusion === 'success') {
+              selectedRunId = runs[0].id;
+              showToast(`Build #${runs[0].run_number} ready — preview loaded in app!`);
+              loadRunPreview(runs[0].id, runs[0].run_number);
+            }
+          }
         } catch (_) {}
       }
-      function renderRuns(runs, jobInfo) {
+
+      function renderRuns(runs, jobInfo, activeRun = null) {
         const box = $('runsContainer');
         if (!runs.length) { latestRunSnapshot = null; box.innerHTML = '<p style="margin:0;font-size:13px;color:var(--text-secondary);">No builds yet.</p>'; return; }
-        const latest = runs[0]; latestRunSnapshot = latest;
+        const latest = activeRun || runs[0]; latestRunSnapshot = latest;
         const isDone = latest.status === 'completed', isSuccess = latest.conclusion === 'success', steps = jobInfo?.steps || [];
         const pct = isDone ? 100 : steps.length ? Math.max(15, Math.round((steps.filter((s) => s.status === 'completed').length / steps.length) * 95)) : 20;
         const stepsHtml = steps.map((s) => `<div class="step-row"><span>${s.status === 'completed' ? (s.conclusion === 'success' ? '✅' : '❌') : '⏳'} ${escapeHtml(s.name)}</span><span class="step-dur">${escapeHtml(s.status)}</span></div>`).join('');
+        const historyHtml = runs.length > 1
+          ? `<div class="history-pills">${runs.map((r) => `<button type="button" class="history-pill ${r.id === latest.id ? 'active' : ''}" data-run-id="${r.id}">#${r.run_number} · ${escapeHtml(r.status === 'completed' ? (r.conclusion === 'success' ? 'Ready' : r.conclusion) : r.status)}</button>`).join('')}</div>`
+          : '';
         box.innerHTML = `
+          ${historyHtml}
           <div class="run-header"><strong>Build #${latest.run_number}</strong><span class="run-pill ${!isDone ? 'running' : isSuccess ? 'success' : 'failed'}">${escapeHtml(!isDone ? latest.status : latest.conclusion)}</span></div>
           <div class="time-metrics"><div class="time-pill"><span>Time Spent</span><strong id="elapsedTimeVal">--</strong></div><div class="time-pill"><span>Est. Left</span><strong id="remainingTimeVal">--</strong></div></div>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-          ${stepsHtml ? `<div class="steps-timeline">${stepsHtml}</div>` : ''}
+          ${isSuccess ? `<div id="inAppPreviewHub" class="preview-hub"><div class="preview-hub-header"><span class="preview-hub-title">In-App Preview · Loading Build #${latest.run_number}...</span></div><p style="margin:0;font-size:12px;color:var(--text-secondary);">Fetching generated video, photo, audio &amp; motion opener directly into the app (no download needed)...</p></div>` : ''}
+          ${stepsHtml ? `<details style="margin-top:10px;"><summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--text-secondary);">Build Steps (${steps.length})</summary><div class="steps-timeline" style="margin-top:8px;">${stepsHtml}</div></details>` : ''}
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-            ${isSuccess ? `<button type="button" id="dlVideoMp4Btn" class="btn btn-success btn-sm">Download Video (.mp4)</button>` : ''}
-            ${isSuccess ? `<button type="button" id="dlArtifactBtn" class="btn btn-secondary btn-sm">Download Bundle (.zip)</button>` : ''}
+            ${isSuccess ? `<button type="button" id="reloadPreviewBtn" class="btn btn-primary btn-sm">Reload In-App Preview</button>` : ''}
+            ${isSuccess ? `<button type="button" id="dlVideoMp4Btn" class="btn btn-success btn-sm">Save Video (.mp4)</button>` : ''}
+            ${isSuccess ? `<button type="button" id="dlArtifactBtn" class="btn btn-secondary btn-sm">Save Bundle (.zip)</button>` : ''}
             ${jobInfo ? `<button type="button" id="viewLogsInAppBtn" class="btn btn-secondary btn-sm">In-App Logs</button>` : ''}
           </div>
           <pre id="inAppLogBox" class="log-terminal hidden"></pre>
         `;
+        box.querySelectorAll('.history-pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            selectedRunId = Number(pill.dataset.runId);
+            fetchWorkflowRuns();
+          });
+        });
         updateLiveClock(); if (!timerInterval) timerInterval = setInterval(updateLiveClock, 1000);
+        $('reloadPreviewBtn')?.addEventListener('click', () => { previewCache.delete(latest.id); loadRunPreview(latest.id, latest.run_number); });
         $('dlVideoMp4Btn')?.addEventListener('click', (e) => downloadLatestArtifact(latest.id, e.target, 'mp4'));
         $('dlArtifactBtn')?.addEventListener('click', (e) => downloadLatestArtifact(latest.id, e.target, 'zip'));
         $('viewLogsInAppBtn')?.addEventListener('click', () => {
@@ -1708,26 +1916,164 @@
           lb.textContent = (jobInfo.steps || []).map((s) => `[${s.status.toUpperCase()}] ${s.name}`).join('\n');
         });
       }
-      async function extractFileFromZip(arrayBuffer, targetExt = '.mp4') {
+
+      async function extractAllFilesFromZip(arrayBuffer) {
         const view = new DataView(arrayBuffer), bytes = new Uint8Array(arrayBuffer); let eocd = -1;
         for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) { if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; } }
         if (eocd === -1) throw new Error('Invalid ZIP');
         let ptr = view.getUint32(eocd + 16, true), total = view.getUint16(eocd + 10, true); const dec = new TextDecoder();
+        const files = [];
         for (let e = 0; e < total; e++) {
           if (view.getUint32(ptr, true) !== 0x02014b50) break;
           const m = view.getUint16(ptr + 10, true), cs = view.getUint32(ptr + 20, true), nl = view.getUint16(ptr + 28, true), el = view.getUint16(ptr + 30, true), cl = view.getUint16(ptr + 32, true), lh = view.getUint32(ptr + 42, true);
           const fn = dec.decode(bytes.subarray(ptr + 46, ptr + 46 + nl));
-          if (fn.toLowerCase().endsWith(targetExt)) {
+          if (!fn.endsWith('/')) {
             const ds = lh + 30 + view.getUint16(lh + 26, true) + view.getUint16(lh + 28, true), comp = bytes.subarray(ds, ds + cs);
-            if (m === 0) return new Blob([comp], { type: 'video/mp4' });
-            if (m === 8 && 'DecompressionStream' in window) return new Blob([await new Response(new Blob([comp]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()], { type: 'video/mp4' });
+            let raw = null;
+            if (m === 0) raw = comp;
+            else if (m === 8 && 'DecompressionStream' in window) raw = new Uint8Array(await new Response(new Blob([comp]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+            if (raw) files.push({ name: fn, bytes: raw, mime: mimeForPath(fn) });
           }
           ptr += 46 + nl + el + cl;
         }
-        throw new Error('Not found');
+        return files;
       }
+
+      async function extractFileFromZip(arrayBuffer, targetExt = '.mp4') {
+        const all = await extractAllFilesFromZip(arrayBuffer);
+        const hit = all.find((f) => f.name.toLowerCase().endsWith(targetExt));
+        if (!hit) throw new Error('Not found');
+        return new Blob([hit.bytes], { type: hit.mime });
+      }
+
+      async function loadRunPreview(runId, runNumber) {
+        const hub = $('inAppPreviewHub'); if (!hub) return;
+        const cfg = getConfig();
+        try {
+          let files = previewCache.get(runId);
+          if (!files) {
+            const artRes = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/runs/${runId}/artifacts`, { headers: { Authorization: `Bearer ${cfg.ghToken}` } });
+            const art = (await artRes.json()).artifacts?.[0];
+            if (!art) { hub.innerHTML = '<span style="font-size:12px;color:var(--text-secondary);">No preview bundle found for this build.</span>'; return; }
+            const buf = await (await fetch(art.archive_download_url, { headers: { Authorization: `Bearer ${cfg.ghToken}` } })).arrayBuffer();
+            files = await extractAllFilesFromZip(buf);
+            if (previewCache.size >= 4) previewCache.delete(previewCache.keys().next().value);
+            previewCache.set(runId, files);
+          }
+          if ($('inAppPreviewHub') !== hub) return;
+          renderPreviewHub(hub, runNumber, files);
+        } catch (err) {
+          if ($('inAppPreviewHub') === hub) {
+            hub.innerHTML = `<div class="preview-hub-header"><span class="preview-hub-title">Preview unavailable in browser</span></div><p style="margin:0;font-size:12px;color:var(--text-secondary);">${escapeHtml(err?.message || 'Could not unpack artifact in memory.')} You can still use Save Video / Save Bundle below.</p>`;
+          }
+        }
+      }
+
+      function renderPreviewHub(hub, runNumber, files) {
+        revokePreviewUrls();
+        const mkUrl = (f) => { const u = URL.createObjectURL(new Blob([f.bytes], { type: f.mime })); activePreviewUrls.push(u); return u; };
+        const dec = new TextDecoder();
+        const videos = files.filter((f) => f.name.toLowerCase().endsWith('.mp4'));
+        const images = files.filter((f) => /\.(png|jpg|jpeg|webp)$/i.test(f.name));
+        const audios = files.filter((f) => /\.(mp3|wav)$/i.test(f.name));
+        const opener = files.find((f) => f.name.toLowerCase().endsWith('motion_opener.html'));
+        const activeSkillsFile = files.find((f) => f.name.toLowerCase().endsWith('active_skills.json'));
+        const promptLogFile = files.find((f) => f.name.toLowerCase().endsWith('resolved_cinematic_prompts.json'));
+
+        const posterFile = images.find((f) => f.name.toLowerCase().includes('thumbnail')) || images[0];
+        const posterUrl = posterFile ? mkUrl(posterFile) : '';
+
+        const tabs = [];
+        if (videos.length) tabs.push({ id: 'video', label: `Video (${videos.length})` });
+        if (images.length) tabs.push({ id: 'photos', label: `Photos (${images.length})` });
+        if (audios.length) tabs.push({ id: 'audio', label: `Audio (${audios.length})` });
+        if (opener) tabs.push({ id: 'opener', label: 'Motion Opener' });
+        if (activeSkillsFile || promptLogFile) tabs.push({ id: 'details', label: 'Repos & Prompt' });
+
+        if (!tabs.length) { hub.innerHTML = '<span style="font-size:12px;color:var(--text-secondary);">Build finished, no previewable media found.</span>'; return; }
+
+        const defaultTab = tabs[0].id;
+        hub.innerHTML = `
+          <div class="preview-hub-header">
+            <span class="preview-hub-title">In-App Preview · Build #${runNumber}</span>
+            <div class="preview-mode-pills">${tabs.map((t) => `<button type="button" class="preview-mode-btn ${t.id === defaultTab ? 'active' : ''}" data-ptab="${t.id}">${escapeHtml(t.label)}</button>`).join('')}</div>
+          </div>
+          <div id="previewPane_video" class="${defaultTab === 'video' ? '' : 'hidden'}"></div>
+          <div id="previewPane_photos" class="${defaultTab === 'photos' ? '' : 'hidden'}"></div>
+          <div id="previewPane_audio" class="${defaultTab === 'audio' ? '' : 'hidden'}"></div>
+          <div id="previewPane_opener" class="${defaultTab === 'opener' ? '' : 'hidden'}"></div>
+          <div id="previewPane_details" class="${defaultTab === 'details' ? '' : 'hidden'}"></div>
+        `;
+
+        if (videos.length) {
+          const vp = hub.querySelector('#previewPane_video');
+          vp.innerHTML = videos.map((vf) => {
+            const url = mkUrl(vf);
+            const label = vf.name.split('/').pop();
+            return `<div style="display:grid;gap:6px;margin-bottom:10px;"><div class="preview-stage-card"><video class="preview-video" src="${url}" ${posterUrl && label.includes('final') ? `poster="${posterUrl}"` : ''} controls playsinline preload="metadata"></video></div><div style="font-size:11px;color:var(--text-secondary);display:flex;justify-content:space-between;"><span>${escapeHtml(label)}</span><span>${(vf.bytes.byteLength / 1024).toFixed(0)} KB</span></div></div>`;
+          }).join('');
+        }
+
+        if (images.length) {
+          const ip = hub.querySelector('#previewPane_photos');
+          ip.innerHTML = `<div class="preview-image-grid">${images.map((im) => {
+            const url = im === posterFile && posterUrl ? posterUrl : mkUrl(im);
+            const label = im.name.split('/').pop();
+            return `<div class="preview-image-tile" data-zoom="${url}"><img src="${url}" alt="${escapeHtml(label)}" /><div class="preview-image-cap"><span>${escapeHtml(label)}</span><span>Tap to zoom</span></div></div>`;
+          }).join('')}</div>`;
+          ip.querySelectorAll('.preview-image-tile').forEach((tile) => {
+            tile.addEventListener('click', () => openLightbox(tile.dataset.zoom));
+          });
+        }
+
+        if (audios.length) {
+          const ap = hub.querySelector('#previewPane_audio');
+          ap.innerHTML = `<div style="display:grid;gap:8px;">${audios.map((af) => {
+            const url = mkUrl(af);
+            return `<div class="preview-audio-row"><label>${escapeHtml(af.name.split('/').pop())} (${(af.bytes.byteLength / 1024).toFixed(0)} KB)</label><audio src="${url}" controls preload="metadata"></audio></div>`;
+          }).join('')}</div>`;
+        }
+
+        if (opener) {
+          const op = hub.querySelector('#previewPane_opener');
+          const iframe = document.createElement('iframe');
+          iframe.className = 'preview-opener-frame';
+          iframe.setAttribute('sandbox', 'allow-scripts');
+          iframe.srcdoc = dec.decode(opener.bytes);
+          op.appendChild(iframe);
+        }
+
+        if (activeSkillsFile || promptLogFile) {
+          const dp = hub.querySelector('#previewPane_details');
+          let htmlOut = '<div style="display:grid;gap:8px;">';
+          if (activeSkillsFile) {
+            try {
+              const sk = JSON.parse(dec.decode(activeSkillsFile.bytes));
+              const pills = (sk.active_skills || []).map((s) => `<span style="font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(0,229,255,.12);color:#c8f7ff;border:1px solid rgba(0,229,255,.3);">${escapeHtml(s.name)}</span>`).join('');
+              htmlOut += `<div style="padding:10px;border-radius:10px;background:var(--bg-surface);border:1px solid var(--border-subtle);"><div style="font-size:11.5px;font-weight:700;margin-bottom:6px;">Active GitHub Repos (${sk.active_count || 0})</div><div style="display:flex;gap:5px;flex-wrap:wrap;">${pills}</div></div>`;
+            } catch (_) {}
+          }
+          if (promptLogFile) {
+            try {
+              const pl = JSON.parse(dec.decode(promptLogFile.bytes));
+              htmlOut += `<pre class="log-terminal" style="max-height:220px;margin:0;">${escapeHtml(JSON.stringify(pl, null, 2))}</pre>`;
+            } catch (_) {}
+          }
+          htmlOut += '</div>';
+          dp.innerHTML = htmlOut;
+        }
+
+        hub.querySelectorAll('.preview-mode-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.ptab;
+            hub.querySelectorAll('.preview-mode-btn').forEach((b) => b.classList.toggle('active', b === btn));
+            tabs.forEach((t) => hub.querySelector(`#previewPane_${t.id}`)?.classList.toggle('hidden', t.id !== target));
+          });
+        });
+      }
+
       async function downloadLatestArtifact(runId, btn, mode = 'mp4') {
-        const cfg = getConfig(); btn.disabled = true; const orig = btn.textContent; btn.textContent = 'Downloading...';
+        const cfg = getConfig(); btn.disabled = true; const orig = btn.textContent; btn.textContent = 'Saving...';
         try {
           const art = (await (await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/actions/runs/${runId}/artifacts`, { headers: { Authorization: `Bearer ${cfg.ghToken}` } })).json()).artifacts?.[0];
           if (!art) { showToast('No artifact'); return; }
@@ -1738,7 +2084,7 @@
             catch (_) { blob = new Blob([buf], { type: 'application/zip' }); name = `${art.name || 'video'}.zip`; }
           } else { blob = new Blob([buf], { type: 'application/zip' }); name = `${art.name || 'video'}.zip`; }
           const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); showToast(`Saved ${name}!`);
-        } catch (_) { showToast('Download failed'); }
+        } catch (_) { showToast('Save failed'); }
         finally { btn.disabled = false; btn.textContent = orig; }
       }
 
