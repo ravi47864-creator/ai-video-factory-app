@@ -561,6 +561,7 @@
               <option value="dramatic">Dramatic / Epic</option>
               <option value="excited">Excited / Viral</option>
               <option value="cheerful">Cheerful / Happy</option>
+              <option value="romantic">Love / Romantic</option>
               <option value="emotional">Emotional / Deep</option>
               <option value="calm">Calm / Storyteller</option>
               <option value="angry-intense">Intense / Commanding</option>
@@ -571,7 +572,7 @@
 
         <div class="row-2 field-group">
           <div>
-            <label class="field-label" for="t2vVoice">Natural Neural Voice</label>
+            <label class="field-label" for="t2vVoice">Natural Human Voice (All Ages)</label>
             <div class="voice-input-row">
               <select id="t2vVoice">
                 <option value="female">Swara (Hindi Female)</option>
@@ -870,7 +871,7 @@
             <label class="field-label" for="audioGenEmotion">Emotion</label>
             <select id="audioGenEmotion">
               <option value="neutral">Neutral</option><option value="dramatic" selected>Dramatic / Epic</option>
-              <option value="excited">Excited</option><option value="emotional">Emotional</option><option value="ad-hype">Ad Hype</option>
+              <option value="excited">Excited</option><option value="cheerful">Cheerful</option><option value="romantic">Love / Romantic</option><option value="emotional">Emotional</option><option value="calm">Calm</option><option value="ad-hype">Ad Hype</option>
             </select>
           </div>
         </div>
@@ -1454,8 +1455,10 @@
           body: JSON.stringify({ ref: 'main', inputs })
         });
         if (res.status === 204 || res.ok) {
-          showToast('Build started! Opening Cloud Builds...'); openStudioSub('st-builds');
-          setTimeout(fetchWorkflowRuns, 2200); if (pollTimer) clearInterval(pollTimer); pollTimer = setInterval(fetchWorkflowRuns, 5000);
+          selectedRunId = null;
+          showToast('Creating... Preview will open automatically!');
+          openStudioSub('st-builds');
+          setTimeout(fetchWorkflowRuns, 2200); if (pollTimer) clearInterval(pollTimer); pollTimer = setInterval(fetchWorkflowRuns, 4500);
           return true;
         }
         showToast(`Dispatch failed (${res.status})`); return false;
@@ -1894,7 +1897,6 @@
           ${isSuccess ? `<div id="inAppPreviewHub" class="preview-hub"><div class="preview-hub-header"><span class="preview-hub-title">In-App Preview · Loading Build #${latest.run_number}...</span></div><p style="margin:0;font-size:12px;color:var(--text-secondary);">Fetching generated video, photo, audio &amp; motion opener directly into the app (no download needed)...</p></div>` : ''}
           ${stepsHtml ? `<details style="margin-top:10px;"><summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--text-secondary);">Build Steps (${steps.length})</summary><div class="steps-timeline" style="margin-top:8px;">${stepsHtml}</div></details>` : ''}
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-            ${isSuccess ? `<button type="button" id="reloadPreviewBtn" class="btn btn-primary btn-sm">Reload In-App Preview</button>` : ''}
             ${isSuccess ? `<button type="button" id="dlVideoMp4Btn" class="btn btn-success btn-sm">Save Video (.mp4)</button>` : ''}
             ${isSuccess ? `<button type="button" id="dlArtifactBtn" class="btn btn-secondary btn-sm">Save Bundle (.zip)</button>` : ''}
             ${jobInfo ? `<button type="button" id="viewLogsInAppBtn" class="btn btn-secondary btn-sm">In-App Logs</button>` : ''}
@@ -1908,7 +1910,6 @@
           });
         });
         updateLiveClock(); if (!timerInterval) timerInterval = setInterval(updateLiveClock, 1000);
-        $('reloadPreviewBtn')?.addEventListener('click', () => { previewCache.delete(latest.id); loadRunPreview(latest.id, latest.run_number); });
         $('dlVideoMp4Btn')?.addEventListener('click', (e) => downloadLatestArtifact(latest.id, e.target, 'mp4'));
         $('dlArtifactBtn')?.addEventListener('click', (e) => downloadLatestArtifact(latest.id, e.target, 'zip'));
         $('viewLogsInAppBtn')?.addEventListener('click', () => {
@@ -2007,10 +2008,10 @@
 
         if (videos.length) {
           const vp = hub.querySelector('#previewPane_video');
-          vp.innerHTML = videos.map((vf) => {
+          vp.innerHTML = videos.map((vf, vi) => {
             const url = mkUrl(vf);
             const label = vf.name.split('/').pop();
-            return `<div style="display:grid;gap:6px;margin-bottom:10px;"><div class="preview-stage-card"><video class="preview-video" src="${url}" ${posterUrl && label.includes('final') ? `poster="${posterUrl}"` : ''} controls playsinline preload="metadata"></video></div><div style="font-size:11px;color:var(--text-secondary);display:flex;justify-content:space-between;"><span>${escapeHtml(label)}</span><span>${(vf.bytes.byteLength / 1024).toFixed(0)} KB</span></div></div>`;
+            return `<div style="display:grid;gap:6px;margin-bottom:10px;"><div class="preview-stage-card"><video class="preview-video" src="${url}" ${posterUrl && label.includes('final') ? `poster="${posterUrl}"` : ''} ${vi === 0 ? 'autoplay muted' : ''} controls playsinline preload="auto"></video></div><div style="font-size:11px;color:var(--text-secondary);display:flex;justify-content:space-between;"><span>${escapeHtml(label)}</span><span>${(vf.bytes.byteLength / 1024).toFixed(0)} KB</span></div></div>`;
           }).join('');
         }
 
@@ -2087,6 +2088,128 @@
         } catch (_) { showToast('Save failed'); }
         finally { btn.disabled = false; btn.textContent = orig; }
       }
+
+      // --- VERIFIED NATURAL VOICE DATABASE (Hindi, Hinglish & English · Male & Female · All Ages) ---
+      const NATURAL_VOICE_GROUPS = [
+        {
+          label: 'Studio Human Voices (Hindi, Hinglish & English · Ultra-Natural)',
+          voices: [
+            ['gemini:Sulafat', 'Sulafat · Female · Adult (Warm & Heartfelt)'],
+            ['gemini:Algieba', 'Algieba · Male · Adult (Smooth & Cinematic)'],
+            ['gemini:Aoede', 'Aoede · Female · Young Adult (Breezy & Natural)'],
+            ['gemini:Achird', 'Achird · Male · Young Adult (Friendly & Warm)'],
+            ['gemini:Leda', 'Leda · Female · Child / Kid (Youthful & Lively)'],
+            ['gemini:Puck', 'Puck · Male · Child / Kid (Upbeat & Playful)'],
+            ['gemini:Zephyr', 'Zephyr · Female · Teen / Young (Bright & Cheerful)'],
+            ['gemini:Fenrir', 'Fenrir · Male · Teen (Excitable & Energetic)'],
+            ['gemini:Laomedeia', 'Laomedeia · Female · Teen (Upbeat & Lively)'],
+            ['gemini:Sadachbia', 'Sadachbia · Male · Teen (Youthful & Expressive)'],
+            ['gemini:Autonoe', 'Autonoe · Female · Teen (Curious & Bright)'],
+            ['gemini:Enceladus', 'Enceladus · Male · Young Adult (Breathy & Romantic)'],
+            ['gemini:Zubenelgenubi', 'Zubenelgenubi · Male · Young Adult (Casual & Relatable)'],
+            ['gemini:Vindemiatrix', 'Vindemiatrix · Female · Adult (Gentle & Tender)'],
+            ['gemini:Achernar', 'Achernar · Female · Adult (Soft & Intimate)'],
+            ['gemini:Kore', 'Kore · Female · Adult (Firm & Confident)'],
+            ['gemini:Despina', 'Despina · Female · Adult (Smooth & Silky)'],
+            ['gemini:Callirrhoe', 'Callirrhoe · Female · Adult (Easy-going)'],
+            ['gemini:Erinome', 'Erinome · Female · Adult (Clear & Articulate)'],
+            ['gemini:Orus', 'Orus · Male · Adult (Firm & Commanding)'],
+            ['gemini:Alnilam', 'Alnilam · Male · Adult (Strong & Bold)'],
+            ['gemini:Iapetus', 'Iapetus · Male · Adult (Clear & Crisp)'],
+            ['gemini:Umbriel', 'Umbriel · Male · Adult (Calm & Relaxed)'],
+            ['gemini:Schedar', 'Schedar · Male · Adult (Balanced Narrator)'],
+            ['gemini:Gacrux', 'Gacrux · Female · Senior / Elder (Mature & Wise)'],
+            ['gemini:Pulcherrima', 'Pulcherrima · Female · Senior / Elder (Experienced)'],
+            ['gemini:Charon', 'Charon · Male · Senior / Elder (Seasoned Storyteller)'],
+            ['gemini:Rasalgethi', 'Rasalgethi · Male · Senior / Elder (Documentary)'],
+            ['gemini:Sadaltager', 'Sadaltager · Male · Senior / Elder (Knowledgeable)'],
+            ['gemini:Algenib', 'Algenib · Male · Senior / Elder (Gravelly Veteran)']
+          ]
+        },
+        {
+          label: 'Hindi Neural Voices (hi-IN · Male & Female · All Ages)',
+          voices: [
+            ['hi-IN-SwaraNeural', 'Swara · Hindi Female · Adult'],
+            ['hi-IN-MadhurNeural', 'Madhur · Hindi Male · Adult'],
+            ['hi-IN-AaravNeural', 'Aarav · Hindi Male · Young Adult'],
+            ['hi-IN-AartiNeural', 'Aarti · Hindi Female · Young Adult'],
+            ['hi-IN-AnanyaNeural', 'Ananya · Hindi Female · Teen / Young'],
+            ['hi-IN-ArjunNeural', 'Arjun · Hindi Male · Adult'],
+            ['hi-IN-KavyaNeural', 'Kavya · Hindi Female · Warm'],
+            ['hi-IN-KunalNeural', 'Kunal · Hindi Male · Youthful'],
+            ['hi-IN-RehaanNeural', 'Rehaan · Hindi Male · Teen / Young'],
+            ['child', 'Hindi Child · Girl (Expressive)'],
+            ['child-boy', 'Hindi Child · Boy (Playful)'],
+            ['senior-female', 'Hindi Senior · Woman (Mature)'],
+            ['senior-male', 'Hindi Senior · Man (Elder)']
+          ]
+        },
+        {
+          label: 'Hinglish & Indian English Neural (en-IN + Multilingual)',
+          voices: [
+            ['en-US-AvaMultilingualNeural', 'Ava Multilingual · F · Expressive Hinglish/EN'],
+            ['en-US-AndrewMultilingualNeural', 'Andrew Multilingual · M · Empathetic Hinglish/EN'],
+            ['en-US-EmmaMultilingualNeural', 'Emma Multilingual · F · Warm Teen/Young'],
+            ['en-US-BrianMultilingualNeural', 'Brian Multilingual · M · Friendly Teen/Young'],
+            ['en-IN-NeerjaExpressiveNeural', 'Neerja Expressive · IN English F'],
+            ['en-IN-NeerjaNeural', 'Neerja · IN English F · Clear'],
+            ['en-IN-PrabhatNeural', 'Prabhat · IN English M · Adult'],
+            ['en-IN-AaravNeural', 'Aarav · IN English M · Young'],
+            ['en-IN-AartiNeural', 'Aarti · IN English F · Adult'],
+            ['en-IN-AashiNeural', 'Aashi · IN English F · Youthful'],
+            ['en-IN-AnanyaNeural', 'Ananya · IN English F · Teen'],
+            ['en-IN-ArjunNeural', 'Arjun · IN English M · Adult'],
+            ['en-IN-KavyaNeural', 'Kavya · IN English F · Warm'],
+            ['en-IN-KunalNeural', 'Kunal · IN English M · Young'],
+            ['en-IN-RehaanNeural', 'Rehaan · IN English M · Teen']
+          ]
+        },
+        {
+          label: 'Global English Neural (US / UK / AU · Child to Senior)',
+          voices: [
+            ['en-US-AnaNeural', 'Ana · US Child Girl'],
+            ['en-GB-MaisieNeural', 'Maisie · UK Child Girl'],
+            ['en-US-AriaNeural', 'Aria · US Female · Energetic'],
+            ['en-US-JennyNeural', 'Jenny · US Female · Conversational'],
+            ['en-US-GuyNeural', 'Guy · US Male · Documentary'],
+            ['en-US-DavisNeural', 'Davis · US Male · Dramatic'],
+            ['en-US-ChristopherNeural', 'Christopher · US Male · Senior Authority'],
+            ['en-GB-SoniaNeural', 'Sonia · UK Female · Warm / Mature'],
+            ['en-GB-RyanNeural', 'Ryan · UK Male · Friendly'],
+            ['en-AU-NatashaNeural', 'Natasha · AU Female · Natural'],
+            ['en-AU-WilliamNeural', 'William · AU Male · Narrator']
+          ]
+        },
+        {
+          label: 'Regional Indian Voices',
+          voices: [
+            ['ta-IN-PallaviNeural', 'Pallavi · Tamil Female'],
+            ['te-IN-ShrutiNeural', 'Shruti · Telugu Female'],
+            ['bn-IN-TanishaaNeural', 'Tanishaa · Bengali Female'],
+            ['mr-IN-AarohiNeural', 'Aarohi · Marathi Female']
+          ]
+        }
+      ];
+      const populateAllNaturalVoices = () => {
+        ['t2vVoice', 'audioGenVoice', 'adVoice'].forEach((id) => {
+          const sel = $(id); if (!sel) return;
+          const prev = localStorage.getItem(`avf_voice_${id}`) || 'gemini:Sulafat';
+          sel.innerHTML = '';
+          NATURAL_VOICE_GROUPS.forEach((grp) => {
+            const og = document.createElement('optgroup');
+            og.label = grp.label;
+            grp.voices.forEach(([val, txt]) => {
+              const opt = document.createElement('option');
+              opt.value = val; opt.textContent = txt;
+              og.appendChild(opt);
+            });
+            sel.appendChild(og);
+          });
+          sel.value = [...sel.options].some((o) => o.value === prev) ? prev : 'gemini:Sulafat';
+          sel.addEventListener('change', () => localStorage.setItem(`avf_voice_${id}`, sel.value));
+        });
+      };
+      populateAllNaturalVoices();
 
       $('refreshRunsBtn').addEventListener('click', fetchWorkflowRuns);
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
