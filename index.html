@@ -1612,12 +1612,43 @@
       $('launchT2vBtn').addEventListener('click', async () => {
         const prompt = $('t2vPrompt').value.trim(); if (!prompt) { showToast('Enter a video prompt'); return; }
         const cinematic_spec = getCinematicSpecPayload();
+        const parsePastedScriptClient = (rawText) => {
+          const cleanLine = (s) => s
+            .replace(/\[[^\]]*\]/g, ' ')
+            .replace(/\((?:\s*(?:\d{1,2}:\d{2}|visual|sfx|music|bgm|camera|cut|pause|smile|laugh|sigh|whisper|dramatic)[^)]*)\)/gi, ' ')
+            .replace(/^\s*(?:[#>*\-•]+\s*)?(?:\*{1,2})?(?:scene|सीन|दृश्य|shot|clip|beat|part|chapter|segment|hook|intro|outro|cta|voice\s*over|vo|narration|narrator|dialogue|audio|sfx|bgm|music|visual|prompt|camera|action|host|speaker)\s*(?:\d{1,3})?\s*(?:\([^)]*\))?(?:\*{1,2})?\s*[:\-–—\.]+\s*/i, '')
+            .replace(/\b(?:scene|shot|clip|beat|part|chapter|segment)\s*#?\s*\d{1,3}\b\s*[:\-–—\.]*/gi, ' ')
+            .replace(/(?:सीन|दृश्य|शॉट|भाग)\s*#?\s*\d{1,3}\s*[:\-–—\.]*/g, ' ')
+            .replace(/\b\d{1,2}:\d{2}(?:\s*[-–—to]+\s*\d{1,2}:\d{2})?\b/gi, ' ')
+            .replace(/[*_`#]+/g, '')
+            .replace(/\s{2,}/g, ' ')
+            .trim();
+          const blocks = rawText.split(/(?:^|\n)\s*(?:[#>*\-•]+\s*)?(?:\*{1,2})?(?:scene|सीन|दृश्य|shot|clip|part|chapter|segment)\s*#?\s*\d{1,3}\b[^\n]*[:\-–—\.]?\s*/im).filter((b) => b.trim());
+          const rawBlocks = blocks.length >= 2 ? blocks : rawText.split(/\n\s*\n+/).filter((b) => b.trim());
+          const out = (rawBlocks.length ? rawBlocks : [rawText]).map((blk) => {
+            let vis = '';
+            const spoken = [];
+            blk.split('\n').forEach((ln) => {
+              const t = ln.trim();
+              if (!t) return;
+              const vm = t.match(/\[(?:visual|camera|shot|prompt)\s*[:\-]\s*([^\]]+)\]/i);
+              if (vm) { vis += (vis ? ' ' : '') + vm[1].trim(); const rest = t.replace(vm[0], '').trim(); if (rest) spoken.push(rest); }
+              else if (/^\s*(?:visual|camera|lighting|background|sfx|bgm|music|action)\s*[:\-]/i.test(t)) { vis += (vis ? ' ' : '') + t.replace(/^[^:–—\-]+[:–—\-]\s*/, '').trim(); }
+              else spoken.push(t);
+            });
+            const nar = cleanLine(spoken.join(' '));
+            return { narration: nar, visualPrompt: vis || nar, duration: Math.max(3, Math.min(6, Math.round((nar.split(/\s+/).filter(Boolean).length || 6) / 2.4))) };
+          }).filter((s) => s.narration || s.visualPrompt);
+          return out.length ? out : [{ narration: cleanLine(rawText), visualPrompt: rawText, duration: 5 }];
+        };
+        const parsedScenes = parsePastedScriptClient(prompt);
         const payload = {
           mode: 'manual',
           style: $('t2vFormat').value,
           visual_style: $('t2vVisualStyle').value,
           skill_engine: $('t2vSkillEngine')?.value || 'auto-all',
           hook: $('t2vHook').value.trim(),
+          raw_prompt: prompt,
           language: $('t2vLang').value,
           voice: $('t2vVoice').value,
           emotion: $('t2vEmotion').value,
@@ -1629,7 +1660,7 @@
           export_fps: parseInt($('exportFps').value, 10),
           auto_modify_spec: $('specAutoModify').checked,
           ...(cinematic_spec ? { cinematic_spec } : {}),
-          scenes: [{ narration: prompt, visualPrompt: prompt, duration: 6 }],
+          scenes: parsedScenes,
           auto_upload: $('exportTarget').value
         };
         await dispatchWorkflow({ mode: 'manual', language: payload.language, auto_upload: payload.auto_upload, manual_config_b64: utf8ToBase64(JSON.stringify(payload)) });
@@ -1980,6 +2011,7 @@
         const opener = files.find((f) => f.name.toLowerCase().endsWith('motion_opener.html'));
         const activeSkillsFile = files.find((f) => f.name.toLowerCase().endsWith('active_skills.json'));
         const promptLogFile = files.find((f) => f.name.toLowerCase().endsWith('resolved_cinematic_prompts.json'));
+        const shotPlanFile = files.find((f) => f.name.toLowerCase().endsWith('director_shot_plan.json'));
 
         const posterFile = images.find((f) => f.name.toLowerCase().includes('thumbnail')) || images[0];
         const posterUrl = posterFile ? mkUrl(posterFile) : '';
@@ -1989,7 +2021,7 @@
         if (images.length) tabs.push({ id: 'photos', label: `Photos (${images.length})` });
         if (audios.length) tabs.push({ id: 'audio', label: `Audio (${audios.length})` });
         if (opener) tabs.push({ id: 'opener', label: 'Motion Opener' });
-        if (activeSkillsFile || promptLogFile) tabs.push({ id: 'details', label: 'Repos & Prompt' });
+        if (activeSkillsFile || promptLogFile || shotPlanFile) tabs.push({ id: 'details', label: 'Shots & Repos' });
 
         if (!tabs.length) { hub.innerHTML = '<span style="font-size:12px;color:var(--text-secondary);">Build finished, no previewable media found.</span>'; return; }
 
@@ -2044,9 +2076,18 @@
           op.appendChild(iframe);
         }
 
-        if (activeSkillsFile || promptLogFile) {
+        if (activeSkillsFile || promptLogFile || shotPlanFile) {
           const dp = hub.querySelector('#previewPane_details');
           let htmlOut = '<div style="display:grid;gap:8px;">';
+          if (shotPlanFile) {
+            try {
+              const sp = JSON.parse(dec.decode(shotPlanFile.bytes));
+              const remHtml = (sp.removed_labels || []).length
+                ? `<div style="font-size:11px;color:var(--cc-green);margin-top:4px;">Stripped non-spoken labels: ${escapeHtml(sp.removed_labels.join(', '))}</div>`
+                : '';
+              htmlOut += `<div style="padding:10px;border-radius:10px;background:var(--bg-surface);border:1px solid var(--border-subtle);"><div style="font-size:11.5px;font-weight:700;">AI Director Shot Plan · ${sp.shot_count || 0} audio-synced shots (${escapeHtml(sp.director_model || 'ai')})</div>${remHtml}</div>`;
+            } catch (_) {}
+          }
           if (activeSkillsFile) {
             try {
               const sk = JSON.parse(dec.decode(activeSkillsFile.bytes));
